@@ -1,0 +1,20 @@
+{
+  "name": "@railrouter/pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.2",
+    "yauzl": "^3.2.0",
+    "@railrouter/core": "workspace:*",
+    "@railrouter/engine": "workspace:*",
+    "@railrouter/verify": "workspace:*",
+    "@railrouter/realtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/yauzl": "^2.10.3"
+  }
+}

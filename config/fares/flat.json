@@ -1,0 +1,16 @@
+{
+  "currency": "USD",
+  "agencies": {
+    "subway": {
+      "single": 3,
+      "effectiveFrom": "2026-01-04",
+      "source": "https://www.mta.info/fares-tolls/subway-bus",
+      "effectiveDateSource": "https://www.mta.info/document/190086"
+    },
+    "path": {
+      "single": 3.25,
+      "effectiveFrom": "2026-05-03",
+      "source": "https://www.panynj.gov/content/dam/corporate/public-hearings-pdfs/Approved_Fare_Changes_PATH.pdf"
+    }
+  }
+}

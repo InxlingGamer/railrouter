@@ -1,0 +1,196 @@
+{
+ "STATION_2CHAR": "HB",
+ "STATIONNAME": "Hoboken",
+ "ITEMS": [
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 12:21:00 AM",
+   "DESTINATION": "Ridgewood -SEC",
+   "TRACK": "11",
+   "LINE": "Main Line",
+   "TRAIN_ID": "1801",
+   "STATUS": " ",
+   "SEC_LATE": "-60",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:46 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 12:39:00 AM",
+   "DESTINATION": "Suffern -SEC",
+   "TRACK": "7",
+   "LINE": "Bergen Co. Line ",
+   "TRAIN_ID": "1751",
+   "STATUS": " ",
+   "SEC_LATE": "-60",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:46 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 12:45:00 AM",
+   "DESTINATION": "Spring Valley -SEC",
+   "TRACK": "6",
+   "LINE": "Pascack Valley",
+   "TRAIN_ID": "2101",
+   "STATUS": " ",
+   "SEC_LATE": "-60",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:46 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 01:15:00 AM",
+   "DESTINATION": "Bay Street",
+   "TRACK": "16",
+   "LINE": "Montclair-Boonton",
+   "TRAIN_ID": "505",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 12:01:15 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 01:32:00 AM",
+   "DESTINATION": "Suffern -SEC",
+   "TRACK": "13",
+   "LINE": "Main Line",
+   "TRAIN_ID": "1701",
+   "STATUS": " ",
+   "SEC_LATE": "-60",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:46 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 05:45:00 AM",
+   "DESTINATION": "Bay Street",
+   "TRACK": "12",
+   "LINE": "Montclair-Boonton",
+   "TRAIN_ID": "507",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:15 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 06:17:00 AM",
+   "DESTINATION": "Waldwick -SEC",
+   "TRACK": "2",
+   "LINE": "Bergen Co. Line ",
+   "TRAIN_ID": "1855",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 07:05:38 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 06:24:00 AM",
+   "DESTINATION": "Suffern -SEC",
+   "TRACK": "5",
+   "LINE": "Main Line",
+   "TRAIN_ID": "1705",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 07:34:56 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 06:56:00 AM",
+   "DESTINATION": "Bay Street",
+   "TRACK": "16",
+   "LINE": "Montclair-Boonton",
+   "TRAIN_ID": "511",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:15 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 07:16:00 AM",
+   "DESTINATION": "Waldwick -SEC",
+   "TRACK": "9",
+   "LINE": "Bergen Co. Line ",
+   "TRAIN_ID": "1857",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 08:06:42 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 07:24:00 AM",
+   "DESTINATION": "Suffern -SEC",
+   "TRACK": "5",
+   "LINE": "Main Line",
+   "TRAIN_ID": "1707",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 08:35:47 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 08:13:00 AM",
+   "DESTINATION": "Spring Valley -SEC",
+   "TRACK": "11",
+   "LINE": "Pascack Valley",
+   "TRAIN_ID": "2103",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 09:28:21 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 08:16:00 AM",
+   "DESTINATION": "Waldwick -SEC",
+   "TRACK": "9",
+   "LINE": "Bergen Co. Line ",
+   "TRAIN_ID": "1859",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 09:07:27 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 08:24:00 AM",
+   "DESTINATION": "Suffern -SEC",
+   "TRACK": "5",
+   "LINE": "Main Line",
+   "TRAIN_ID": "1709",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 09:32:21 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 08:56:00 AM",
+   "DESTINATION": "Bay Street",
+   "TRACK": "16",
+   "LINE": "Montclair-Boonton",
+   "TRAIN_ID": "515",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 08:47:43 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 09:20:00 AM",
+   "DESTINATION": "Ridgewood -SEC",
+   "TRACK": "7",
+   "LINE": "Bergen Co. Line ",
+   "TRAIN_ID": "1861",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 10:06:05 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 09:24:00 AM",
+   "DESTINATION": "Suffern -SEC",
+   "TRACK": "5",
+   "LINE": "Main Line",
+   "TRAIN_ID": "1711",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "10-Oct-2026 10:32:28 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 09:30:00 AM",
+   "DESTINATION": "Meadowlands -SEC",
+   "TRACK": "15",
+   "LINE": "DoorDash Meadowlands Line",
+   "TRAIN_ID": "1911",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:46 AM"
+  },
+  {
+   "SCHED_DEP_DATE": "11-Oct-2026 09:45:00 AM",
+   "DESTINATION": "Meadowlands -SEC",
+   "TRACK": "15",
+   "LINE": "DoorDash Meadowlands Line",
+   "TRAIN_ID": "1913",
+   "STATUS": " ",
+   "SEC_LATE": "0",
+   "LAST_MODIFIED": "11-Oct-2026 12:01:46 AM"
+  }
+ ]
+}

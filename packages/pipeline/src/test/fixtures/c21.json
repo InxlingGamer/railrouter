@@ -1,0 +1,16 @@
+{
+  "gtfs": {
+    "routes.txt": "route_id,route_type,route_short_name\nr,2,R\n",
+    "trips.txt": "route_id,service_id,trip_id\nr,s,t\n",
+    "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\na,A,40,-74\nb,B,40.1,-74\n",
+    "stop_times.txt": "trip_id,arrival_time,departure_time,stop_id,stop_sequence\nt,10:01:00,10:01:00,a,1\nt,10:05:00,10:05:00,b,2\n",
+    "calendar_dates.txt": "service_id,date,exception_type\ns,20261013,1\n"
+  },
+  "journeys": [
+    { "agency": "njt-rail", "from": "newark-penn", "to": "ny-penn", "origin": "njt-rail:112", "destination": "njt-rail:109", "mode": "rail", "feedId": "njt-rail-api" },
+    { "agency": "njt-hblr", "from": "njt-hblr-38579", "to": "njt-hblr-38578", "origin": "njt-hblr:38579", "destination": "njt-hblr:38578", "mode": "lightrail", "feedId": "njt-rail" },
+    { "agency": "path", "from": "hoboken", "to": "path-33rd", "origin": "path:781743", "destination": "path:781740", "mode": "subway", "feedId": "path" },
+    { "agency": "lirr", "from": "jamaica", "to": "ny-penn", "origin": "lirr:102", "destination": "lirr:237", "mode": "rail", "feedId": "lirr" },
+    { "agency": "subway", "from": "subway-127", "to": "grand-central", "origin": "subway:725N", "destination": "subway:723N", "mode": "subway", "feedId": "subway" }
+  ]
+}

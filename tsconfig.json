@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["packages/*/src", "tools/*/src", "apps/edge/src", "tools/bench/**/*.ts", "apps/web/e2e/**/*.ts", "apps/web/playwright.config.ts", "apps/web/e2e-prod/**/*.ts", "apps/web/playwright.prod.config.ts"]
+}

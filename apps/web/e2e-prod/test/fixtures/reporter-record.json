@@ -1,0 +1,36 @@
+{
+  "search": {
+    "id": "01-weekday-am",
+    "journey": {
+      "from": "njt-rail-40",
+      "to": "ny-penn",
+      "why": "NJT Elizabeth to Penn; direct ride candidate"
+    },
+    "slot": "weekday-am",
+    "mode": "depart",
+    "date": "2026-10-13",
+    "time": "08:00",
+    "fold": 1,
+    "atMs": 1791892800000,
+    "url": "https://railrouter.app/?from=njt-rail-40&to=ny-penn&mode=depart&at=2026-10-13T08%3A00",
+    "expectNoService": false
+  },
+  "startedAt": "2026-10-12T16:00:00.000Z",
+  "status": "failed",
+  "generation": "synthetic-report-check",
+  "observedGenerations": [],
+  "coverage": {},
+  "cards": [],
+  "findings": [
+    {
+      "invariant": "synthetic-invariant",
+      "detail": "Synthetic failure to test reporting"
+    }
+  ],
+  "health": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "csp": [],
+    "validatorRejected": []
+  }
+}

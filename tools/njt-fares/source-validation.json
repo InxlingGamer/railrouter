@@ -1,0 +1,3230 @@
+{
+  "policy": "At least 99% of unique overlapping ordered official reference pairs must agree to the cent. Direct planner subset is defined solely by single-train structure and within-response price consistency; both unconditional and all PDF/guide primary overlaps must pass 99%. Official fares always win; conditioned overlaps listed separately. Multi-leg quotes remain rejected.",
+  "sources": {
+    "July 2026 rider guides": {
+      "semanticsEstablished": true,
+      "comparedPairs": 350,
+      "agreeingPairs": 350,
+      "disagreeingPairs": 0,
+      "agreementPercent": 100,
+      "passesAgreement": true,
+      "accepted": true,
+      "disagreements": [],
+      "decisionReason": "Printed current adult one-way cells; direction, platform, route and airport fee retained."
+    },
+    "public schedule API": {
+      "semanticsEstablished": false,
+      "comparedPairs": 6,
+      "agreeingPairs": 4,
+      "disagreeingPairs": 2,
+      "agreementPercent": 66.6667,
+      "passesAgreement": false,
+      "accepted": false,
+      "disagreements": [
+        {
+          "from": "njt-rail:1",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1275
+          ],
+          "candidateCents": 1795,
+          "source": "970776031a63e0ce03f061b68b97398f71b8b9628f9164ae4d25f68c265f229a",
+          "alias": "p13",
+          "itineraryIndex": null,
+          "evidence": 1488
+        },
+        {
+          "from": "njt-rail:10",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 1180,
+          "source": "e8d89bc82efd943281c9d8de03a55f998ac8ba7f63578b0eab76e12b9a830c33",
+          "alias": "p15",
+          "itineraryIndex": null,
+          "evidence": 1588
+        }
+      ],
+      "decisionReason": "Evidence only: fails the 99% source-wide PDF agreement gate; cached fields do not establish one adult origin-destination ticket and its applicable routing."
+    },
+    "public rail-only trip planner": {
+      "semanticsEstablished": false,
+      "comparedPairs": 768,
+      "agreeingPairs": 511,
+      "disagreeingPairs": 257,
+      "agreementPercent": 66.5365,
+      "passesAgreement": false,
+      "accepted": false,
+      "disagreements": [
+        {
+          "from": "njt-rail:1",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1275
+          ],
+          "candidateCents": 1795,
+          "source": "1b7d4d290f98fcecb433d36ed75000b82a21589f0e102e9d4b487ec22a0c60d0",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 3567
+        },
+        {
+          "from": "njt-rail:10",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 1180,
+          "source": "a5247289241c6ea1a09d2846dd002872580ad15c96f7eb4650439e8cb09ab5d7",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 3735
+        },
+        {
+          "from": "njt-rail:100",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1430,
+          "source": "dfb9e82a8f1c61608f1a2d5ec88639f0c53747e4856df411f7fb24b513080936",
+          "alias": "p13",
+          "itineraryIndex": 2,
+          "evidence": 3785
+        },
+        {
+          "from": "njt-rail:100",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1430,
+          "source": "ada691ffba7e8ba78d97a428c7529f15f8fc1387c3934890551c199edfc17365",
+          "alias": "p0",
+          "itineraryIndex": 2,
+          "evidence": 3788
+        },
+        {
+          "from": "njt-rail:100",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1430,
+          "source": "00ba101c32834b7a72c7e6428c13a131318bd6499860c9facb48633374faa25a",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 3897
+        },
+        {
+          "from": "njt-rail:101",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1180,
+          "source": "705e095bc96fa09c897f52c46d68589361400a2760661cdb81b860c4c0f7d56a",
+          "alias": "p15",
+          "itineraryIndex": 1,
+          "evidence": 3947
+        },
+        {
+          "from": "njt-rail:103",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "36df6ef9e852b5eb161c5e900f4ea37140ba611aef260b952ed8570c12d30ac0",
+          "alias": "p3",
+          "itineraryIndex": 1,
+          "evidence": 4286
+        },
+        {
+          "from": "njt-rail:104",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 1305,
+          "source": "cbea0428078104ade74e963998af3c2e5ccd4a1de17de2dac45cfcfdcd9d65b8",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 4552
+        },
+        {
+          "from": "njt-rail:105",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "54b8e9beda58a260631863e09dd320e42e30221bb93d2e36dc5a1d868489b145",
+          "alias": "p10",
+          "itineraryIndex": 0,
+          "evidence": 4598
+        },
+        {
+          "from": "njt-rail:106",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 605,
+          "source": "9616eef8bf7ed15bad09c9e352221c78a1187b110f3ab8fc7806cc37530044ab",
+          "alias": "p12",
+          "itineraryIndex": 2,
+          "evidence": 4761
+        },
+        {
+          "from": "njt-rail:106",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1700,
+          "source": "ed9a54864c715ba1105ffe8bab45b905302683b7d68a61aa7baf79ca5cf2195b",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 4881
+        },
+        {
+          "from": "njt-rail:108",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1095,
+          "source": "7053a05dd6a3abb4d0bae6b0103999b792c8d50c561815259891e0202f2696db",
+          "alias": "p11",
+          "itineraryIndex": 1,
+          "evidence": 4934
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:100",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1095,
+          "source": "8ef16412c22e06e38fc214d49ff6b30bc46087be8a8ac61f7260364bf346cd36",
+          "alias": "p6",
+          "itineraryIndex": 2,
+          "evidence": 5117
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:101",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1180,
+          "source": "8ef16412c22e06e38fc214d49ff6b30bc46087be8a8ac61f7260364bf346cd36",
+          "alias": "p7",
+          "itineraryIndex": 1,
+          "evidence": 5118
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:103",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "8ef16412c22e06e38fc214d49ff6b30bc46087be8a8ac61f7260364bf346cd36",
+          "alias": "p9",
+          "itineraryIndex": 1,
+          "evidence": 5120
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:108",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1095,
+          "source": "8ef16412c22e06e38fc214d49ff6b30bc46087be8a8ac61f7260364bf346cd36",
+          "alias": "p13",
+          "itineraryIndex": 1,
+          "evidence": 5124
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:111",
+          "expectedCents": [
+            630
+          ],
+          "candidateCents": 505,
+          "source": "8ef16412c22e06e38fc214d49ff6b30bc46087be8a8ac61f7260364bf346cd36",
+          "alias": "p15",
+          "itineraryIndex": 2,
+          "evidence": 5126
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:117",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "d96ab38dd5419c6291df7e2c8e211143c463d0fe135c2ec730308a9838a2bc39",
+          "alias": "p4",
+          "itineraryIndex": 2,
+          "evidence": 5131
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:122",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "d96ab38dd5419c6291df7e2c8e211143c463d0fe135c2ec730308a9838a2bc39",
+          "alias": "p9",
+          "itineraryIndex": 1,
+          "evidence": 5136
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:13",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "a60a009a00752d357f6c6b6b346524da6321879ad0e2a219ddf39338d72841e3",
+          "alias": "p1",
+          "itineraryIndex": 1,
+          "evidence": 5141
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:146",
+          "expectedCents": [
+            1030
+          ],
+          "candidateCents": 910,
+          "source": "4d58b9c116f6389e03e842b43c5f9e22ee4d4c92cc87199272ae97d4bc12b230",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 5158
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:15",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "4d58b9c116f6389e03e842b43c5f9e22ee4d4c92cc87199272ae97d4bc12b230",
+          "alias": "p6",
+          "itineraryIndex": 1,
+          "evidence": 5162
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:150",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "4d58b9c116f6389e03e842b43c5f9e22ee4d4c92cc87199272ae97d4bc12b230",
+          "alias": "p7",
+          "itineraryIndex": 2,
+          "evidence": 5163
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:153",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "4d58b9c116f6389e03e842b43c5f9e22ee4d4c92cc87199272ae97d4bc12b230",
+          "alias": "p10",
+          "itineraryIndex": 1,
+          "evidence": 5166
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:155",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1095,
+          "source": "4d58b9c116f6389e03e842b43c5f9e22ee4d4c92cc87199272ae97d4bc12b230",
+          "alias": "p12",
+          "itineraryIndex": 1,
+          "evidence": 5168
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:157",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1275,
+          "source": "4d58b9c116f6389e03e842b43c5f9e22ee4d4c92cc87199272ae97d4bc12b230",
+          "alias": "p14",
+          "itineraryIndex": 2,
+          "evidence": 5170
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:161",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "1ff492596e6f71ba4214aaaf1fcfa010054df0433e168a6b2cfbaad5626267e7",
+          "alias": "p3",
+          "itineraryIndex": 1,
+          "evidence": 5175
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:163",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "1ff492596e6f71ba4214aaaf1fcfa010054df0433e168a6b2cfbaad5626267e7",
+          "alias": "p5",
+          "itineraryIndex": 1,
+          "evidence": 5177
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:165",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "1ff492596e6f71ba4214aaaf1fcfa010054df0433e168a6b2cfbaad5626267e7",
+          "alias": "p6",
+          "itineraryIndex": 1,
+          "evidence": 5178
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:166",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "1ff492596e6f71ba4214aaaf1fcfa010054df0433e168a6b2cfbaad5626267e7",
+          "alias": "p7",
+          "itineraryIndex": 1,
+          "evidence": 5179
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:167",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1095,
+          "source": "1ff492596e6f71ba4214aaaf1fcfa010054df0433e168a6b2cfbaad5626267e7",
+          "alias": "p8",
+          "itineraryIndex": 2,
+          "evidence": 5180
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:17",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1275,
+          "source": "1ff492596e6f71ba4214aaaf1fcfa010054df0433e168a6b2cfbaad5626267e7",
+          "alias": "p11",
+          "itineraryIndex": 1,
+          "evidence": 5183
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:18",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "91716a5ac07f79c00a1e88cf01789d29099f3f90b217a170f69df33cc73b567b",
+          "alias": "p1",
+          "itineraryIndex": 1,
+          "evidence": 5189
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:19",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "91716a5ac07f79c00a1e88cf01789d29099f3f90b217a170f69df33cc73b567b",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 5190
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:20",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "91716a5ac07f79c00a1e88cf01789d29099f3f90b217a170f69df33cc73b567b",
+          "alias": "p4",
+          "itineraryIndex": 2,
+          "evidence": 5191
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:23",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "91716a5ac07f79c00a1e88cf01789d29099f3f90b217a170f69df33cc73b567b",
+          "alias": "p7",
+          "itineraryIndex": 2,
+          "evidence": 5194
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:36",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "3eba2df00f39f2522c98c8ad4c476476b44d0cd73d44c1d90612ea4caf9d9d53",
+          "alias": "p5",
+          "itineraryIndex": 1,
+          "evidence": 5203
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:44",
+          "expectedCents": [
+            1850
+          ],
+          "candidateCents": 1430,
+          "source": "3eba2df00f39f2522c98c8ad4c476476b44d0cd73d44c1d90612ea4caf9d9d53",
+          "alias": "p14",
+          "itineraryIndex": 1,
+          "evidence": 5210
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:48",
+          "expectedCents": [
+            1485
+          ],
+          "candidateCents": 1305,
+          "source": "99ff4f37c777840ec58931fefd5a9ecf4f8ac01af7129b3dd0c6b079b70253df",
+          "alias": "p1",
+          "itineraryIndex": 1,
+          "evidence": 5212
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:49",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "99ff4f37c777840ec58931fefd5a9ecf4f8ac01af7129b3dd0c6b079b70253df",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 5213
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:50",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "99ff4f37c777840ec58931fefd5a9ecf4f8ac01af7129b3dd0c6b079b70253df",
+          "alias": "p4",
+          "itineraryIndex": 1,
+          "evidence": 5215
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:54",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "99ff4f37c777840ec58931fefd5a9ecf4f8ac01af7129b3dd0c6b079b70253df",
+          "alias": "p7",
+          "itineraryIndex": 1,
+          "evidence": 5218
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:61",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "99ff4f37c777840ec58931fefd5a9ecf4f8ac01af7129b3dd0c6b079b70253df",
+          "alias": "p15",
+          "itineraryIndex": 1,
+          "evidence": 5225
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:67",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "913ba0a077ceb2e26744fdd16ae3936ffec6aa5b0f419f6930a543039e6e0db7",
+          "alias": "p4",
+          "itineraryIndex": 1,
+          "evidence": 5229
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:69",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1180,
+          "source": "913ba0a077ceb2e26744fdd16ae3936ffec6aa5b0f419f6930a543039e6e0db7",
+          "alias": "p6",
+          "itineraryIndex": 2,
+          "evidence": 5231
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:72",
+          "expectedCents": [
+            1120
+          ],
+          "candidateCents": 970,
+          "source": "913ba0a077ceb2e26744fdd16ae3936ffec6aa5b0f419f6930a543039e6e0db7",
+          "alias": "p10",
+          "itineraryIndex": 2,
+          "evidence": 5234
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:76",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "913ba0a077ceb2e26744fdd16ae3936ffec6aa5b0f419f6930a543039e6e0db7",
+          "alias": "p14",
+          "itineraryIndex": 1,
+          "evidence": 5238
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:80",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "914718c64c5496ccbe37843726dc724766ee5bfe671154ff44a330d77679aa5f",
+          "alias": "p3",
+          "itineraryIndex": 2,
+          "evidence": 5241
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:86",
+          "expectedCents": [
+            1030
+          ],
+          "candidateCents": 910,
+          "source": "914718c64c5496ccbe37843726dc724766ee5bfe671154ff44a330d77679aa5f",
+          "alias": "p8",
+          "itineraryIndex": 2,
+          "evidence": 5246
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:87",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "914718c64c5496ccbe37843726dc724766ee5bfe671154ff44a330d77679aa5f",
+          "alias": "p9",
+          "itineraryIndex": 1,
+          "evidence": 5247
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:89",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "914718c64c5496ccbe37843726dc724766ee5bfe671154ff44a330d77679aa5f",
+          "alias": "p10",
+          "itineraryIndex": 1,
+          "evidence": 5248
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:90",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "914718c64c5496ccbe37843726dc724766ee5bfe671154ff44a330d77679aa5f",
+          "alias": "p12",
+          "itineraryIndex": 1,
+          "evidence": 5249
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:94",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "ba9d935b25630677259d77c9d401196bcb9e5a10f82e66370de3b585f53d194a",
+          "alias": "p0",
+          "itineraryIndex": 1,
+          "evidence": 5251
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:95",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "ba9d935b25630677259d77c9d401196bcb9e5a10f82e66370de3b585f53d194a",
+          "alias": "p1",
+          "itineraryIndex": 1,
+          "evidence": 5252
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:96",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "ba9d935b25630677259d77c9d401196bcb9e5a10f82e66370de3b585f53d194a",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 5253
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:97",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "ba9d935b25630677259d77c9d401196bcb9e5a10f82e66370de3b585f53d194a",
+          "alias": "p3",
+          "itineraryIndex": 1,
+          "evidence": 5254
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:98",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "ba9d935b25630677259d77c9d401196bcb9e5a10f82e66370de3b585f53d194a",
+          "alias": "p4",
+          "itineraryIndex": 2,
+          "evidence": 5255
+        },
+        {
+          "from": "njt-rail:109",
+          "to": "njt-rail:99",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "ba9d935b25630677259d77c9d401196bcb9e5a10f82e66370de3b585f53d194a",
+          "alias": "p5",
+          "itineraryIndex": 1,
+          "evidence": 5256
+        },
+        {
+          "from": "njt-rail:111",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            630
+          ],
+          "candidateCents": 505,
+          "source": "0a0ecf9fcd1a8d1e3bf04a43011e57497cbfac76da243f88ef62a6f5c264e2c6",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 5420
+        },
+        {
+          "from": "njt-rail:111",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 505,
+          "source": "0a0ecf9fcd1a8d1e3bf04a43011e57497cbfac76da243f88ef62a6f5c264e2c6",
+          "alias": "p4",
+          "itineraryIndex": 0,
+          "evidence": 5422
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:105",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "82cf96d46d5e5fe616887c5dccbf7b6d72fc069aa514fdd57b271f8f9174fa18",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 5569
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:111",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 505,
+          "source": "82cf96d46d5e5fe616887c5dccbf7b6d72fc069aa514fdd57b271f8f9174fa18",
+          "alias": "p6",
+          "itineraryIndex": 1,
+          "evidence": 5574
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:116",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1030,
+          "source": "82cf96d46d5e5fe616887c5dccbf7b6d72fc069aa514fdd57b271f8f9174fa18",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 5577
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:119",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "82cf96d46d5e5fe616887c5dccbf7b6d72fc069aa514fdd57b271f8f9174fa18",
+          "alias": "p12",
+          "itineraryIndex": 0,
+          "evidence": 5580
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:120",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "82cf96d46d5e5fe616887c5dccbf7b6d72fc069aa514fdd57b271f8f9174fa18",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 5581
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:121",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "82cf96d46d5e5fe616887c5dccbf7b6d72fc069aa514fdd57b271f8f9174fa18",
+          "alias": "p14",
+          "itineraryIndex": 0,
+          "evidence": 5582
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:128",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 875,
+          "source": "cab8c083205217ddb0c076cd89ad67dc5fd52314030fffad8f6e3c1db588e476",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 5587
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:133",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "cab8c083205217ddb0c076cd89ad67dc5fd52314030fffad8f6e3c1db588e476",
+          "alias": "p11",
+          "itineraryIndex": 0,
+          "evidence": 5592
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:135",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "cab8c083205217ddb0c076cd89ad67dc5fd52314030fffad8f6e3c1db588e476",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 5594
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:136",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "cab8c083205217ddb0c076cd89ad67dc5fd52314030fffad8f6e3c1db588e476",
+          "alias": "p14",
+          "itineraryIndex": 0,
+          "evidence": 5595
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:139",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1180,
+          "source": "db9f3302bfa8ce3f405d159190e7d5a1b9e72cef48f659e93e8cb25559ff1061",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 5598
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:140",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "db9f3302bfa8ce3f405d159190e7d5a1b9e72cef48f659e93e8cb25559ff1061",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 5599
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:142",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 660,
+          "source": "db9f3302bfa8ce3f405d159190e7d5a1b9e72cef48f659e93e8cb25559ff1061",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 5601
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:154",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "0744629922b54bbb636323253dd844bbf3e0d47a5ce65215ff1a3a1fed32fd47",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 5614
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:156",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "0744629922b54bbb636323253dd844bbf3e0d47a5ce65215ff1a3a1fed32fd47",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 5616
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:162",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1305,
+          "source": "0744629922b54bbb636323253dd844bbf3e0d47a5ce65215ff1a3a1fed32fd47",
+          "alias": "p10",
+          "itineraryIndex": 0,
+          "evidence": 5623
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:168",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "0744629922b54bbb636323253dd844bbf3e0d47a5ce65215ff1a3a1fed32fd47",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 5628
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:170",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "10af8b3a27a9761140c5e852a310d2eb42404bfe7c12649de2929ac2e98c825d",
+          "alias": "p2",
+          "itineraryIndex": 0,
+          "evidence": 5631
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:175",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "10af8b3a27a9761140c5e852a310d2eb42404bfe7c12649de2929ac2e98c825d",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 5634
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:176",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 660,
+          "source": "10af8b3a27a9761140c5e852a310d2eb42404bfe7c12649de2929ac2e98c825d",
+          "alias": "p6",
+          "itineraryIndex": 0,
+          "evidence": 5635
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:25",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "10af8b3a27a9761140c5e852a310d2eb42404bfe7c12649de2929ac2e98c825d",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 5643
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:29",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 875,
+          "source": "1ba4a3f39b77ed8db5fad5ba324bdff490437309f9a32c9cd1d4a574bc0dcb6f",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 5646
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:3",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1430,
+          "source": "1ba4a3f39b77ed8db5fad5ba324bdff490437309f9a32c9cd1d4a574bc0dcb6f",
+          "alias": "p4",
+          "itineraryIndex": 0,
+          "evidence": 5647
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:32",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 660,
+          "source": "1ba4a3f39b77ed8db5fad5ba324bdff490437309f9a32c9cd1d4a574bc0dcb6f",
+          "alias": "p7",
+          "itineraryIndex": 0,
+          "evidence": 5650
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:41",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1120,
+          "source": "384f324a64c695796a7d9e2bd2842ad4009d4c8bf6a4f5c7013ea8cbd9f24fa4",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 5658
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:46",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "384f324a64c695796a7d9e2bd2842ad4009d4c8bf6a4f5c7013ea8cbd9f24fa4",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 5661
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:5",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 875,
+          "source": "384f324a64c695796a7d9e2bd2842ad4009d4c8bf6a4f5c7013ea8cbd9f24fa4",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 5665
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:51",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1120,
+          "source": "384f324a64c695796a7d9e2bd2842ad4009d4c8bf6a4f5c7013ea8cbd9f24fa4",
+          "alias": "p11",
+          "itineraryIndex": 0,
+          "evidence": 5667
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:52",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1120,
+          "source": "384f324a64c695796a7d9e2bd2842ad4009d4c8bf6a4f5c7013ea8cbd9f24fa4",
+          "alias": "p12",
+          "itineraryIndex": 0,
+          "evidence": 5668
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:58",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1030,
+          "source": "36c84ac462f5b980e01e03946bb4ae29e58d42d8eaca1cc81023c3d3cd2beb16",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 5671
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:62",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "36c84ac462f5b980e01e03946bb4ae29e58d42d8eaca1cc81023c3d3cd2beb16",
+          "alias": "p6",
+          "itineraryIndex": 0,
+          "evidence": 5676
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 505,
+          "source": "36c84ac462f5b980e01e03946bb4ae29e58d42d8eaca1cc81023c3d3cd2beb16",
+          "alias": "p7",
+          "itineraryIndex": 1,
+          "evidence": 5677
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:64",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1305,
+          "source": "36c84ac462f5b980e01e03946bb4ae29e58d42d8eaca1cc81023c3d3cd2beb16",
+          "alias": "p8",
+          "itineraryIndex": 0,
+          "evidence": 5678
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:75",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 630,
+          "source": "e3d55577c1ed78e54a5f4d650ea247d53a65024f6f1df8f0be4dcd3eb644d76e",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 5688
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:78",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "e3d55577c1ed78e54a5f4d650ea247d53a65024f6f1df8f0be4dcd3eb644d76e",
+          "alias": "p6",
+          "itineraryIndex": 0,
+          "evidence": 5691
+        },
+        {
+          "from": "njt-rail:112",
+          "to": "njt-rail:91",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "4a86ec057152af6b42a46eebfbdef9370b335e74775da1860fface5ae5e4ef86",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 5702
+        },
+        {
+          "from": "njt-rail:113",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1950,
+          "source": "896c8c628be77c7338c4156aa22a4b27dde84a6dd720810badfd0de7a031f433",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 5831
+        },
+        {
+          "from": "njt-rail:114",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            365
+          ],
+          "candidateCents": 875,
+          "source": "e3a82437019a24a5e21d42b747f9fd7285d28f55b40a4b55c20a6a853056980d",
+          "alias": "p11",
+          "itineraryIndex": 0,
+          "evidence": 5997
+        },
+        {
+          "from": "njt-rail:116",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1030,
+          "source": "b8915ab2a8d2c64534c1bb6ce579f1a1c366487ff15e730099c0149948c9bb8d",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 6050
+        },
+        {
+          "from": "njt-rail:117",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "70ab08e1e0ec41cf0aad48ac934fdded7f652e138e08e165a219c31d02f7fc32",
+          "alias": "p12",
+          "itineraryIndex": 1,
+          "evidence": 6206
+        },
+        {
+          "from": "njt-rail:119",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "930f6b6aa3835d10a4186989483910c9297a3cc474241aa600e4771fc5f3a69a",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 6378
+        },
+        {
+          "from": "njt-rail:120",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "1f4986837c7cc24258fc002fcbad560de8ffa240e42a3e14e412e07a7190fa97",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 6538
+        },
+        {
+          "from": "njt-rail:121",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "ee84d1ad81c8429fa0a7943643851643b79578413d91bf4bc11832e978e19e02",
+          "alias": "p7",
+          "itineraryIndex": 0,
+          "evidence": 6698
+        },
+        {
+          "from": "njt-rail:122",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "5e1666f5ed2a0f918ce5105bd909e83652660c2a57605fda6819e1fa88bc2d6f",
+          "alias": "p6",
+          "itineraryIndex": 1,
+          "evidence": 6850
+        },
+        {
+          "from": "njt-rail:124",
+          "to": "njt-rail:56",
+          "expectedCents": [
+            575
+          ],
+          "candidateCents": 785,
+          "source": "bd34400a7ad0c7624478f3570cac17b1c562ea0ea9ba6e59c6c1ba494379a5ac",
+          "alias": "p5",
+          "itineraryIndex": 2,
+          "evidence": 7181
+        },
+        {
+          "from": "njt-rail:124",
+          "to": "njt-rail:8",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 785,
+          "source": "9faa73be2d82732d8fcfbfd892c33c3a34ed27281757098af015e59deb0acb59",
+          "alias": "p14",
+          "itineraryIndex": 2,
+          "evidence": 7184
+        },
+        {
+          "from": "njt-rail:125",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1485,
+          "source": "6675de185ef460534dbbdf91df44226cfb1dc3b5c441ff48e513ed591b3c8596",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 7314
+        },
+        {
+          "from": "njt-rail:126",
+          "to": "njt-rail:56",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1245,
+          "source": "8aa6639bbe2744d35ab1a09694e273e33a9e06ce2c90f7bb4947c9188b2da680",
+          "alias": "p9",
+          "itineraryIndex": 2,
+          "evidence": 7357
+        },
+        {
+          "from": "njt-rail:126",
+          "to": "njt-rail:8",
+          "expectedCents": [
+            845
+          ],
+          "candidateCents": 1245,
+          "source": "d7c6aa12732a0f813c3bb9ffe18a6b0d5d90f5b9fa83ee9e6dea7d4492ee30fc",
+          "alias": "p2",
+          "itineraryIndex": 2,
+          "evidence": 7360
+        },
+        {
+          "from": "njt-rail:127",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1430,
+          "source": "e3b54b1d9820b0a75c01ea4f0c7853a763f51b96defa086b7613a6a2a9548f5f",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 7479
+        },
+        {
+          "from": "njt-rail:128",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 875,
+          "source": "7a1bf7e6515f62ba9eebf619e1ba2e96dd54ce9edeb5c151535eeae42c7a00cd",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 7527
+        },
+        {
+          "from": "njt-rail:13",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "db2ee2cc97a3daa9fd6180fec1879adf792b8cf1a19f77a21a63b40c3926701f",
+          "alias": "p6",
+          "itineraryIndex": 1,
+          "evidence": 7687
+        },
+        {
+          "from": "njt-rail:131",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1640
+          ],
+          "candidateCents": 2160,
+          "source": "3b47435e1a235d4b862303b711b42fa8b38a7020760f5780f87d90eb46b2ab73",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 7990
+        },
+        {
+          "from": "njt-rail:132",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1950,
+          "source": "446aae83e69aba42e856510984c16f1a1ab7594ebe4cbd44e8e0c20ceabc3cfc",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 8155
+        },
+        {
+          "from": "njt-rail:133",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "c49aa988fe9d734a7e6d7a6de4b0ea64762ec9bce9dedd74fb4909b201a781cd",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 8209
+        },
+        {
+          "from": "njt-rail:134",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 1120,
+          "source": "444ef96ae61a4f7e622c629eec2344d100278fd491745bb31dfdbcc350d195e5",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 8484
+        },
+        {
+          "from": "njt-rail:135",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "6324df30926e2f7cbcc2aaef67886b538515a9cc5b1fc1a8da46ccf9cb1648fb",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 8535
+        },
+        {
+          "from": "njt-rail:136",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "18bde7eb7c09e85e83bf3cae47ad3e9295e9be34ba19f822c92dbd6c9225d101",
+          "alias": "p7",
+          "itineraryIndex": 0,
+          "evidence": 8694
+        },
+        {
+          "from": "njt-rail:137",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1850,
+          "source": "267ffcf379171d84599fe2f208b0c52b86e20a9f547677f3e37a3ab2a35f8507",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 8956
+        },
+        {
+          "from": "njt-rail:138",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1950,
+          "source": "646994e49a7ada4a6a7b23bd1a35715d3a2b48dcd1e19d3bf2cf7a270fd56360",
+          "alias": "p11",
+          "itineraryIndex": 0,
+          "evidence": 9122
+        },
+        {
+          "from": "njt-rail:139",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1180,
+          "source": "fb4e5020c27a11f95074f940605f3b32bf218fdc72fc1c3ed665d7f87d35280d",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 9175
+        },
+        {
+          "from": "njt-rail:140",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "27b8e861080854cb8003995ff75d57d07852de793d21ff365abd3940f37e5bc9",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 9334
+        },
+        {
+          "from": "njt-rail:141",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 940,
+          "source": "37a6370432ad203990277a62ad0d5e3e448eb474688263c6053c6b1e33b3682f",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 9598
+        },
+        {
+          "from": "njt-rail:142",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 660,
+          "source": "0be9243dc0f9acd20c2b2885aa5f7617e747824c2db2e342dcfcfc1330903c46",
+          "alias": "p21",
+          "itineraryIndex": 0,
+          "evidence": 9643
+        },
+        {
+          "from": "njt-rail:142",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 365,
+          "source": "79a003e48f09e0c83c8628f316e0af7e9aff7dc3f04faabfbe93396f6a8c8e61",
+          "alias": "p5",
+          "itineraryIndex": 2,
+          "evidence": 9750
+        },
+        {
+          "from": "njt-rail:145",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 365,
+          "source": "7378b2f552372b7b562c6a319c1bb3fc71c22e304a6f940b515fbc5d92a1f4aa",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 10022
+        },
+        {
+          "from": "njt-rail:146",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1030
+          ],
+          "candidateCents": 910,
+          "source": "49818c712cd2cab30fb146e2736abe37069b7aa485fa4fc4195474564961fa12",
+          "alias": "p24",
+          "itineraryIndex": 1,
+          "evidence": 10097
+        },
+        {
+          "from": "njt-rail:146",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1095,
+          "source": "c21b695be4e82c006e4fdeccd16ae5138fe6ce2af02062c69a5857a73f73eb20",
+          "alias": "p11",
+          "itineraryIndex": 1,
+          "evidence": 10222
+        },
+        {
+          "from": "njt-rail:148",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1850,
+          "source": "d9b47abed4b30b37ff56d33de8544db58636e68fba862870afd9b44eef08bb69",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 10385
+        },
+        {
+          "from": "njt-rail:149",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1610,
+          "source": "8a1ebfdb6c32141be01e45a6c0cb4b6891c67d2ab458078d4d7e707fff3135c3",
+          "alias": "p17",
+          "itineraryIndex": 0,
+          "evidence": 10553
+        },
+        {
+          "from": "njt-rail:15",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "b8fe13e1d1e4502d69e6d4ebf8982275c0f02e206d3d39f3e32e29a6def05771",
+          "alias": "p0",
+          "itineraryIndex": 1,
+          "evidence": 10602
+        },
+        {
+          "from": "njt-rail:150",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "2f23398260cd947b3b34a8dfe087355be49d4eb3f3b50c4da286b326f5f2fb1c",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 10778
+        },
+        {
+          "from": "njt-rail:151",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1515
+          ],
+          "candidateCents": 2035,
+          "source": "7333e67899ed473e5a6950f40505672dc27e364c0912a1c790e725ac88ac9a07",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 11082
+        },
+        {
+          "from": "njt-rail:153",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "0a033470230646aa6d98f1f6e0c23b6cf1421f8796c336df8933ca6b6203fc03",
+          "alias": "p8",
+          "itineraryIndex": 1,
+          "evidence": 11284
+        },
+        {
+          "from": "njt-rail:154",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "15f76b1f8bf2d3ab8f14490f380c45fe78a89b96a8a32d223e657780ab25e328",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 11474
+        },
+        {
+          "from": "njt-rail:156",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "c10f09aecefb4d6fc3fee155d460444762824f9e0384816abec731c90c0a7bb5",
+          "alias": "p17",
+          "itineraryIndex": 0,
+          "evidence": 11800
+        },
+        {
+          "from": "njt-rail:157",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1275
+          ],
+          "candidateCents": 1430,
+          "source": "27a380ecfc72985cf58572edc7943b11df9fe280de4f4aabf0123ef2a585cfcc",
+          "alias": "p19",
+          "itineraryIndex": 2,
+          "evidence": 11958
+        },
+        {
+          "from": "njt-rail:157",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1275
+          ],
+          "candidateCents": 1430,
+          "source": "1054d49a16386e3b7adc01173b86a6a319b4e94ed04acd9db187d91494af9c63",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 12066
+        },
+        {
+          "from": "njt-rail:158",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1515
+          ],
+          "candidateCents": 2035,
+          "source": "674c91408f23848213cd3457906304441eaa1c8c4b08e45584ac4fef2329b6ef",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 12233
+        },
+        {
+          "from": "njt-rail:16",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1515
+          ],
+          "candidateCents": 2035,
+          "source": "cbe676766396fbb6f0ef3db116f8b598edad727f3d159cbaab8a26669f601d27",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 12408
+        },
+        {
+          "from": "njt-rail:160",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            365
+          ],
+          "candidateCents": 875,
+          "source": "831ccaf09f07f386886a127ec9ee5146fa4fadba1fc7cc8e235afb1f57090bc6",
+          "alias": "p11",
+          "itineraryIndex": 0,
+          "evidence": 12565
+        },
+        {
+          "from": "njt-rail:161",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "3fc41b1202418d6bb7f97847cc1526f951afca72a1f8d6c28f5bb711f1245ce5",
+          "alias": "p26",
+          "itineraryIndex": 1,
+          "evidence": 12611
+        },
+        {
+          "from": "njt-rail:162",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1305,
+          "source": "1f5d8c5dbedc8d016d5c0e000833eea3ad62dada550465a3589bf82ba165e599",
+          "alias": "p31",
+          "itineraryIndex": 0,
+          "evidence": 12788
+        },
+        {
+          "from": "njt-rail:163",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "0ddde93f7cd2baf720855390c4b6218559ee4b1a30c2aec45ce1a6b05308845d",
+          "alias": "p30",
+          "itineraryIndex": 1,
+          "evidence": 12948
+        },
+        {
+          "from": "njt-rail:165",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "019b0fe79029cac756c4fcf6b995b3c6aabe8ccd1df4fa7c7a7f0db6d2d2721b",
+          "alias": "p0",
+          "itineraryIndex": 1,
+          "evidence": 13123
+        },
+        {
+          "from": "njt-rail:166",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "84c67fae90d686ea4508b64e80928b7ec4acc822c928d6347d9ceb977152cbe1",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 13298
+        },
+        {
+          "from": "njt-rail:167",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1430,
+          "source": "164d63064837c4f70352fc1e0b6df4df22995716ed1d2b59686d83dc1ab19512",
+          "alias": "p4",
+          "itineraryIndex": 2,
+          "evidence": 13466
+        },
+        {
+          "from": "njt-rail:167",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1430,
+          "source": "164d63064837c4f70352fc1e0b6df4df22995716ed1d2b59686d83dc1ab19512",
+          "alias": "p7",
+          "itineraryIndex": 2,
+          "evidence": 13469
+        },
+        {
+          "from": "njt-rail:167",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1430,
+          "source": "cd93f5ac5701a5f5064a267c37070517f1dd2853e5ec17a62872c73542e4380b",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 13576
+        },
+        {
+          "from": "njt-rail:168",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "4162df807ace09fc398d976560edf368ae920fb86aa57384414c53b3bbf12510",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 13629
+        },
+        {
+          "from": "njt-rail:169",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 1120,
+          "source": "2bc360abdcd718726757122f4ee12a934ec115aa6aa40c967bf83dfeb6fd8292",
+          "alias": "p27",
+          "itineraryIndex": 0,
+          "evidence": 13895
+        },
+        {
+          "from": "njt-rail:17",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1275,
+          "source": "fff4a80c8621d7d2d170ab1be2fd151f2b0311a3924798224088f12af33b579a",
+          "alias": "p10",
+          "itineraryIndex": 1,
+          "evidence": 13941
+        },
+        {
+          "from": "njt-rail:170",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "6e2e590020ee72ba588a71134120a53328cd2d3b5c745f86c0de251266590b74",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 14131
+        },
+        {
+          "from": "njt-rail:171",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1950,
+          "source": "3accda6baea378e50f9adb9689f74fe34c25fdba122edbd3b8f80ee5b4f0695b",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 14398
+        },
+        {
+          "from": "njt-rail:174",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 1305,
+          "source": "e9045e841716130a195a1d58a7c1c8ab37795dc35b6ff4c1715dc5712e639f47",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 14565
+        },
+        {
+          "from": "njt-rail:175",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "19caf126fcd4e776a5c2e7d7fa202e765390d0d5382e75130dadada73f81835f",
+          "alias": "p21",
+          "itineraryIndex": 0,
+          "evidence": 14616
+        },
+        {
+          "from": "njt-rail:176",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 660,
+          "source": "02a6a1a1f54df8cdb6042806eb37075b26b9011cad92a0eb68adb449332a4c11",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 14776
+        },
+        {
+          "from": "njt-rail:18",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "4d92f337e7d219ff1e6778a626c406cdc5b3cce969ba2b97b66e75ecaa134d7d",
+          "alias": "p22",
+          "itineraryIndex": 1,
+          "evidence": 14935
+        },
+        {
+          "from": "njt-rail:19",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "c7daea1f0cb0913c42165495c4e71203bdb8bf996f1f4dc0d404c1a4b2057ffe",
+          "alias": "p24",
+          "itineraryIndex": 1,
+          "evidence": 15122
+        },
+        {
+          "from": "njt-rail:20",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1430,
+          "source": "2206798c05d4a10bb4462e9f67dbbddaf1af1cae5e6bc31eae294322192aca00",
+          "alias": "p28",
+          "itineraryIndex": 2,
+          "evidence": 15293
+        },
+        {
+          "from": "njt-rail:20",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1430,
+          "source": "2206798c05d4a10bb4462e9f67dbbddaf1af1cae5e6bc31eae294322192aca00",
+          "alias": "p31",
+          "itineraryIndex": 2,
+          "evidence": 15296
+        },
+        {
+          "from": "njt-rail:20",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1430,
+          "source": "7f3d73c7373843c9991dd9a19caf2b9487a7239afd30ca5523e0f29cbf0bc424",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 15405
+        },
+        {
+          "from": "njt-rail:21",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1700,
+          "source": "45e974688f4e478374224c9647e1b2e78e325cbaef0c5b51556557dd95013331",
+          "alias": "p17",
+          "itineraryIndex": 0,
+          "evidence": 15561
+        },
+        {
+          "from": "njt-rail:22",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "7aaaa8647c97e030b30275443960749f7250874379a8834d9982681e70acb2f8",
+          "alias": "p19",
+          "itineraryIndex": 0,
+          "evidence": 15724
+        },
+        {
+          "from": "njt-rail:23",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "e94073f42bc2c8c849b4d0a63f5dfc0f2feff292e3368ae04af48ef73b44602f",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 15774
+        },
+        {
+          "from": "njt-rail:24",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1275
+          ],
+          "candidateCents": 1795,
+          "source": "b8b49cf737c23279722ce0a51c057a27ac1fb72402c8a94960e5956e3fcb8e80",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 16047
+        },
+        {
+          "from": "njt-rail:25",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 940,
+          "source": "10359467a9e9afa77e120f578dd3500da41861363fefbf00331a58003a831d2e",
+          "alias": "p9",
+          "itineraryIndex": 0,
+          "evidence": 16093
+        },
+        {
+          "from": "njt-rail:27",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1180,
+          "source": "b2abe16977afac758ee0f34d839e27f02b846c52aec5079b4f53ebc494175235",
+          "alias": "p10",
+          "itineraryIndex": 1,
+          "evidence": 16258
+        },
+        {
+          "from": "njt-rail:28",
+          "to": "njt-rail:56",
+          "expectedCents": [
+            575
+          ],
+          "candidateCents": 785,
+          "source": "6621c1ea3a4cb97bd895628f4589fbf1ea8a633524780b6954d156a03f20f352",
+          "alias": "p23",
+          "itineraryIndex": 2,
+          "evidence": 16433
+        },
+        {
+          "from": "njt-rail:28",
+          "to": "njt-rail:8",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 785,
+          "source": "acb7b3418078f9a7ea1b208ffd8814a845223cd443288a0c9c3c2316b2f6cfac",
+          "alias": "p16",
+          "itineraryIndex": 2,
+          "evidence": 16436
+        },
+        {
+          "from": "njt-rail:29",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 875,
+          "source": "7d6686404d62f15406aa74670c8066120222266a026495015ba492343deda1cc",
+          "alias": "p17",
+          "itineraryIndex": 0,
+          "evidence": 16451
+        },
+        {
+          "from": "njt-rail:3",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1430,
+          "source": "f63dac8f6246721c7ef8423d34d9719136566f4b76081a34645bae3b8447c4a2",
+          "alias": "p19",
+          "itineraryIndex": 0,
+          "evidence": 16609
+        },
+        {
+          "from": "njt-rail:30",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1485
+          ],
+          "candidateCents": 1305,
+          "source": "0c10ea04f42fa5f88ee8056693e6e918e1a8f82f7356440ce9c8a6dd497b2192",
+          "alias": "p18",
+          "itineraryIndex": 1,
+          "evidence": 16769
+        },
+        {
+          "from": "njt-rail:31",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 1030,
+          "source": "a9ca66256e5180dddb80622107426ee180845f556127d55238a8d76def40caff",
+          "alias": "p7",
+          "itineraryIndex": 0,
+          "evidence": 17055
+        },
+        {
+          "from": "njt-rail:32",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 660,
+          "source": "48ddd8873b5c58290f10aad4fa43d4268cbb786d5bb0376f12e8c3cc77f381cd",
+          "alias": "p25",
+          "itineraryIndex": 0,
+          "evidence": 17102
+        },
+        {
+          "from": "njt-rail:33",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "32040095cf3d32fbe7f541830a6bee6e6797e7576ed38d9b7894dc4d176b6dc8",
+          "alias": "p24",
+          "itineraryIndex": 1,
+          "evidence": 17262
+        },
+        {
+          "from": "njt-rail:34",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1850
+          ],
+          "candidateCents": 1430,
+          "source": "0cbb49cc68dab6fb9cddfb8b91e56827d9f4223e23f2ec019788d8667c9fc5ac",
+          "alias": "p26",
+          "itineraryIndex": 1,
+          "evidence": 17446
+        },
+        {
+          "from": "njt-rail:35",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1485,
+          "source": "25dbab8502979a40616f6a6a79bcb06961d492f4e05213c47159bec77cdb7b2d",
+          "alias": "p15",
+          "itineraryIndex": 0,
+          "evidence": 17730
+        },
+        {
+          "from": "njt-rail:36",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "714a14fb3a53ffaef30160cf6f6855bcebc199846fd48f7be696e218fb3f5274",
+          "alias": "p30",
+          "itineraryIndex": 0,
+          "evidence": 17773
+        },
+        {
+          "from": "njt-rail:37",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 605,
+          "source": "b52923d5252854f7c2e98f5a7d5c7034a2d03d7febf3352589bf3a4aed8d2193",
+          "alias": "p3",
+          "itineraryIndex": 2,
+          "evidence": 17948
+        },
+        {
+          "from": "njt-rail:37",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1610,
+          "source": "14b695e9d7fac9645fe3793b4811273ce2c0a5fda5ea5f5087fc8aa61b348a11",
+          "alias": "p19",
+          "itineraryIndex": 0,
+          "evidence": 18072
+        },
+        {
+          "from": "njt-rail:39",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "54551caca0dc601367ce4a95f12e5523e013b0cf46bca57ab9015df787929010",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 18245
+        },
+        {
+          "from": "njt-rail:4",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "ce1f669dd8f1541362779b5d38ceb4b4a55537ecd72b9a758d866983f7e935c6",
+          "alias": "p25",
+          "itineraryIndex": 0,
+          "evidence": 18404
+        },
+        {
+          "from": "njt-rail:40",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            365
+          ],
+          "candidateCents": 875,
+          "source": "5d64da5bb0903e8add18fec555c034b1752c0a48042332361a44a4ee875abdaf",
+          "alias": "p27",
+          "itineraryIndex": 0,
+          "evidence": 18561
+        },
+        {
+          "from": "njt-rail:41",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1120,
+          "source": "3d01bda33c2639085d827005121dee7035492f529a1afce0586b31eb8074e0fe",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 18612
+        },
+        {
+          "from": "njt-rail:43",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 1180,
+          "source": "223afe1a89b75cac66aed3e8447039511c9e6f877aa22fa841b3d290d61438bc",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 18875
+        },
+        {
+          "from": "njt-rail:44",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1850
+          ],
+          "candidateCents": 1430,
+          "source": "863741f0d96575f73e8d09116a4ed991e981a642c477d774d5e99f9ba179e53c",
+          "alias": "p16",
+          "itineraryIndex": 1,
+          "evidence": 18921
+        },
+        {
+          "from": "njt-rail:46",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 815,
+          "source": "f8b4af0634b320a8889cb90582a23caf84748555d911cdd8f29d132552643d05",
+          "alias": "p21",
+          "itineraryIndex": 0,
+          "evidence": 19097
+        },
+        {
+          "from": "njt-rail:47",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            605
+          ],
+          "candidateCents": 1120,
+          "source": "35ff4647b72559687bf327f4e6ebd9ba20391f32bcb5c48f255219b4df2710eb",
+          "alias": "p7",
+          "itineraryIndex": 0,
+          "evidence": 19364
+        },
+        {
+          "from": "njt-rail:48",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1485
+          ],
+          "candidateCents": 1305,
+          "source": "6dbd4a855111293f06d54354dd7cb0502fd28a359a98c7eb86fc68e73a1d1c16",
+          "alias": "p22",
+          "itineraryIndex": 1,
+          "evidence": 19409
+        },
+        {
+          "from": "njt-rail:49",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "6bea092ab4ab339b289fd292c5418ffbdb6fd61d8d8ab4399d7b8c19ab3222f3",
+          "alias": "p24",
+          "itineraryIndex": 1,
+          "evidence": 19598
+        },
+        {
+          "from": "njt-rail:5",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 875,
+          "source": "2e2450f906231c06ff1f97437f235a125255e4a606519067a5af782f8f97cb78",
+          "alias": "p29",
+          "itineraryIndex": 0,
+          "evidence": 19787
+        },
+        {
+          "from": "njt-rail:50",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            815
+          ],
+          "candidateCents": 605,
+          "source": "2df3dbf13d0a29c77751fdb8a7edffb4f20e72f133e192955e97c69edf10b62d",
+          "alias": "p28",
+          "itineraryIndex": 1,
+          "evidence": 19946
+        },
+        {
+          "from": "njt-rail:52",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1120,
+          "source": "5ab00257eab48e13a32d448dc3d0394426ed8b1ca3eb90b544757e846486536b",
+          "alias": "p3",
+          "itineraryIndex": 0,
+          "evidence": 20113
+        },
+        {
+          "from": "njt-rail:54",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "15e8efa0c5bbd2ed41bbc1672e4c8428287bd0bef9e93bbb1fd2c08bd2a0a900",
+          "alias": "p2",
+          "itineraryIndex": 1,
+          "evidence": 20144
+        },
+        {
+          "from": "njt-rail:55",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "09003e1eda4365c3fb9d2c390c28f7b2bfa75bcd1c17043952e149b2ea0db7ef",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 20403
+        },
+        {
+          "from": "njt-rail:58",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1030,
+          "source": "e7c61bdfbfed70eb60dc88ae82e07b1c8178fb5dc1d03d9f96f57bdebe37e38b",
+          "alias": "p13",
+          "itineraryIndex": 0,
+          "evidence": 20468
+        },
+        {
+          "from": "njt-rail:59",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1825,
+          "source": "0ff3bdd0daead5d54c80bad664935ca808e0c82f9815233d7f38dc32450a1043",
+          "alias": "p31",
+          "itineraryIndex": 0,
+          "evidence": 20738
+        },
+        {
+          "from": "njt-rail:6",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "e3f97c484af0e7e360e792e6d5d1b16ec0859c9e10756cb4ab32bf5d6b285082",
+          "alias": "p1",
+          "itineraryIndex": 1,
+          "evidence": 20890
+        },
+        {
+          "from": "njt-rail:60",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "cc06186c5bb1b5930b75252ac0c8465be2f40cf1556540e801e44cc8c34f9a82",
+          "alias": "p3",
+          "itineraryIndex": 1,
+          "evidence": 21038
+        },
+        {
+          "from": "njt-rail:61",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "6ef0bf9218996066610acbe551defce78da6192029333ab3f6ae7b90e59eb283",
+          "alias": "p18",
+          "itineraryIndex": 1,
+          "evidence": 21082
+        },
+        {
+          "from": "njt-rail:61",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 1095,
+          "source": "ac80622b0126a4b4a916202a87aad091819081934b0ec4e7d54e745568c8d641",
+          "alias": "p5",
+          "itineraryIndex": 1,
+          "evidence": 21201
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:104",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 1305,
+          "source": "0e7e5374eeacc790b7d872095c23b3ada1a46b753368d65718051999a35db739",
+          "alias": "p18",
+          "itineraryIndex": 0,
+          "evidence": 21270
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:127",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1430,
+          "source": "a144d136ad231c0f2e85c388f3314d404ff10dcc09ff7a9d49ee25aa29108539",
+          "alias": "p7",
+          "itineraryIndex": 0,
+          "evidence": 21271
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:151",
+          "expectedCents": [
+            1515
+          ],
+          "candidateCents": 2035,
+          "source": "a32ff60f321042d90a7b68e4aa137bb4270a71ab970cfc22400d1c901cbb83dc",
+          "alias": "p1",
+          "itineraryIndex": 0,
+          "evidence": 21273
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:174",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 1305,
+          "source": "a32ff60f321042d90a7b68e4aa137bb4270a71ab970cfc22400d1c901cbb83dc",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 21275
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:37",
+          "expectedCents": [
+            1095
+          ],
+          "candidateCents": 1610,
+          "source": "0ec3a4aecaf4c414c46ab46bc840345e12bf9f52c30d11aeb5c5c6ef270c101c",
+          "alias": "p15",
+          "itineraryIndex": 1,
+          "evidence": 21279
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:4",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "0ec3a4aecaf4c414c46ab46bc840345e12bf9f52c30d11aeb5c5c6ef270c101c",
+          "alias": "p18",
+          "itineraryIndex": 0,
+          "evidence": 21280
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:59",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1825,
+          "source": "bdf2cdcf568a96abe3abd293d98b222d556c9101ca1f585a174ebef70da424fd",
+          "alias": "p5",
+          "itineraryIndex": 0,
+          "evidence": 21281
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:70",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 1030,
+          "source": "bdf2cdcf568a96abe3abd293d98b222d556c9101ca1f585a174ebef70da424fd",
+          "alias": "p16",
+          "itineraryIndex": 0,
+          "evidence": 21283
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:74",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "bdf2cdcf568a96abe3abd293d98b222d556c9101ca1f585a174ebef70da424fd",
+          "alias": "p20",
+          "itineraryIndex": 0,
+          "evidence": 21284
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:79",
+          "expectedCents": [
+            1515
+          ],
+          "candidateCents": 2035,
+          "source": "bdf2cdcf568a96abe3abd293d98b222d556c9101ca1f585a174ebef70da424fd",
+          "alias": "p25",
+          "itineraryIndex": 0,
+          "evidence": 21285
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:82",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 1305,
+          "source": "bdf2cdcf568a96abe3abd293d98b222d556c9101ca1f585a174ebef70da424fd",
+          "alias": "p28",
+          "itineraryIndex": 1,
+          "evidence": 21286
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:84",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1850,
+          "source": "bdf2cdcf568a96abe3abd293d98b222d556c9101ca1f585a174ebef70da424fd",
+          "alias": "p30",
+          "itineraryIndex": 0,
+          "evidence": 21287
+        },
+        {
+          "from": "njt-rail:63",
+          "to": "njt-rail:99",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 605,
+          "source": "781a5aac00d3deee1a2150abc3f7288d0241843cd8d2c04651d379730d976b40",
+          "alias": "p13",
+          "itineraryIndex": 2,
+          "evidence": 21301
+        },
+        {
+          "from": "njt-rail:64",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1305,
+          "source": "781a5aac00d3deee1a2150abc3f7288d0241843cd8d2c04651d379730d976b40",
+          "alias": "p27",
+          "itineraryIndex": 0,
+          "evidence": 21316
+        },
+        {
+          "from": "njt-rail:65",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1700,
+          "source": "295772aeb2079f2113c0ae9d7102c9fba941da75b6fb0768bd0b21af925d5954",
+          "alias": "p14",
+          "itineraryIndex": 0,
+          "evidence": 21580
+        },
+        {
+          "from": "njt-rail:67",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "f4dc4c69be0cd5fbb9c645dcdfb159f2b78d535a8762f0cad9db29c1a909eabf",
+          "alias": "p28",
+          "itineraryIndex": 1,
+          "evidence": 21622
+        },
+        {
+          "from": "njt-rail:68",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "a8c4ecaaa7a5da8a89e80b499775d2f9d8da5aabc960f0d2b80b281f97f4de88",
+          "alias": "p18",
+          "itineraryIndex": 1,
+          "evidence": 21883
+        },
+        {
+          "from": "njt-rail:69",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1305
+          ],
+          "candidateCents": 1430,
+          "source": "8985759429f4dff4eb6088982a861a74858688dfb7e460225fd217393038ba75",
+          "alias": "p0",
+          "itineraryIndex": 2,
+          "evidence": 21930
+        },
+        {
+          "from": "njt-rail:69",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1430,
+          "source": "8985759429f4dff4eb6088982a861a74858688dfb7e460225fd217393038ba75",
+          "alias": "p3",
+          "itineraryIndex": 2,
+          "evidence": 21933
+        },
+        {
+          "from": "njt-rail:69",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1180
+          ],
+          "candidateCents": 1430,
+          "source": "b53f6da71f79bd1006e02435ab41b0571db4a3a65eb5691a6ea51de911c82bce",
+          "alias": "p20",
+          "itineraryIndex": 0,
+          "evidence": 22041
+        },
+        {
+          "from": "njt-rail:7",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "94a1790f971509b93867a9920b5adace9f3556cb82f2d126fa024fefb899bafb",
+          "alias": "p22",
+          "itineraryIndex": 0,
+          "evidence": 22203
+        },
+        {
+          "from": "njt-rail:70",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            505
+          ],
+          "candidateCents": 1030,
+          "source": "aac63aaa3b95110b51a6a19e9ea1af9bac011a9ebf4be39b36449f12659a6cfa",
+          "alias": "p24",
+          "itineraryIndex": 0,
+          "evidence": 22363
+        },
+        {
+          "from": "njt-rail:71",
+          "to": "njt-rail:56",
+          "expectedCents": [
+            365
+          ],
+          "candidateCents": 505,
+          "source": "28ca58ecfb014a4b1d97da768617be688fd35ec5921fee5d5d9d48fd5085c7c0",
+          "alias": "p18",
+          "itineraryIndex": 2,
+          "evidence": 22406
+        },
+        {
+          "from": "njt-rail:72",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1120
+          ],
+          "candidateCents": 1430,
+          "source": "502c663da22714d8557f7d766c4b0faa5b514613e5aa0194764317bd811c0398",
+          "alias": "p8",
+          "itineraryIndex": 2,
+          "evidence": 22422
+        },
+        {
+          "from": "njt-rail:72",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            970
+          ],
+          "candidateCents": 1430,
+          "source": "502c663da22714d8557f7d766c4b0faa5b514613e5aa0194764317bd811c0398",
+          "alias": "p11",
+          "itineraryIndex": 2,
+          "evidence": 22425
+        },
+        {
+          "from": "njt-rail:73",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1950,
+          "source": "49fd03606b55c72c1e8b637ac56f4b7e020f8ab49075f5205fc7cae2e1728fe7",
+          "alias": "p30",
+          "itineraryIndex": 0,
+          "evidence": 22503
+        },
+        {
+          "from": "njt-rail:74",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1460
+          ],
+          "candidateCents": 1975,
+          "source": "2a009cc163196f028972075b1da5b2d05e41f8c135581c34c94e697882ff5b21",
+          "alias": "p0",
+          "itineraryIndex": 0,
+          "evidence": 22615
+        },
+        {
+          "from": "njt-rail:75",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            420
+          ],
+          "candidateCents": 630,
+          "source": "a9bb5bf2d5714e65f5e502751fec40320f394ce5c091da5aec5e4bdc8ee1a72c",
+          "alias": "p17",
+          "itineraryIndex": 0,
+          "evidence": 22667
+        },
+        {
+          "from": "njt-rail:76",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "c8741a84397e26955246409e7a89bf1c5de08ecb50af6297e32c28b5cfec0b7a",
+          "alias": "p16",
+          "itineraryIndex": 1,
+          "evidence": 22825
+        },
+        {
+          "from": "njt-rail:77",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1430
+          ],
+          "candidateCents": 1275,
+          "source": "6683b65d9dbe41d9e0e2088f5494539a63ec97d2900fc316d9abaf40c70fd58b",
+          "alias": "p18",
+          "itineraryIndex": 1,
+          "evidence": 23014
+        },
+        {
+          "from": "njt-rail:78",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1100
+          ],
+          "candidateCents": 1480,
+          "source": "09142ba6721505844789f1368af27125113c88204c80afea10f17d5bfc9f23e7",
+          "alias": "p23",
+          "itineraryIndex": 0,
+          "evidence": 23198
+        },
+        {
+          "from": "njt-rail:79",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1515
+          ],
+          "candidateCents": 2035,
+          "source": "1846981bea5bff84289bc9f840748d98c08cb94982ce0340f2c03a5d2db58531",
+          "alias": "p10",
+          "itineraryIndex": 0,
+          "evidence": 23471
+        },
+        {
+          "from": "njt-rail:80",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "d4ce6a153d50a3d2e564eda8f7c479d52c7fd3014a0fb36088b87ef73ff34b83",
+          "alias": "p26",
+          "itineraryIndex": 1,
+          "evidence": 23529
+        },
+        {
+          "from": "njt-rail:82",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 605,
+          "source": "1462e916ed05079c5832c959b4fb503541bae961e3fd8de2ca3dc247249409ff",
+          "alias": "p31",
+          "itineraryIndex": 2,
+          "evidence": 23720
+        },
+        {
+          "from": "njt-rail:82",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            785
+          ],
+          "candidateCents": 1305,
+          "source": "8001068f4bb2bc18afc6a00b4f88a23a7d81c410cc819cfed2a6cc6a9ec540ff",
+          "alias": "p16",
+          "itineraryIndex": 0,
+          "evidence": 23847
+        },
+        {
+          "from": "njt-rail:83",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 605,
+          "source": "dca02ad015b65cdac97c89ef37222b840ebaffe82df10b657ff412e865c78274",
+          "alias": "p1",
+          "itineraryIndex": 2,
+          "evidence": 23903
+        },
+        {
+          "from": "njt-rail:83",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1430,
+          "source": "f5080d7d6f1008ae4a6af95d75c0c811d91319e3905daa6b2470d29b95e8e6d1",
+          "alias": "p18",
+          "itineraryIndex": 0,
+          "evidence": 24030
+        },
+        {
+          "from": "njt-rail:84",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1850,
+          "source": "e554e36abb62ecb1cae460127683796d01b4af1e74ea7d8fda28b333f989c0fb",
+          "alias": "p20",
+          "itineraryIndex": 0,
+          "evidence": 24205
+        },
+        {
+          "from": "njt-rail:86",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1030
+          ],
+          "candidateCents": 910,
+          "source": "f1aa26f26e064a6997a5b2faf3e5d0edb1925b14e47b4bedc9c4e09d3006d300",
+          "alias": "p4",
+          "itineraryIndex": 1,
+          "evidence": 24256
+        },
+        {
+          "from": "njt-rail:86",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            910
+          ],
+          "candidateCents": 1095,
+          "source": "ee4fc6412ec92a509f3c5f481c4581ea5a8fb286477b8c4dee26ccdf0e1ab0dc",
+          "alias": "p24",
+          "itineraryIndex": 1,
+          "evidence": 24382
+        },
+        {
+          "from": "njt-rail:87",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "91ad6c0656b98731a34f67ae963bfac684f6142dc75e64b1d97b03635691b74f",
+          "alias": "p6",
+          "itineraryIndex": 1,
+          "evidence": 24433
+        },
+        {
+          "from": "njt-rail:89",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "08836ef364cec8839e53a3d3ae5b05cc8e6436552469be51e003d77bd5a8f306",
+          "alias": "p8",
+          "itineraryIndex": 1,
+          "evidence": 24622
+        },
+        {
+          "from": "njt-rail:90",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "0d07b0cdd277b21f5364859bb183f201963ce88c2096e559bfa14261e9dc3121",
+          "alias": "p12",
+          "itineraryIndex": 1,
+          "evidence": 24806
+        },
+        {
+          "from": "njt-rail:91",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            975
+          ],
+          "candidateCents": 1155,
+          "source": "9364ccc2355035b753af03bb2d12ec82d711f1c757aca057a71262a1880d6169",
+          "alias": "p17",
+          "itineraryIndex": 0,
+          "evidence": 24983
+        },
+        {
+          "from": "njt-rail:92",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "871dabb664f0e04f8767383220efebc54444bd52863648f58b118557bb8b6b15",
+          "alias": "p16",
+          "itineraryIndex": 1,
+          "evidence": 25143
+        },
+        {
+          "from": "njt-rail:93",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1335,
+          "source": "a24ae8135d98b11991bbb379a2fbf0127d7dec396bc91ec798c3aebad920bcaf",
+          "alias": "p18",
+          "itineraryIndex": 1,
+          "evidence": 25329
+        },
+        {
+          "from": "njt-rail:94",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "7493643e9320fdc5ef90f9604b9060a1618845b358acb7ff47adfbbf9d8db9d1",
+          "alias": "p20",
+          "itineraryIndex": 1,
+          "evidence": 25511
+        },
+        {
+          "from": "njt-rail:95",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1950
+          ],
+          "candidateCents": 1460,
+          "source": "de4cbc392b50c5f882412fa2697afffaafb2a965e649ce016ef635de757fae5c",
+          "alias": "p22",
+          "itineraryIndex": 1,
+          "evidence": 25667
+        },
+        {
+          "from": "njt-rail:96",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1825
+          ],
+          "candidateCents": 1430,
+          "source": "69d283c2c07ae354aefdc163bb5501ec4268703db3d2cb882f78a3c8e5dcdc4e",
+          "alias": "p24",
+          "itineraryIndex": 1,
+          "evidence": 25830
+        },
+        {
+          "from": "njt-rail:97",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            940
+          ],
+          "candidateCents": 785,
+          "source": "bec5659cce465b870835aec82af747cc7aaa13b1aa23fd8b2080ab4bb1705a5f",
+          "alias": "p26",
+          "itineraryIndex": 1,
+          "evidence": 26022
+        },
+        {
+          "from": "njt-rail:98",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            1700
+          ],
+          "candidateCents": 1430,
+          "source": "b02850bf1edcb028139b21e30df539a64143485781e1cb0cf5f566e64a517579",
+          "alias": "p28",
+          "itineraryIndex": 2,
+          "evidence": 26206
+        },
+        {
+          "from": "njt-rail:98",
+          "to": "njt-rail:112",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1430,
+          "source": "b02850bf1edcb028139b21e30df539a64143485781e1cb0cf5f566e64a517579",
+          "alias": "p31",
+          "itineraryIndex": 2,
+          "evidence": 26209
+        },
+        {
+          "from": "njt-rail:98",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            1335
+          ],
+          "candidateCents": 1430,
+          "source": "59026244e3290597a533a6de390e603b9b2e5825f17847d76c4aa1c66c8650d8",
+          "alias": "p16",
+          "itineraryIndex": 0,
+          "evidence": 26322
+        },
+        {
+          "from": "njt-rail:99",
+          "to": "njt-rail:109",
+          "expectedCents": [
+            875
+          ],
+          "candidateCents": 660,
+          "source": "e7cf47afc58e20206eafbfa14d88630304f6c0d30b64df6a152a5520c8c8fcfd",
+          "alias": "p30",
+          "itineraryIndex": 1,
+          "evidence": 26373
+        },
+        {
+          "from": "njt-rail:99",
+          "to": "njt-rail:63",
+          "expectedCents": [
+            660
+          ],
+          "candidateCents": 1095,
+          "source": "cd703c1cafb01fdccade4a01e16ad24698b2214a2394860b3755b062a6a10f46",
+          "alias": "p18",
+          "itineraryIndex": 1,
+          "evidence": 26492
+        }
+      ],
+      "decisionReason": "Evidence only: fails the 99% source-wide PDF agreement gate; cached fields do not establish one adult origin-destination ticket and its applicable routing."
+    },
+    "NJT trip planner — direct single-train itineraries": {
+      "semanticsEstablished": true,
+      "comparedPairs": 343,
+      "agreeingPairs": 343,
+      "disagreeingPairs": 0,
+      "agreementPercent": 100,
+      "passesAgreement": true,
+      "accepted": true,
+      "disagreements": [],
+      "referenceBasis": "Official PDF/guide primary fares without route/fee conditions; conditioned overlaps reported separately.",
+      "decisionReason": "Exactly one rail route segment, positive literal price, all direct options in each response share that price; quoted direction only; official PDF/guide fares always win.",
+      "conditionedOverlap": {
+        "semanticsEstablished": true,
+        "comparedPairs": 28,
+        "agreeingPairs": 26,
+        "disagreeingPairs": 2,
+        "agreementPercent": 92.8571,
+        "passesAgreement": false,
+        "accepted": false,
+        "disagreements": [
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:110",
+            "expectedCents": [
+              1750
+            ],
+            "candidateCents": 1725,
+            "source": "e4c3d73c32dfe782c8ab390a1580b96a160b9c4ed2d9a06ad5d1ecfddaec7936",
+            "alias": "p23",
+            "itineraryIndex": 0,
+            "evidence": 27359
+          },
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:63",
+            "expectedCents": [
+              505
+            ],
+            "candidateCents": 365,
+            "source": "7378b2f552372b7b562c6a319c1bb3fc71c22e304a6f940b515fbc5d92a1f4aa",
+            "alias": "p9",
+            "itineraryIndex": 0,
+            "evidence": 27463
+          }
+        ]
+      },
+      "allOfficialOverlap": {
+        "semanticsEstablished": true,
+        "comparedPairs": 371,
+        "agreeingPairs": 369,
+        "disagreeingPairs": 2,
+        "agreementPercent": 99.4609,
+        "passesAgreement": true,
+        "accepted": true,
+        "disagreements": [
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:110",
+            "expectedCents": [
+              1750
+            ],
+            "candidateCents": 1725,
+            "source": "e4c3d73c32dfe782c8ab390a1580b96a160b9c4ed2d9a06ad5d1ecfddaec7936",
+            "alias": "p23",
+            "itineraryIndex": 0,
+            "evidence": 27359
+          },
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:63",
+            "expectedCents": [
+              505
+            ],
+            "candidateCents": 365,
+            "source": "7378b2f552372b7b562c6a319c1bb3fc71c22e304a6f940b515fbc5d92a1f4aa",
+            "alias": "p9",
+            "itineraryIndex": 0,
+            "evidence": 27463
+          }
+        ]
+      }
+    }
+  }
+}

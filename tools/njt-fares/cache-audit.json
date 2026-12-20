@@ -1,0 +1,304 @@
+{
+  "allCachedRequests": {
+    "responseRecords": 1416,
+    "byHost": {
+      "www.njtransit.com": 1319,
+      "content.njtransit.com": 93,
+      "data.nj.gov": 3,
+      "webtickets.njtransit.com": 1
+    },
+    "byStatus": {
+      "200": 1413,
+      "400": 1,
+      "403": 1,
+      "404": 1
+    },
+    "firstRequestedAt": "2026-10-12T05:26:21.659Z",
+    "lastRequestedAt": "2026-10-12T07:40:22.662Z",
+    "startSpanSeconds": 8041.003,
+    "minimumStartIntervalSeconds": 0.726,
+    "medianStartIntervalSeconds": 3.359,
+    "p90StartIntervalSeconds": 5.429
+  },
+  "amendment2Requests": {
+    "responseRecords": 1410,
+    "byHost": {
+      "www.njtransit.com": 1318,
+      "content.njtransit.com": 89,
+      "data.nj.gov": 3
+    },
+    "byStatus": {
+      "200": 1408,
+      "400": 1,
+      "404": 1
+    },
+    "firstRequestedAt": "2026-10-12T06:03:01.553Z",
+    "lastRequestedAt": "2026-10-12T07:40:22.662Z",
+    "startSpanSeconds": 5841.109,
+    "minimumStartIntervalSeconds": 0.726,
+    "medianStartIntervalSeconds": 3.359,
+    "p90StartIntervalSeconds": 5.427
+  },
+  "newRequestsThisReview": 0,
+  "countDefinition": "One cached HTTP response metadata record per request identity, including discovery/probes/errors; aliases are station-pair lookups, not extra HTTP requests. Start intervals do not prove response-finish pacing. No-response failures cannot be counted from response records.",
+  "interruption": "The earlier run was interrupted once and resumed using cached responses.",
+  "planner": {
+    "lookups": 26406,
+    "expected": 26406,
+    "uniqueCodePairs": 26406,
+    "responseKeys": 1045,
+    "eligibleRailItineraries": 58281,
+    "multiLegRailItineraries": 51038,
+    "multiLegWithOnePositiveComponent": 51029,
+    "multiLegWithMultiplePositiveComponents": 9,
+    "componentTotalsAgree": 57513,
+    "componentTotalsDisagree": 768
+  },
+  "schedule": {
+    "lookups": 6094,
+    "expected": 26406,
+    "uniqueCodePairs": 6094,
+    "responseKeys": 203,
+    "positiveScalarQuotes": 2013
+  },
+  "frontendEvidence": [
+    {
+      "url": "https://www.njtransit.com/_nuxt/icDq1n9c.js",
+      "responseKey": "43e7a551ff3467ff47e378cd36cd86990f9902526d8c6b8e817c933d67aa1051",
+      "sha256": "7312689222a68f816165bbd8f41170220405461c47db67bd2216c252476353a7",
+      "token": "One Way",
+      "snippet": "an\"),e(\"span\",null,\"Regular\"),e(\"span\",null,\"Reduced\")],-1)),e(\"div\",as,[n[6]||(n[6]=e(\"span\",null,\"One Way\",-1)),e(\"span\",null,q(C.results.fare.regularFare||\"$0.00\"),1),e(\"span\",null,q(C.results.fare.reducedFare||\"$0.00\"),1)]),p.value.length?(i(),d(\"div\",ls,[(i(!0),d(B,null,H(p.value,(u,E)=>(i(),d(\"div\",{key:`fare-pas"
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/icDq1n9c.js",
+      "responseKey": "43e7a551ff3467ff47e378cd36cd86990f9902526d8c6b8e817c933d67aa1051",
+      "sha256": "7312689222a68f816165bbd8f41170220405461c47db67bd2216c252476353a7",
+      "token": "SEPTA",
+      "snippet": "ype:Array,default:()=>[]},stations:{type:Array,default:()=>[]}},setup(C){const g={SeptaDisclaimer:\" SEPTA schedules are provided for the convenience of customers connecting to Philadelphia 30th Street only. All SEPTA schedules are subject to change.\",SeptaDisclaimer1:\" The fare represented does not include SEPTA. The o"
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/wpj3IUuv.js",
+      "responseKey": "85c46af1de5c803f068b683002336755797852a9eef1588ec02430a2277c4e7a",
+      "sha256": "5ebcb80b9515705e0ab47eccf05e1187439e150f7e43c93741d5789c95742a49",
+      "token": "One Way",
+      "snippet": ">i.value);return t.regularFare||t.reducedFare||s.length?{rows:t.regularFare||t.reducedFare?[{label:\"One Way\",regular:t.regularFare||\"$0.00\",reduced:t.reducedFare||\"$0.00\",background:\"#053561\"}]:[],passes:s,regular:t.regularFare||\"\",reduced:t.reducedFare||\"\",showTotal:!1}:null}return{rows:e,passes:n,regular:t.regularFar"
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/wpj3IUuv.js",
+      "responseKey": "85c46af1de5c803f068b683002336755797852a9eef1588ec02430a2277c4e7a",
+      "sha256": "5ebcb80b9515705e0ab47eccf05e1187439e150f7e43c93741d5789c95742a49",
+      "token": "SEPTA",
+      "snippet": "`:/AIRTRAIN/i.test(n)?c=\"AIRTRAIN\":/PATCO/i.test(n)||/PATCO/i.test(e)?c=\"PATCO\":/^SEPT/i.test(e)?c=\"SEPTA\":/^NYCT/i.test(e)?c=\"NYCT\":[\"T\",\"X\"].includes(s)?c=\"Path\":(s===\"C\"||!s&&e)&&(e&&i?c=`Train (${e} #${i})`:e?c=`Train ${e}`:i&&(c=`Train #${i}`)),c?{label:c,sign:n,background:st(e||n,s)}:null},v=t=>{const e=t?.stops|"
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/DCM9MKzq.js",
+      "responseKey": "909516b0ab96ef4d3566a97e34e7a52d470fc6666f554e94624910f6a63ef31d",
+      "sha256": "ef14951293bc746d6831ddd7475b9619aab79d0e0980e63e3822a9f30d47fad5",
+      "token": "legregularfarexfer",
+      "snippet": "ors {\n            bg\n            txt\n          }\n          block\n          legregularfare\n          legregularfarexfer\n          legreducedfare\n          legreducedfarexfer\n        }\n      }\n      legs {\n        block\n        colors {\n          bg\n          txt\n        }\n        duration\n        finalWalk\n        final"
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BPmRT0aT.js",
+      "responseKey": "9a29a4e2476809b2099a70aebdf0cec5605e59a029f25af4221b12a233f6c896",
+      "sha256": "f1935d065a12ba0b4866316bace30ef5c5db1628b1371bb6b8ac11a41351b833",
+      "token": "regular:e.legregularfare",
+      "snippet": "tring(e.routeType||\"\").toUpperCase()===\"T\"||String(e.routeType||\"\").toUpperCase()===\"X\"?\"PATH\":x(e),regular:e.legregularfare?`$${e.legregularfare}`:s.regularFare||\"$0.00\",reduced:e.legreducedfare?`$${e.legreducedfare}`:s.reducedFare||\"$0.00\",bg:Ut(e.route||e.sign,String(e.routeType||\"\").toUpperCase()),iconAbbreviation:"
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BPmRT0aT.js",
+      "responseKey": "9a29a4e2476809b2099a70aebdf0cec5605e59a029f25af4221b12a233f6c896",
+      "sha256": "f1935d065a12ba0b4866316bace30ef5c5db1628b1371bb6b8ac11a41351b833",
+      "token": "SEPTA",
+      "snippet": "st(f))y=\"AIRTRAIN\";else if(/PATCO/i.test(f)||/PATCO/i.test(e))y=\"PATCO\";else if(/^SEPT/i.test(e))y=\"SEPTA\";else if(/^NYCT/i.test(e))y=\"NYCT\";else if([\"T\",\"X\"].includes(r))y=\"Path\";else if(r===\"C\"){const F=String(s?.block||\"\").trim();e&&F?y=`Train (${e} ${F})`:e?y=`Train ${e}`:F&&(y=`Train ${F}`)}return y?{label:y,sign:"
+    }
+  ],
+  "examples": [
+    {
+      "label": "three rail legs, one positive component",
+      "origin": "Aberdeen Matawan Station",
+      "destination": "Newark Broad Street Station",
+      "responseKey": "19de2e7f83187b7d9deccce8fd2923b4eca9b8aa6a13ee68b539c8fcb5a2be5f",
+      "alias": "p11",
+      "itineraryIndex": 0,
+      "requestedAt": "2026-10-12T06:17:16.000Z",
+      "sha256": "0bee1bdce01ab9bd11682c29f0486d0c13a31fcf87d7fb2fc206cdfcbcd734ea",
+      "raw": {
+        "fare": {
+          "regularFare": "$17.95",
+          "fareDetails": [
+            {
+              "route": "NJCL",
+              "routeType": "C",
+              "sign": "NEW YORK PENN STATION",
+              "legregularfare": "17.95"
+            },
+            {
+              "route": "MNBN",
+              "routeType": "C",
+              "sign": "HOBOKEN",
+              "legregularfare": "0.00"
+            },
+            {
+              "route": "BNTNM",
+              "routeType": "C",
+              "sign": "MSU",
+              "legregularfare": "0.00"
+            }
+          ]
+        },
+        "legs": [
+          {
+            "routeType": "C",
+            "route": "NJCL",
+            "onStopDescription": "ABERDEEN-MATAWAN",
+            "offStopDescription": "SECAUCUS UPPER LEVEL",
+            "sign": "NEW YORK PENN STATION"
+          },
+          {
+            "routeType": "C",
+            "route": "MNBN",
+            "onStopDescription": "SECAUCUS LOWER LEVEL",
+            "offStopDescription": "HOBOKEN",
+            "sign": "HOBOKEN"
+          },
+          {
+            "routeType": "C",
+            "route": "BNTNM",
+            "onStopDescription": "HOBOKEN",
+            "offStopDescription": "NEWARK BROAD ST",
+            "sign": "MSU"
+          }
+        ]
+      }
+    },
+    {
+      "label": "New Brunswick to Newark Penn: missing first-leg fare",
+      "origin": "New Brunswick Station",
+      "destination": "Newark Penn Station",
+      "responseKey": "9616eef8bf7ed15bad09c9e352221c78a1187b110f3ab8fc7806cc37530044ab",
+      "alias": "p12",
+      "itineraryIndex": 2,
+      "requestedAt": "2026-10-12T06:22:02.021Z",
+      "sha256": "d012c8a07b84f86215a16f0939c3c901ef746ab7959280a0db8b1d06e29748ea",
+      "raw": {
+        "fare": {
+          "regularFare": "$6.05",
+          "fareDetails": [
+            {
+              "route": "NEC",
+              "routeType": "C",
+              "sign": "NEW YORK PENN STATION",
+              "legregularfare": "0.00"
+            },
+            {
+              "route": "NJCL",
+              "routeType": "C",
+              "sign": "NEW YORK PENN STATION",
+              "legregularfare": "6.05"
+            }
+          ]
+        },
+        "legs": [
+          {
+            "routeType": "C",
+            "route": "NEC",
+            "onStopDescription": "NEW BRUNSWICK",
+            "offStopDescription": "RAHWAY",
+            "sign": "NEW YORK PENN STATION"
+          },
+          {
+            "routeType": "C",
+            "route": "NJCL",
+            "onStopDescription": "RAHWAY",
+            "offStopDescription": "NEWARK PENN STATION",
+            "sign": "NEW YORK PENN STATION"
+          }
+        ]
+      }
+    },
+    {
+      "label": "direct Secaucus quote",
+      "origin": "Newark Penn Station",
+      "destination": "Secaucus Junction Station",
+      "responseKey": "db9f3302bfa8ce3f405d159190e7d5a1b9e72cef48f659e93e8cb25559ff1061",
+      "alias": "p7",
+      "itineraryIndex": 0,
+      "requestedAt": "2026-10-12T06:24:58.830Z",
+      "sha256": "1d55ef77e14eb01269254227a9499d94c3bde48fd0b7cedc3c7338072dcb9561",
+      "raw": {
+        "fare": {
+          "regularFare": "$5.05",
+          "fareDetails": [
+            {
+              "route": "NEC",
+              "routeType": "C",
+              "sign": "NEW YORK PENN STATION",
+              "legregularfare": "5.05"
+            }
+          ]
+        },
+        "legs": [
+          {
+            "routeType": "C",
+            "route": "NEC",
+            "onStopDescription": "NEWARK PENN STATION",
+            "offStopDescription": "SECAUCUS UPPER LEVEL",
+            "sign": "NEW YORK PENN STATION"
+          }
+        ]
+      }
+    },
+    {
+      "label": "two rail legs, two positive components",
+      "origin": "Princeton Junction Station",
+      "destination": "Jersey Avenue Station (Northeast Corridor)",
+      "responseKey": "e7b7efa64bfe1fbfdd662db3f88f70445f011d8dc29de2b4903327ed904cfd28",
+      "alias": "p1",
+      "itineraryIndex": 0,
+      "requestedAt": "2026-10-12T06:35:34.551Z",
+      "sha256": "6ce5aabe73ecf4c4f5a55594d55c251caf1900505a72fe158ebfceed091f7ad5",
+      "raw": {
+        "fare": {
+          "regularFare": "$9.25",
+          "fareDetails": [
+            {
+              "route": "NEC",
+              "routeType": "C",
+              "sign": "NEW YORK PENN STATION",
+              "legregularfare": "6.60"
+            },
+            {
+              "route": "NEC",
+              "routeType": "C",
+              "sign": "TRENTON TRANSIT CENTER",
+              "legregularfare": "2.65"
+            }
+          ]
+        },
+        "legs": [
+          {
+            "routeType": "C",
+            "route": "NEC",
+            "onStopDescription": "PRINCETON JCT.",
+            "offStopDescription": "NEW BRUNSWICK",
+            "sign": "NEW YORK PENN STATION"
+          },
+          {
+            "routeType": "C",
+            "route": "NEC",
+            "onStopDescription": "NEW BRUNSWICK",
+            "offStopDescription": "JERSEY AVE.",
+            "sign": "TRENTON TRANSIT CENTER"
+          }
+        ]
+      }
+    }
+  ],
+  "interpretation": {
+    "product": "Schedule frontend displays regularFare as One Way / Regular alongside Reduced and pass products. Planner frontend displays the aggregate regularFare and per-route legregularfare. Adult/regular display intent is supported; a ticket SKU and ticket count are not returned in the cached selection.",
+    "total": "regularFare is the itinerary-wide displayed amount, not each leg price. fareDetails contains per-route accounting components; a zero component is not proof of a free separately issued ticket. Both collapsed and additive rail components occur.",
+    "routing": "Planner prices belong to returned boarding/alighting routes. Schedule scalar selections contain no legs or via restrictions, so route cannot be established from those bytes.",
+    "conditions": "Search date 10/12/2026 and departure 10:00 AM select trips. No peak/off-peak flag, effective fare date, onboard surcharge flag or ticket-count field was requested/returned. Do not infer any of these from amounts or zero components.",
+    "decision": "Direct single-train planner options with one consistent positive price are assessed as a separate source against unconditional official PDF/guide fares. Multi-leg totals and schedule scalars remain rejected evidence; official fares win."
+  }
+}

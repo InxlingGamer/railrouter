@@ -1,0 +1,429 @@
+name: Timetables, tests & deploy
+
+on:
+  schedule:
+    - cron: "17 */4 * * *" # every 4 hours: picks up agency timetable changes (subway is hourly, LIRR daily); stops after fetch when nothing changed (see fetch job)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+# Least privilege: the jobs only read the repo (cache and artifacts use their own runtime token).
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/New_York
+    outputs:
+      # "false" only on a scheduled run that would rebuild exactly what is live (see Compare step).
+      full: ${{ steps.compare.outputs.full }}
+      inputs: ${{ steps.compare.outputs.inputs }}
+      # Later jobs restore exactly this cache entry, so they build the feeds that were hashed here.
+      raw-key: raw-feeds-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install
+        # tsx uses esbuild's optional platform binary; no lifecycle hooks are needed.
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Keep raw feeds between runs so unchanged feeds are skipped via ETag/If-Modified-Since.
+      - name: Restore raw feeds
+        id: raw-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: data/raw
+          key: raw-feeds-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: raw-feeds-
+
+      - name: Fetch agency feeds
+        env:
+          NJT_USERNAME: ${{ secrets.NJT_USERNAME }}
+          NJT_PASSWORD: ${{ secrets.NJT_PASSWORD }}
+          # With these set, NJT static files come through the relay's token (no CI login; NJT
+          # allows ~10 logins per API per day). The credentials above are only a fallback.
+          RT_URL: ${{ vars.RT_URL }}
+          RELAY_STATIC_KEY: ${{ secrets.RELAY_STATIC_KEY }}
+        run: pnpm feeds:fetch
+
+      # Never persist the NJT API token in the Actions cache.
+      - name: Drop NJT token cache
+        if: always()
+        run: rm -f data/raw/.njt-tokens.json
+
+      # Later jobs read this run's feeds back from this cache entry (not an artifact: ~93 MB per run
+      # is too large to keep as an artifact).
+      - name: Save raw feeds
+        if: success() && steps.raw-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: data/raw
+          key: raw-feeds-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Saves Actions minutes: a scheduled run stops here when it would rebuild what is live. The record
+      # is saved by the smoke job after a deploy passes its smoke check; the most recent one is restored.
+      # Pushes and manual runs, a new New York date (the timetable window moves daily), a new commit or
+      # relay URL, any feed whose contents changed (sha256 of the tables inside its zip), a missing
+      # record, or production not serving the recorded deploy (build id, generation, CSP) or a relay that doesn't
+      # answer all run everything. Logic and tests: packages/pipeline/src/cli/deploy-inputs.ts.
+      - name: Restore the last successful deploy's inputs
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .deploy-record
+          key: deploy-record-${{ github.run_id }}
+          restore-keys: deploy-record-
+      - name: Compare with the last successful deploy
+        id: compare
+        env:
+          EVENT: ${{ github.event_name }}
+          COMMIT: ${{ github.sha }}
+          RT_URL: ${{ vars.RT_URL }}
+        run: pnpm exec tsx packages/pipeline/src/cli/deploy-inputs.ts --event "$EVENT" --commit "$COMMIT" --record .deploy-record/inputs.json --site-config "$RT_URL" --site https://railrouter.app --relay "$RT_URL"
+
+  build-test:
+    needs: fetch
+    if: needs.fetch.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: corepack enable
+      # This run's fetched feeds (a re-run whose fetch job didn't re-run takes the earlier attempt's).
+      - name: Restore this run's raw feeds
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: data/raw
+          key: ${{ needs.fetch.outputs.raw-key }}
+          fail-on-cache-miss: true
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Report only: the feed's current route/stop ids beside production's, and realtime freshness.
+      # When the build stops on id drift, this log is what config/agencies.json and complexes.json
+      # get updated from.
+      - name: Feed id report (report only)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          RT_URL: ${{ vars.RT_URL }}
+        run: pnpm feeds:ids
+
+      - name: Build timetables
+        run: pnpm data:build
+
+      - name: Pre-deploy data gate
+        run: corepack pnpm data:gate
+
+      - name: Typecheck & tests
+        run: pnpm typecheck && pnpm test
+
+      - name: Build site
+        env:
+          NEXT_PUBLIC_RT_URL: ${{ vars.RT_URL }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: pnpm --filter @railrouter/web build
+
+      # Identifies this exact site build in production (read by smoke and by later runs' Compare step);
+      # not precached by the service worker.
+      - name: Stamp the build
+        env:
+          BUILD: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: printf '{"build":"%s"}\n' "$BUILD" > apps/web/out/build.json
+
+      # Chromium is cached per Playwright version. The install script retries the download, treats
+      # apt (fonts only on this image) as best effort, and then checks that Chromium starts.
+      # Background: docs/RUNBOOK.md incident log, 2026-11-11.
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"
+        working-directory: apps/web
+      - name: Cache Playwright Chromium
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - name: Install Playwright Chromium
+        timeout-minutes: 12
+        run: bash .github/scripts/install-playwright.sh
+
+      - name: Initial JS budget
+        run: corepack pnpm js-budget
+
+      - name: Browser end-to-end gates
+        env:
+          NEXT_PUBLIC_RT_URL: ${{ vars.RT_URL }}
+        run: corepack pnpm e2e
+
+      - name: Upload Playwright failure report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-report
+          path: |
+            apps/web/e2e/playwright-report
+            apps/web/e2e/test-results
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Upload tested site and smoke script
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tested-site
+          path: |
+            apps/web/out
+            apps/web/scripts/smoke.mjs
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload tested timetables
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: tested-timetables
+          path: data/build
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: corepack enable
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: tested-site
+          path: ${{ runner.temp }}/tested-site
+
+      # Lockfile-pinned Wrangler (integrity-checked) with no lifecycle hooks: no dependency code runs
+      # before the deploy step, and nothing from the build job's install reaches this runner.
+      - name: Install (no scripts)
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Check static export
+        env:
+          RT_URL: ${{ vars.RT_URL }}
+        run: |
+          test -n "$RT_URL" || { echo "::error::Actions variable RT_URL (relay URL) is not set"; exit 1; }
+          test -s "$RUNNER_TEMP/tested-site/out/build.json"
+          test -s "$RUNNER_TEMP/tested-site/out/index.html"
+          test -s "$RUNNER_TEMP/tested-site/out/_headers"
+          test -s "$RUNNER_TEMP/tested-site/out/data/manifest.json"
+          test ! -e "$RUNNER_TEMP/tested-site/out/_worker.js"
+          test ! -e functions
+
+      # Production only ever gets main (a manual run on another branch still builds and tests).
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler pages deploy "$RUNNER_TEMP/tested-site/out" --project-name railrouter --branch main --commit-dirty=true
+
+  smoke:
+    needs: [fetch, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: tested-site
+          path: apps/web
+
+      # The live site must now serve this build (generation, CSP hashes, timetable checksums) and the
+      # relay must answer; a failure turns the run red and emails. Rollback: docs/RUNBOOK.md.
+      - name: Production smoke check
+        working-directory: apps/web
+        env:
+          RT_URL: ${{ vars.RT_URL }}
+        run: node scripts/smoke.mjs https://railrouter.app "$RT_URL"
+
+      # Only after the live site passed: what this deploy was built from (commit, New York date, relay
+      # URL hash, feed content hashes) and what production serves for it (build id, data generation, CSP hash),
+      # for later scheduled runs' Compare step.
+      - name: Record this deploy's inputs
+        env:
+          INPUTS: ${{ needs.fetch.outputs.inputs }}
+        run: |
+          mkdir -p .deploy-record
+          node -e '
+            const fs = require("fs"), { createHash } = require("crypto");
+            const r = JSON.parse(process.env.INPUTS);
+            r.build = JSON.parse(fs.readFileSync("apps/web/out/build.json", "utf8")).build;
+            r.generation = JSON.parse(fs.readFileSync("apps/web/out/data/manifest.json", "utf8")).generation;
+            const csp = /Content-Security-Policy: ([^\n]+)/.exec(fs.readFileSync("apps/web/out/_headers", "utf8"))[1];
+            r.csp = createHash("sha256").update(csp).digest("hex");
+            if (r.v !== 2 || !/^\d+-\d+$/.test(r.build) || !/^[0-9a-f]{12}$/.test(r.generation) || !Object.keys(r.feeds ?? {}).length) process.exit(1);
+            fs.writeFileSync(".deploy-record/inputs.json", JSON.stringify(r) + "\n");'
+      - name: Save this deploy's inputs
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .deploy-record
+          key: deploy-record-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # Reports start alongside deploy, so their setup and bounded checks cannot hold it up.
+  reports:
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+        continue-on-error: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: tested-site
+          path: apps/web
+        continue-on-error: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: tested-timetables
+          path: data/build
+        continue-on-error: true
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"
+        working-directory: apps/web
+        continue-on-error: true
+      - name: Cache Playwright Chromium
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+        continue-on-error: true
+      - name: Install Playwright Chromium
+        timeout-minutes: 12
+        run: bash .github/scripts/install-playwright.sh
+        continue-on-error: true
+
+      - name: Engine benchmark (report only)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: corepack pnpm bench
+
+      - name: Lighthouse mobile (report only)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: corepack pnpm --filter @railrouter/web lighthouse
+
+  # Rehearse the next timetable run-out on today's real feeds: build and gate as of two days after the
+  # soonest-ending feed's last date. Catches pipeline code that only breaks once a feed has run out
+  # (2026-11-10: the data gate, then the build, would have stopped every deploy when PATH ran out).
+  # Doesn't gate deploy; a failure here is a bug in this repo, not agency lag.
+  expiry-rehearsal:
+    needs: [fetch, build-test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: corepack enable
+      # This run's fetched feeds (a re-run whose fetch job didn't re-run takes the earlier attempt's).
+      - name: Restore this run's raw feeds
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: data/raw
+          key: ${{ needs.fetch.outputs.raw-key }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: tested-timetables
+          path: data/build
+      - run: pnpm install --frozen-lockfile
+      - name: Pick the rehearsal date
+        id: when
+        run: |
+          date=$(pnpm --silent exec tsx packages/pipeline/src/cli/feed-health.ts --rehearsal-date)
+          start=$(date -d "$date -1 day" +%Y%m%d)
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          echo "start=$start" >> "$GITHUB_OUTPUT"
+          echo "### Expiry rehearsal as of $date" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build timetables as of the rehearsal date
+        run: rm -rf data/build && pnpm data:build --start ${{ steps.when.outputs.start }}
+      - name: Data gate as of the rehearsal date
+        run: pnpm data:gate --date ${{ steps.when.outputs.date }}
+
+  # Judge the tested generation. An agency running out of timetable is upstream lag nothing here can
+  # fix, so it doesn't turn the run red (that would repeat every 4 h); instead one `feed-health`
+  # issue is opened 14 days ahead, commented on when the status changes, and closed on recovery.
+  feed-health:
+    needs: build-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: tested-timetables
+          path: data/build
+      - id: health
+        run: pnpm exec tsx packages/pipeline/src/cli/feed-health.ts
+        env:
+          FEED_HEALTH_ISSUE_BODY: ${{ runner.temp }}/feed-health-issue.md
+      - name: Open, update or close the feed-health issue
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          LEVEL: ${{ steps.health.outputs.level }}
+          SIGNATURE: ${{ steps.health.outputs.signature }}
+          TITLE: ${{ steps.health.outputs.title }}
+          BODY: ${{ runner.temp }}/feed-health-issue.md
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/feed-health-issue.sh

@@ -1,0 +1,12 @@
+{
+  "name": "@railrouter/verify",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./generators": "./test/fixtures/generators.ts"
+  },
+  "dependencies": { "@railrouter/core": "workspace:*" },
+  "devDependencies": { "fast-check": "^4.3.0" }
+}

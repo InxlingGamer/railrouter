@@ -1,0 +1,16 @@
+{
+  "text": "8:00 AM → 8:30 AM\n30 min\nSynthetic rail\nDirect\nScheduled times",
+  "clockText": "8:00 AM → 8:30 AM",
+  "departure": "8:00 AM",
+  "arrival": "8:30 AM",
+  "dayText": "Tomorrow",
+  "duration": "30 min",
+  "durationMin": 30,
+  "pills": [{ "name": "Synthetic rail", "text": "Synthetic rail" }],
+  "transfers": 0,
+  "walkingMin": 0,
+  "connection": null,
+  "provenance": "Scheduled times",
+  "fare": null,
+  "fareLabel": null
+}

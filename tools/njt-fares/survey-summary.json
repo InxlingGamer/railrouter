@@ -1,0 +1,779 @@
+{
+  "stations": 164,
+  "stationCodes": 163,
+  "expected": 26732,
+  "found": 3557,
+  "missing": 23175,
+  "selectedBySource": {
+    "NJT trip planner — direct single-train itineraries": 2528,
+    "hub/ACRL PDFs": 916,
+    "July 2026 rider guides": 113
+  },
+  "sourceEvidenceCounts": {
+    "hub/ACRL PDFs": 916,
+    "hub/ACRL PDF alternatives": 4,
+    "July 2026 rider guides": 484,
+    "public schedule API": 2030,
+    "public rail-only trip planner": 23099,
+    "NJT trip planner — direct single-train itineraries": 2899
+  },
+  "addedBySource": {
+    "hub/ACRL PDFs": 916,
+    "July 2026 rider guides": 113,
+    "NJT trip planner — direct single-train itineraries": 2528
+  },
+  "lookupCount": 32500,
+  "noQuoteCount": 9985,
+  "plannerProcessed": 26406,
+  "plannerExpected": 26406,
+  "comparisons": 6670,
+  "discrepancies": 2607,
+  "sourceAcceptance": {
+    "July 2026 rider guides": {
+      "semanticsEstablished": true,
+      "comparedPairs": 350,
+      "agreeingPairs": 350,
+      "disagreeingPairs": 0,
+      "agreementPercent": 100,
+      "passesAgreement": true,
+      "accepted": true,
+      "disagreements": 0,
+      "decisionReason": "Printed current adult one-way cells; direction, platform, route and airport fee retained."
+    },
+    "public schedule API": {
+      "semanticsEstablished": false,
+      "comparedPairs": 6,
+      "agreeingPairs": 4,
+      "disagreeingPairs": 2,
+      "agreementPercent": 66.6667,
+      "passesAgreement": false,
+      "accepted": false,
+      "disagreements": 2,
+      "decisionReason": "Evidence only: fails the 99% source-wide PDF agreement gate; cached fields do not establish one adult origin-destination ticket and its applicable routing."
+    },
+    "public rail-only trip planner": {
+      "semanticsEstablished": false,
+      "comparedPairs": 768,
+      "agreeingPairs": 511,
+      "disagreeingPairs": 257,
+      "agreementPercent": 66.5365,
+      "passesAgreement": false,
+      "accepted": false,
+      "disagreements": 257,
+      "decisionReason": "Evidence only: fails the 99% source-wide PDF agreement gate; cached fields do not establish one adult origin-destination ticket and its applicable routing."
+    },
+    "NJT trip planner — direct single-train itineraries": {
+      "semanticsEstablished": true,
+      "comparedPairs": 343,
+      "agreeingPairs": 343,
+      "disagreeingPairs": 0,
+      "agreementPercent": 100,
+      "passesAgreement": true,
+      "accepted": true,
+      "disagreements": 0,
+      "referenceBasis": "Official PDF/guide primary fares without route/fee conditions; conditioned overlaps reported separately.",
+      "decisionReason": "Exactly one rail route segment, positive literal price, all direct options in each response share that price; quoted direction only; official PDF/guide fares always win.",
+      "conditionedOverlap": {
+        "semanticsEstablished": true,
+        "comparedPairs": 28,
+        "agreeingPairs": 26,
+        "disagreeingPairs": 2,
+        "agreementPercent": 92.8571,
+        "passesAgreement": false,
+        "accepted": false,
+        "disagreements": [
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:110",
+            "expectedCents": [
+              1750
+            ],
+            "candidateCents": 1725,
+            "source": "e4c3d73c32dfe782c8ab390a1580b96a160b9c4ed2d9a06ad5d1ecfddaec7936",
+            "alias": "p23",
+            "itineraryIndex": 0,
+            "evidence": 27359
+          },
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:63",
+            "expectedCents": [
+              505
+            ],
+            "candidateCents": 365,
+            "source": "7378b2f552372b7b562c6a319c1bb3fc71c22e304a6f940b515fbc5d92a1f4aa",
+            "alias": "p9",
+            "itineraryIndex": 0,
+            "evidence": 27463
+          }
+        ]
+      },
+      "allOfficialOverlap": {
+        "semanticsEstablished": true,
+        "comparedPairs": 371,
+        "agreeingPairs": 369,
+        "disagreeingPairs": 2,
+        "agreementPercent": 99.4609,
+        "passesAgreement": true,
+        "accepted": true,
+        "disagreements": [
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:110",
+            "expectedCents": [
+              1750
+            ],
+            "candidateCents": 1725,
+            "source": "e4c3d73c32dfe782c8ab390a1580b96a160b9c4ed2d9a06ad5d1ecfddaec7936",
+            "alias": "p23",
+            "itineraryIndex": 0,
+            "evidence": 27359
+          },
+          {
+            "from": "njt-rail:145",
+            "to": "njt-rail:63",
+            "expectedCents": [
+              505
+            ],
+            "candidateCents": 365,
+            "source": "7378b2f552372b7b562c6a319c1bb3fc71c22e304a6f940b515fbc5d92a1f4aa",
+            "alias": "p9",
+            "itineraryIndex": 0,
+            "evidence": 27463
+          }
+        ]
+      }
+    }
+  },
+  "rejectedPlannerItineraries": 0,
+  "symmetric": false,
+  "directPlanner": {
+    "responsesWithDirect": 2769,
+    "inconsistentResponses": 0,
+    "mappedCodePairs": 2769,
+    "endpointRejectedOptions": 0
+  },
+  "retrievedAt": "2026-10-12T07:32:12.081Z",
+  "conditionalPairs": 2860,
+  "hubs": [
+    {
+      "id": "njt-rail:109",
+      "name": "New York Penn Station",
+      "missingFromHub": [
+        [
+          "njt-rail:109",
+          "njt-rail:102",
+          "New York Penn Station",
+          "Nanuet"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:118",
+          "New York Penn Station",
+          "Otisville"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:123",
+          "New York Penn Station",
+          "Pearl River"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:124",
+          "New York Penn Station",
+          "Pennsauken"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:126",
+          "New York Penn Station",
+          "Philadelphia 30th St"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:130",
+          "New York Penn Station",
+          "Port Jervis"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:143",
+          "New York Penn Station",
+          "Salisbury Mills"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:147",
+          "New York Penn Station",
+          "Sloatsburg"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:152",
+          "New York Penn Station",
+          "Spring Valley"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:159",
+          "New York Penn Station",
+          "Tuxedo"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:2",
+          "New York Penn Station",
+          "Absecon"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:26",
+          "New York Penn Station",
+          "Campbell Hall"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:28",
+          "New York Penn Station",
+          "Cherry Hill"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:38",
+          "New York Penn Station",
+          "Egg Harbor City"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:56",
+          "New York Penn Station",
+          "Hammonton"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:57",
+          "New York Penn Station",
+          "Harriman Station"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:71",
+          "New York Penn Station",
+          "Lindenwold"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:8",
+          "New York Penn Station",
+          "Atco"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:85",
+          "New York Penn Station",
+          "Middletown, NY"
+        ],
+        [
+          "njt-rail:109",
+          "njt-rail:9",
+          "New York Penn Station",
+          "Atlantic City Terminal"
+        ]
+      ],
+      "missingToHub": [
+        [
+          "njt-rail:124",
+          "njt-rail:109",
+          "Pennsauken",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:126",
+          "njt-rail:109",
+          "Philadelphia 30th St",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:2",
+          "njt-rail:109",
+          "Absecon",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:28",
+          "njt-rail:109",
+          "Cherry Hill",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:38",
+          "njt-rail:109",
+          "Egg Harbor City",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:56",
+          "njt-rail:109",
+          "Hammonton",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:109",
+          "Hoboken",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:71",
+          "njt-rail:109",
+          "Lindenwold",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:8",
+          "njt-rail:109",
+          "Atco",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:9",
+          "njt-rail:109",
+          "Atlantic City Terminal",
+          "New York Penn Station"
+        ]
+      ]
+    },
+    {
+      "id": "njt-rail:112",
+      "name": "Newark Penn Station",
+      "missingFromHub": [
+        [
+          "njt-rail:112",
+          "njt-rail:102",
+          "Newark Penn Station",
+          "Nanuet"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:118",
+          "Newark Penn Station",
+          "Otisville"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:123",
+          "Newark Penn Station",
+          "Pearl River"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:124",
+          "Newark Penn Station",
+          "Pennsauken"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:126",
+          "Newark Penn Station",
+          "Philadelphia 30th St"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:130",
+          "Newark Penn Station",
+          "Port Jervis"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:143",
+          "Newark Penn Station",
+          "Salisbury Mills"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:147",
+          "Newark Penn Station",
+          "Sloatsburg"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:152",
+          "Newark Penn Station",
+          "Spring Valley"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:159",
+          "Newark Penn Station",
+          "Tuxedo"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:2",
+          "Newark Penn Station",
+          "Absecon"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:26",
+          "Newark Penn Station",
+          "Campbell Hall"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:28",
+          "Newark Penn Station",
+          "Cherry Hill"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:38",
+          "Newark Penn Station",
+          "Egg Harbor City"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:56",
+          "Newark Penn Station",
+          "Hammonton"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:57",
+          "Newark Penn Station",
+          "Harriman Station"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:71",
+          "Newark Penn Station",
+          "Lindenwold"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:8",
+          "Newark Penn Station",
+          "Atco"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:85",
+          "Newark Penn Station",
+          "Middletown, NY"
+        ],
+        [
+          "njt-rail:112",
+          "njt-rail:9",
+          "Newark Penn Station",
+          "Atlantic City Terminal"
+        ]
+      ],
+      "missingToHub": [
+        [
+          "njt-rail:102",
+          "njt-rail:112",
+          "Nanuet",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:118",
+          "njt-rail:112",
+          "Otisville",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:123",
+          "njt-rail:112",
+          "Pearl River",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:124",
+          "njt-rail:112",
+          "Pennsauken",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:126",
+          "njt-rail:112",
+          "Philadelphia 30th St",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:130",
+          "njt-rail:112",
+          "Port Jervis",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:143",
+          "njt-rail:112",
+          "Salisbury Mills",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:147",
+          "njt-rail:112",
+          "Sloatsburg",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:152",
+          "njt-rail:112",
+          "Spring Valley",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:159",
+          "njt-rail:112",
+          "Tuxedo",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:2",
+          "njt-rail:112",
+          "Absecon",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:26",
+          "njt-rail:112",
+          "Campbell Hall",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:28",
+          "njt-rail:112",
+          "Cherry Hill",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:38",
+          "njt-rail:112",
+          "Egg Harbor City",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:56",
+          "njt-rail:112",
+          "Hammonton",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:57",
+          "njt-rail:112",
+          "Harriman Station",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:71",
+          "njt-rail:112",
+          "Lindenwold",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:8",
+          "njt-rail:112",
+          "Atco",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:85",
+          "njt-rail:112",
+          "Middletown, NY",
+          "Newark Penn Station"
+        ],
+        [
+          "njt-rail:9",
+          "njt-rail:112",
+          "Atlantic City Terminal",
+          "Newark Penn Station"
+        ]
+      ]
+    },
+    {
+      "id": "njt-rail:63",
+      "name": "Hoboken",
+      "missingFromHub": [
+        [
+          "njt-rail:63",
+          "njt-rail:102",
+          "Hoboken",
+          "Nanuet"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:109",
+          "Hoboken",
+          "New York Penn Station"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:110",
+          "Hoboken",
+          "Newark Int'l Airport"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:118",
+          "Hoboken",
+          "Otisville"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:123",
+          "Hoboken",
+          "Pearl River"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:124",
+          "Hoboken",
+          "Pennsauken"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:126",
+          "Hoboken",
+          "Philadelphia 30th St"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:130",
+          "Hoboken",
+          "Port Jervis"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:143",
+          "Hoboken",
+          "Salisbury Mills"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:147",
+          "Hoboken",
+          "Sloatsburg"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:152",
+          "Hoboken",
+          "Spring Valley"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:2",
+          "Hoboken",
+          "Absecon"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:26",
+          "Hoboken",
+          "Campbell Hall"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:28",
+          "Hoboken",
+          "Cherry Hill"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:38",
+          "Hoboken",
+          "Egg Harbor City"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:56",
+          "Hoboken",
+          "Hammonton"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:57",
+          "Hoboken",
+          "Harriman Station"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:71",
+          "Hoboken",
+          "Lindenwold"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:8",
+          "Hoboken",
+          "Atco"
+        ],
+        [
+          "njt-rail:63",
+          "njt-rail:9",
+          "Hoboken",
+          "Atlantic City Terminal"
+        ]
+      ],
+      "missingToHub": [
+        [
+          "njt-rail:124",
+          "njt-rail:63",
+          "Pennsauken",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:126",
+          "njt-rail:63",
+          "Philadelphia 30th St",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:2",
+          "njt-rail:63",
+          "Absecon",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:28",
+          "njt-rail:63",
+          "Cherry Hill",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:38",
+          "njt-rail:63",
+          "Egg Harbor City",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:56",
+          "njt-rail:63",
+          "Hammonton",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:71",
+          "njt-rail:63",
+          "Lindenwold",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:8",
+          "njt-rail:63",
+          "Atco",
+          "Hoboken"
+        ],
+        [
+          "njt-rail:9",
+          "njt-rail:63",
+          "Atlantic City Terminal",
+          "Hoboken"
+        ]
+      ]
+    }
+  ],
+  "buildRuntimeSeconds": 1.736
+}

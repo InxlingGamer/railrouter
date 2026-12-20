@@ -1,0 +1,5962 @@
+{
+  "charts": [
+    {
+      "title": "Hoboken Station",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Hoboken%20Station.pdf",
+      "titleText": "FARES TO / FROM HOBOKEN TERMINAL",
+      "dateText": null,
+      "symmetric": true,
+      "continuationText": "& continuing to PENN STATION NEWARK via WATERFRONT CONNECTION",
+      "rows": [
+        {
+          "origin": "Hoboken",
+          "station": "HACKETTSTOWN",
+          "cents": 1460,
+          "section": "main",
+          "zone": 19,
+          "y": 161.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:54"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MT. OLIVE",
+          "cents": 1460,
+          "section": "main",
+          "zone": 19,
+          "y": 168.639999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:95"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "NETCONG",
+          "cents": 1460,
+          "section": "main",
+          "zone": 19,
+          "y": 178.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:103"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PORT JERVIS",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 178.880005,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:130"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SPRING VALLEY",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 178.880005,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:152"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "LAKE HOPATCONG",
+          "cents": 1460,
+          "section": "main",
+          "zone": 19,
+          "y": 188.479996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:67"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "OTISVILLE",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 188.479996,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:118"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "NANUET",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 188.479996,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:102"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MT. ARLINGTON",
+          "cents": 1460,
+          "section": "main",
+          "zone": 19,
+          "y": 198.080002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:94"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MIDDLETOWN, NY",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 198.080002,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:85"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PEARL RIVER",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 198.080002,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:123"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GLADSTONE",
+          "cents": 1460,
+          "section": "main",
+          "zone": 18,
+          "y": 207.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:49"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "CAMPBELL HALL",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 207.679993,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:26"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PEAPACK",
+          "cents": 1460,
+          "section": "main",
+          "zone": 18,
+          "y": 217.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:122"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SALISBURY MILLS",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 217.279999,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:143"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "FAR HILLS",
+          "cents": 1430,
+          "section": "main",
+          "zone": 17,
+          "y": 226.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:44"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "DOVER",
+          "cents": 1430,
+          "section": "main",
+          "zone": 17,
+          "y": 226.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:34"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HARRIMAN",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 226.880005,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:57"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "TUXEDO",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 236.479996,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:159"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BERNARDSVILLE",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 245.919998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:18"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "DENVILLE",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 245.919998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:33"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SLOATSBURG",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 245.919998,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:147"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BASKING RIDGE",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 256.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:13"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MOUNT TABOR",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 256.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:96"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MORRIS PLAINS",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 265.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:92"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SUFFERN,NY",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 265.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:154"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MONTVALE",
+          "cents": 1430,
+          "section": "main",
+          "zone": 16,
+          "y": 265.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:91"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "LYONS",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 275.359985,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:76"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MORRISTOWN",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 275.359985,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:93"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MOUNTAIN LAKES",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 275.359985,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:98"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MAHWAH",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 275.359985,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:78"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PARK RIDGE",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 275.359985,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:119"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MILLINGTON",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 284.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:87"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BOONTON",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 284.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:20"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RAMSEY ROUTE 17",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 284.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:136"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WOODCLIFF LAKE",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 284.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:175"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "STIRLING",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 294.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:153"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RAMSEY",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 294.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:135"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HILLSDALE",
+          "cents": 1335,
+          "section": "main",
+          "zone": 14,
+          "y": 294.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:62"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GILLETTE",
+          "cents": 1305,
+          "section": "main",
+          "zone": 12,
+          "y": 304.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:48"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "CONVENT",
+          "cents": 1305,
+          "section": "main",
+          "zone": 12,
+          "y": 304.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:30"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ALLENDALE",
+          "cents": 1305,
+          "section": "main",
+          "zone": 12,
+          "y": 304.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:3"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WESTWOOD",
+          "cents": 1305,
+          "section": "main",
+          "zone": 12,
+          "y": 304.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:170"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BERKELEY HEIGHTS",
+          "cents": 1275,
+          "section": "main",
+          "zone": 11,
+          "y": 313.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:17"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MADISON",
+          "cents": 1275,
+          "section": "main",
+          "zone": 11,
+          "y": 313.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:77"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "TOWACO",
+          "cents": 1275,
+          "section": "main",
+          "zone": 11,
+          "y": 313.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:157"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WALDWICK",
+          "cents": 1275,
+          "section": "main",
+          "zone": 11,
+          "y": 313.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:162"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MURRAY HILL",
+          "cents": 1180,
+          "section": "main",
+          "zone": 10,
+          "y": 323.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:101"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "CHATHAM",
+          "cents": 1180,
+          "section": "main",
+          "zone": 10,
+          "y": 323.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:27"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "LINCOLN PARK",
+          "cents": 1180,
+          "section": "main",
+          "zone": 10,
+          "y": 323.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:69"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HO-HO-KUS",
+          "cents": 1180,
+          "section": "main",
+          "zone": 10,
+          "y": 323.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:64"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "NEW PROVIDENCE",
+          "cents": 1095,
+          "section": "main",
+          "zone": 9,
+          "y": 343.040009,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:108"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SUMMIT",
+          "cents": 1095,
+          "section": "main",
+          "zone": 9,
+          "y": 343.040009,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:155"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MOUNTAIN VIEW",
+          "cents": 1095,
+          "section": "main",
+          "zone": 9,
+          "y": 343.040009,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:100"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RIDGEWOOD",
+          "cents": 1095,
+          "section": "main",
+          "zone": 9,
+          "y": 343.040009,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:139"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WAYNE RT. 23",
+          "cents": 1095,
+          "section": "main",
+          "zone": 9,
+          "y": 351.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:167"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "LITTLE FALLS",
+          "cents": 970,
+          "section": "main",
+          "zone": 8,
+          "y": 360.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:72"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GLEN ROCK (BORO HALL)",
+          "cents": 970,
+          "section": "main",
+          "zone": 8,
+          "y": 360.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:51"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GLEN ROCK (MAIN LINE)",
+          "cents": 970,
+          "section": "main",
+          "zone": 8,
+          "y": 360.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:52"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "EMERSON",
+          "cents": 970,
+          "section": "main",
+          "zone": 8,
+          "y": 360.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:41"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SHORT HILLS",
+          "cents": 910,
+          "section": "main",
+          "zone": 7,
+          "y": 380,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:146"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HAWTHORNE",
+          "cents": 910,
+          "section": "main",
+          "zone": 7,
+          "y": 380,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:58"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ORADELL",
+          "cents": 910,
+          "section": "main",
+          "zone": 7,
+          "y": 380,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:116"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MILLBURN",
+          "cents": 910,
+          "section": "main",
+          "zone": 7,
+          "y": 389.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:86"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MAPLEWOOD",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 399.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:80"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MONTCLAIR STATE UNIV",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 399.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:90"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RADBURN",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 399.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:133"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PATERSON",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 399.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:121"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RIVER EDGE",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 399.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:140"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MONTCLAIR HEIGHTS",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 408.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:89"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "NEW BRIDGE LANDING",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 408.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:105"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MOUNTAIN AVE.",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 418.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:97"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BROADWAY",
+          "cents": 785,
+          "section": "main",
+          "zone": 6,
+          "y": 418.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:25"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SO. ORANGE",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 437.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:150"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "UPPER MONTCLAIR",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 437.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:161"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PLAUDERVILLE",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 437.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:128"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "CLIFTON",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 437.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:29"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ANDERSON STREET",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 437.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:5"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MOUNTAIN STA.",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 447.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:99"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WATCHUNG AVE.",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 447.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:165"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ESSEX STREET",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 447.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:42"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HIGHLAND AVE.",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 456.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:61"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WALNUT STREET",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 456.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:163"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BAY STREET",
+          "cents": 660,
+          "section": "main",
+          "zone": 5,
+          "y": 466.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:15"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ORANGE",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 476,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:117"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GLEN RIDGE",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 476,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:50"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GARFIELD",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 476,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:46"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "PASSAIC",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 476,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:120"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "TETERBORO",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 476,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:156"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BRICK CHURCH",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 485.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:23"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "EAST ORANGE",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 495.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:36"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "BLOOMFIELD",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 495.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:19"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WESMONT",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 495.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:168"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WATSESSING",
+          "cents": 605,
+          "section": "main",
+          "zone": 4,
+          "y": 504.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:166"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RUTHERFORD",
+          "cents": 505,
+          "section": "main",
+          "zone": 3,
+          "y": 512.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:142"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "DELAWANNA",
+          "cents": 505,
+          "section": "main",
+          "zone": 3,
+          "y": 512.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:32"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WOOD-RIDGE",
+          "cents": 505,
+          "section": "main",
+          "zone": 3,
+          "y": 512.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:176"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "Newark Broad St",
+          "cents": 420,
+          "section": "main",
+          "zone": 2,
+          "y": 522.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:111"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "LYNDHURST",
+          "cents": 420,
+          "section": "main",
+          "zone": 2,
+          "y": 522.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:75"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "KINGSLAND",
+          "cents": 420,
+          "section": "main",
+          "zone": 2,
+          "y": 532,
+          "reason": null,
+          "originIds": [],
+          "stationIds": [],
+          "mappingReason": "Unmatched/ambiguous PDF station: KINGSLAND (KINGSLAND)"
+        },
+        {
+          "origin": "Hoboken",
+          "station": "Secaucus Lower Level",
+          "cents": 365,
+          "section": "main",
+          "zone": 1,
+          "y": 545.280029,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:144"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "SUFFERN / MAHWAH",
+          "cents": 1100,
+          "section": "exception",
+          "zone": 14,
+          "y": 3,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:154",
+            "njt-rail:78"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RAMSEY ROUTE 17 / RAMSEY",
+          "cents": 1100,
+          "section": "exception",
+          "zone": 12,
+          "y": 4,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:136",
+            "njt-rail:135"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ALLENDALE",
+          "cents": 1100,
+          "section": "exception",
+          "zone": 11,
+          "y": 5,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:3"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "WALDWICK / HO-HO-KUS",
+          "cents": 1100,
+          "section": "exception",
+          "zone": 10,
+          "y": 6,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:162",
+            "njt-rail:64"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RIDGEWOOD",
+          "cents": 1095,
+          "section": "exception",
+          "zone": 9,
+          "y": 7,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:139"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "GLEN ROCK",
+          "cents": 970,
+          "section": "exception",
+          "zone": 8,
+          "y": 8,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:51",
+            "njt-rail:52"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HAWTHORNE",
+          "cents": 910,
+          "section": "exception",
+          "zone": 7,
+          "y": 9,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:58"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "MONTVALE / PARK RIDGE / WOODCLIFF LAKE",
+          "cents": 975,
+          "section": "exception",
+          "zone": 10,
+          "y": 10,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:91",
+            "njt-rail:119",
+            "njt-rail:175"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "HILLSDALE / WESTWOOD",
+          "cents": 975,
+          "section": "exception",
+          "zone": 9,
+          "y": 11,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:62",
+            "njt-rail:170"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "EMERSON",
+          "cents": 970,
+          "section": "exception",
+          "zone": 8,
+          "y": 12,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:41"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "ORADELL",
+          "cents": 910,
+          "section": "exception",
+          "zone": 7,
+          "y": 13,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:116"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hoboken",
+          "station": "RIVER EDGE/NEW BRIDGE LANDING",
+          "cents": 785,
+          "section": "exception",
+          "zone": 6,
+          "y": 14,
+          "reason": null,
+          "originIds": [
+            "njt-rail:63"
+          ],
+          "stationIds": [
+            "njt-rail:140",
+            "njt-rail:105"
+          ],
+          "mappingReason": null
+        }
+      ],
+      "metadata": {
+        "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Hoboken%20Station.pdf",
+        "method": "GET",
+        "requestedAt": "2026-10-12T05:37:56.199Z",
+        "status": 200,
+        "contentType": "application/pdf",
+        "location": null,
+        "bytes": 518269,
+        "sha256": "530eacab547cb89d7bf7e1fbf919311e32de89315c97bc1ce617e4cb7b75d54c",
+        "blocked": false
+      }
+    },
+    {
+      "title": "Newark Penn Station",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Newark%20Penn%20Station.pdf",
+      "titleText": "FARES TO / FROM PENN STATION NEWARK",
+      "dateText": null,
+      "symmetric": true,
+      "continuationText": "& continuing to HOBOKEN TERMINAL via Waterfront Connection",
+      "rows": [
+        {
+          "origin": "Newark Penn Station",
+          "station": "BAY HEAD JCT.",
+          "cents": 1515,
+          "section": "main",
+          "zone": 23,
+          "y": 202.240005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:14"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "PT. PLEASANT",
+          "cents": 1515,
+          "section": "main",
+          "zone": 23,
+          "y": 212.960007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:129"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "MANASQUAN",
+          "cents": 1515,
+          "section": "main",
+          "zone": 23,
+          "y": 223.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:79"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "SPRING LAKE",
+          "cents": 1515,
+          "section": "main",
+          "zone": 22,
+          "y": 234.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:151"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "TRENTON",
+          "cents": 1515,
+          "section": "main",
+          "zone": 22,
+          "y": 234.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:158"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "BELMAR",
+          "cents": 1515,
+          "section": "main",
+          "zone": 22,
+          "y": 245.119995,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:16"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "BRADLEY BEACH",
+          "cents": 1460,
+          "section": "main",
+          "zone": 21,
+          "y": 255.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:22"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "HIGH BRIDGE",
+          "cents": 1460,
+          "section": "main",
+          "zone": 21,
+          "y": 255.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:60"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "ASBURY PARK",
+          "cents": 1460,
+          "section": "main",
+          "zone": 21,
+          "y": 266.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:7"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "ALLENHURST",
+          "cents": 1460,
+          "section": "main",
+          "zone": 21,
+          "y": 277.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:4"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "ELBERON",
+          "cents": 1460,
+          "section": "main",
+          "zone": 20,
+          "y": 287.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:39"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "HAMILTON",
+          "cents": 1460,
+          "section": "main",
+          "zone": 20,
+          "y": 287.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:55"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "ANNANDALE",
+          "cents": 1460,
+          "section": "main",
+          "zone": 20,
+          "y": 287.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:6"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "LONG BRANCH",
+          "cents": 1460,
+          "section": "main",
+          "zone": 20,
+          "y": 299.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:74"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "LEBANON",
+          "cents": 1460,
+          "section": "main",
+          "zone": 20,
+          "y": 299.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:68"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "PRINCETON",
+          "cents": 1460,
+          "section": "main",
+          "zone": 20,
+          "y": 309.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:131"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "MONMOUTH PARK",
+          "cents": 1430,
+          "section": "main",
+          "zone": 19,
+          "y": 331.839996,
+          "reason": null,
+          "originIds": [],
+          "stationIds": [],
+          "mappingReason": "Unmatched/ambiguous PDF station: MONMOUTH PARK (MONMOUTH PARK)"
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "Princeton Junction",
+          "cents": 1430,
+          "section": "main",
+          "zone": 19,
+          "y": 331.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:132"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "WHITE HOUSE",
+          "cents": 1430,
+          "section": "main",
+          "zone": 19,
+          "y": 331.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:171"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "LITTLE SILVER",
+          "cents": 1430,
+          "section": "main",
+          "zone": 19,
+          "y": 342.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:73"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "RED BANK",
+          "cents": 1430,
+          "section": "main",
+          "zone": 18,
+          "y": 353.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:138"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "NORTHBRANCH",
+          "cents": 1430,
+          "section": "main",
+          "zone": 18,
+          "y": 353.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:113"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "MIDDLETOWN",
+          "cents": 1335,
+          "section": "main",
+          "zone": 17,
+          "y": 374.720001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:84"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "RARITAN",
+          "cents": 1335,
+          "section": "main",
+          "zone": 17,
+          "y": 374.720001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:137"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "SOMERVILLE",
+          "cents": 1335,
+          "section": "main",
+          "zone": 17,
+          "y": 385.440002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:148"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "HAZLET",
+          "cents": 1305,
+          "section": "main",
+          "zone": 16,
+          "y": 396.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:59"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "MATAWAN",
+          "cents": 1275,
+          "section": "main",
+          "zone": 15,
+          "y": 417.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:1"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "BRIDGEWATER",
+          "cents": 1275,
+          "section": "main",
+          "zone": 15,
+          "y": 417.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:24"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "JERSEY AVE.",
+          "cents": 1180,
+          "section": "main",
+          "zone": 14,
+          "y": 428.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:65"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "BOUND BROOK",
+          "cents": 1180,
+          "section": "main",
+          "zone": 14,
+          "y": 428.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:21"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "NEW BRUNSWICK",
+          "cents": 1180,
+          "section": "main",
+          "zone": 14,
+          "y": 439.040009,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:106"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "SOUTH AMBOY",
+          "cents": 1095,
+          "section": "main",
+          "zone": 13,
+          "y": 449.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:149"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "EDISON",
+          "cents": 1095,
+          "section": "main",
+          "zone": 13,
+          "y": 449.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:37"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "PERTH AMBOY",
+          "cents": 970,
+          "section": "main",
+          "zone": 12,
+          "y": 460.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:125"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "DUNELLEN",
+          "cents": 970,
+          "section": "main",
+          "zone": 12,
+          "y": 460.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:35"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "METUCHEN",
+          "cents": 910,
+          "section": "main",
+          "zone": 11,
+          "y": 471.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:83"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "PLAINFIELD",
+          "cents": 910,
+          "section": "main",
+          "zone": 11,
+          "y": 471.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:127"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "WOODBRIDGE",
+          "cents": 785,
+          "section": "main",
+          "zone": 10,
+          "y": 482.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:174"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "METRO PARK",
+          "cents": 785,
+          "section": "main",
+          "zone": 10,
+          "y": 482.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:82"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "NETHERWOOD",
+          "cents": 785,
+          "section": "main",
+          "zone": 10,
+          "y": 482.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:104"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "AVENEL",
+          "cents": 660,
+          "section": "main",
+          "zone": 9,
+          "y": 493.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:10"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "FANWOOD",
+          "cents": 660,
+          "section": "main",
+          "zone": 9,
+          "y": 493.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:43"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "RAHWAY",
+          "cents": 605,
+          "section": "main",
+          "zone": 8,
+          "y": 515.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:134"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "WESTFIELD",
+          "cents": 605,
+          "section": "main",
+          "zone": 8,
+          "y": 515.200012,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:169"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "GARWOOD",
+          "cents": 605,
+          "section": "main",
+          "zone": 8,
+          "y": 525.919983,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:47"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "LINDEN",
+          "cents": 505,
+          "section": "main",
+          "zone": 7,
+          "y": 536.640015,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:70"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "CRANFORD",
+          "cents": 505,
+          "section": "main",
+          "zone": 7,
+          "y": 536.640015,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:31"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "ROSELLE PARK",
+          "cents": 420,
+          "section": "main",
+          "zone": 6,
+          "y": 558.080017,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:141"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "ELIZABETH",
+          "cents": 365,
+          "section": "main",
+          "zone": 5,
+          "y": 579.52002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:40"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "UNION STATION",
+          "cents": 365,
+          "section": "main",
+          "zone": 5,
+          "y": 579.52002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:160"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "NO. ELIZABETH",
+          "cents": 365,
+          "section": "main",
+          "zone": 5,
+          "y": 590.080017,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:114"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "HOBOKEN",
+          "cents": 420,
+          "section": "exception",
+          "zone": null,
+          "y": 3,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:63"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "SECAUCUS",
+          "cents": 505,
+          "section": "exception",
+          "zone": null,
+          "y": 4,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:144",
+            "njt-rail:145"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Newark Penn Station",
+          "station": "PRINCETON",
+          "cents": 1640,
+          "section": "exception",
+          "zone": null,
+          "y": 5,
+          "reason": null,
+          "originIds": [
+            "njt-rail:112"
+          ],
+          "stationIds": [
+            "njt-rail:131"
+          ],
+          "mappingReason": null
+        }
+      ],
+      "metadata": {
+        "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Newark%20Penn%20Station.pdf",
+        "method": "GET",
+        "requestedAt": "2026-10-12T05:37:57.490Z",
+        "status": 200,
+        "contentType": "application/pdf",
+        "location": null,
+        "bytes": 370126,
+        "sha256": "883b7f0e8f8b1e79bd6cc466731cd936ad8b15f6123b69eb7c8e8e221e174a28",
+        "blocked": false
+      }
+    },
+    {
+      "title": "New York Penn Station",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/New%20York%20Penn%20Station.pdf",
+      "titleText": "ALL STATION FARES TO / FROM PENN STATION NEW YORK",
+      "dateText": null,
+      "symmetric": true,
+      "continuationText": null,
+      "rows": [
+        {
+          "origin": "New York Penn Station",
+          "station": "BAY HEAD JCT.",
+          "cents": 2035,
+          "section": "main",
+          "zone": 23,
+          "y": 132.479996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:14"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "POINT PLEASANT",
+          "cents": 2035,
+          "section": "main",
+          "zone": 23,
+          "y": 141.440002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:129"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MANASQUAN",
+          "cents": 2035,
+          "section": "main",
+          "zone": 23,
+          "y": 150.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:79"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SPRING LAKE",
+          "cents": 2035,
+          "section": "main",
+          "zone": 22,
+          "y": 159.360001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:151"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "TRENTON",
+          "cents": 2035,
+          "section": "main",
+          "zone": 22,
+          "y": 159.360001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:158"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BELMAR",
+          "cents": 2035,
+          "section": "main",
+          "zone": 22,
+          "y": 168.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:16"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BRADLEY BEACH",
+          "cents": 1975,
+          "section": "main",
+          "zone": 21,
+          "y": 177.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:22"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HIGH BRIDGE",
+          "cents": 1975,
+          "section": "main",
+          "zone": 21,
+          "y": 177.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:60"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PORT JERVIS",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 177.279999,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:130"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SPRING VALLEY",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 177.279999,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:152"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ASBURY PARK",
+          "cents": 1975,
+          "section": "main",
+          "zone": 21,
+          "y": 186.240005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:7"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "OTISVILLE",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 186.240005,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:118"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NANUET",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 186.240005,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:102"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ALLENHURST",
+          "cents": 1975,
+          "section": "main",
+          "zone": 21,
+          "y": 195.199997,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:4"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MIDDLETOWN, NY",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 195.199997,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:85"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PEARL RIVER",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 195.199997,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:123"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ELBERON",
+          "cents": 1975,
+          "section": "main",
+          "zone": 20,
+          "y": 203.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:39"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HAMILTON",
+          "cents": 1975,
+          "section": "main",
+          "zone": 20,
+          "y": 203.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:55"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ANNANDALE",
+          "cents": 1975,
+          "section": "main",
+          "zone": 20,
+          "y": 203.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:6"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "CAMPBELL HALL",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 203.679993,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:26"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LONG BRANCH",
+          "cents": 1975,
+          "section": "main",
+          "zone": 20,
+          "y": 213.119995,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:74"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LEBANON",
+          "cents": 1975,
+          "section": "main",
+          "zone": 20,
+          "y": 213.119995,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:68"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SALISBURY MILLS",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 213.119995,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:143"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PRINCETON",
+          "cents": 1975,
+          "section": "main",
+          "zone": 20,
+          "y": 221.600006,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:131"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HARRIMAN",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 221.600006,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:57"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HACKETTSTOWN",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 231.039993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:54"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "TUXEDO",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 231.039993,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:159"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MONMOUTH PARK",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 240,
+          "reason": null,
+          "originIds": [],
+          "stationIds": [],
+          "mappingReason": "Unmatched/ambiguous PDF station: MONMOUTH PARK (MONMOUTH PARK)"
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "Princeton Junction",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 240,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:132"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WHITE HOUSE",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 240,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:171"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MOUNT OLIVE",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 240,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:95"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SLOATSBURG",
+          "cents": null,
+          "section": "main",
+          "zone": null,
+          "y": 240,
+          "reason": "PDF refers to Metro-North Tables 8-10, outside the four authorized PDFs",
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:147"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LITTLE SILVER",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 248.960007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:73"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NETCONG",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 248.960007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:103"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LAKE HOPATCONG",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 257.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:67"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MT ARLINGTON",
+          "cents": 1950,
+          "section": "main",
+          "zone": 19,
+          "y": 266.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:94"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RED BANK",
+          "cents": 1950,
+          "section": "main",
+          "zone": 18,
+          "y": 275.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:138"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NORTH BRANCH",
+          "cents": 1950,
+          "section": "main",
+          "zone": 18,
+          "y": 275.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:113"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "GLADSTONE",
+          "cents": 1950,
+          "section": "main",
+          "zone": 18,
+          "y": 275.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:49"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PEAPACK",
+          "cents": 1950,
+          "section": "main",
+          "zone": 18,
+          "y": 284.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:122"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MIDDLETOWN",
+          "cents": 1850,
+          "section": "main",
+          "zone": 17,
+          "y": 293.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:84"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RARITAN",
+          "cents": 1850,
+          "section": "main",
+          "zone": 17,
+          "y": 293.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:137"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "FAR HILLS",
+          "cents": 1850,
+          "section": "main",
+          "zone": 17,
+          "y": 293.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:44"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "DOVER",
+          "cents": 1850,
+          "section": "main",
+          "zone": 17,
+          "y": 293.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:34"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SOMERVILLE",
+          "cents": 1850,
+          "section": "main",
+          "zone": 17,
+          "y": 302.720001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:148"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HAZLET",
+          "cents": 1825,
+          "section": "main",
+          "zone": 16,
+          "y": 311.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:59"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BERNARDSVILLE",
+          "cents": 1825,
+          "section": "main",
+          "zone": 16,
+          "y": 311.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:18"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "DENVILLE",
+          "cents": 1825,
+          "section": "main",
+          "zone": 16,
+          "y": 311.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:33"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BASKING RIDGE",
+          "cents": 1825,
+          "section": "main",
+          "zone": 16,
+          "y": 320.640015,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:13"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MOUNT TABOR",
+          "cents": 1825,
+          "section": "main",
+          "zone": 16,
+          "y": 320.640015,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:96"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MORRIS PLAINS",
+          "cents": 1825,
+          "section": "main",
+          "zone": 16,
+          "y": 329.119995,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:92"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MATAWAN",
+          "cents": 1795,
+          "section": "main",
+          "zone": 15,
+          "y": 338.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:1"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BRIDGEWATER",
+          "cents": 1795,
+          "section": "main",
+          "zone": 15,
+          "y": 338.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:24"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "JERSEY AVE.",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 347.519989,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:65"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BOUND BROOK",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 347.519989,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:21"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LYONS",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 347.519989,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:76"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MORRISTOWN",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 347.519989,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:93"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MOUNTAIN LAKES",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 347.519989,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:98"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NEW BRUNSWICK",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 356.480011,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:106"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MILLINGTON",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 356.480011,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:87"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BOONTON",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 356.480011,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:20"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SUFFERN, NY",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 356.480011,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:154"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "STIRLING",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 364.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:153"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MAHWAH",
+          "cents": 1700,
+          "section": "main",
+          "zone": 14,
+          "y": 364.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:78"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SOUTH AMBOY",
+          "cents": 1610,
+          "section": "main",
+          "zone": 13,
+          "y": 374.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:149"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "EDISON",
+          "cents": 1610,
+          "section": "main",
+          "zone": 13,
+          "y": 374.399994,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:37"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PERTH AMBOY",
+          "cents": 1485,
+          "section": "main",
+          "zone": 12,
+          "y": 382.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:125"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "DUNELLEN",
+          "cents": 1485,
+          "section": "main",
+          "zone": 12,
+          "y": 382.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:35"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "GILLETTE",
+          "cents": 1485,
+          "section": "main",
+          "zone": 12,
+          "y": 382.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:48"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "CONVENT",
+          "cents": 1485,
+          "section": "main",
+          "zone": 12,
+          "y": 382.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:30"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RAMSEY/RAMSEY RT 17",
+          "cents": 1485,
+          "section": "main",
+          "zone": 12,
+          "y": 382.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:135",
+            "njt-rail:136"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "METUCHEN",
+          "cents": 1430,
+          "section": "main",
+          "zone": 11,
+          "y": 391.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:83"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PLAINFIELD",
+          "cents": 1430,
+          "section": "main",
+          "zone": 11,
+          "y": 391.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:127"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BERKELEY HEIGHTS",
+          "cents": 1430,
+          "section": "main",
+          "zone": 11,
+          "y": 391.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:17"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MADISON",
+          "cents": 1430,
+          "section": "main",
+          "zone": 11,
+          "y": 391.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:77"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "TOWACO",
+          "cents": 1430,
+          "section": "main",
+          "zone": 11,
+          "y": 391.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:157"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ALLENDALE",
+          "cents": 1430,
+          "section": "main",
+          "zone": 11,
+          "y": 391.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:3"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WALDWICK",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 401.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:162"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MONTVALE",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 401.279999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:91"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WOODBRIDGE",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:174"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "METRO PARK",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:82"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NETHERWOOD",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:104"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MURRAY HILL",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:101"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "CHATHAM",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:27"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LINCOLN PARK",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:69"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HO-HO-KUS",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:64"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PARK RIDGE",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 410.23999,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:119"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WOODCLIFF LAKE",
+          "cents": 1305,
+          "section": "main",
+          "zone": 10,
+          "y": 418.720001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:175"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "AVENEL",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:10"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "FANWOOD",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:43"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NEW PROVIDENCE",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:108"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SUMMIT",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:155"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MOUNTAIN VIEW",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:100"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RIDGEWOOD",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:139"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HILLSDALE",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 428.160004,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:62"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WAYNE RT. 23",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 437.119995,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:167"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WESTWOOD",
+          "cents": 1180,
+          "section": "main",
+          "zone": 9,
+          "y": 437.119995,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:170"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RAHWAY",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 446.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:134"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WESTFIELD",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 446.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:169"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LITTLE FALLS",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 446.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:72"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BORO HALL",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 446.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:51"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "Glen Rock (Main Line)",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 446.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:52"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "EMERSON",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 446.079987,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:41"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "GARWOOD",
+          "cents": 1120,
+          "section": "main",
+          "zone": 8,
+          "y": 455.040009,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:47"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LINDEN",
+          "cents": 1030,
+          "section": "main",
+          "zone": 7,
+          "y": 464,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:70"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "CRANFORD",
+          "cents": 1030,
+          "section": "main",
+          "zone": 7,
+          "y": 464,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:31"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SHORT HILLS",
+          "cents": 1030,
+          "section": "main",
+          "zone": 7,
+          "y": 464,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:146"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HAWTHORNE",
+          "cents": 1030,
+          "section": "main",
+          "zone": 7,
+          "y": 464,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:58"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ORADELL",
+          "cents": 1030,
+          "section": "main",
+          "zone": 7,
+          "y": 464,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:116"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MILLBURN",
+          "cents": 1030,
+          "section": "main",
+          "zone": 7,
+          "y": 472.959991,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:86"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ROSELLE PARK",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 481.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:141"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MAPLEWOOD",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 481.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:80"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MONTCLAIR STATE U",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 481.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:90"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RADBURN",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 481.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:133"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PATERSON",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 481.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:121"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RIVER EDGE",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 481.920013,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:140"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MONTCLAIR HEIGHTS",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 490.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:89"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "FAIRLAWN-BRDWY",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 490.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:25"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NEW BRIDGE LANDG",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 490.880005,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:105"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MOUNTAIN AVE.",
+          "cents": 940,
+          "section": "main",
+          "zone": 6,
+          "y": 499.839996,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:97"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ELIZABETH",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 508.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:40"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SOUTH ORANGE",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 508.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:150"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "UPPER MONTCLAIR",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 508.799988,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:161"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "NORTH ELIZABETH",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:114"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "UNION STATION",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:160"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "MOUNTAIN STATION",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:99"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WATCHUNG AVE",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:165"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PLAUDERVILLE",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:128"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "CLIFTON",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:29"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ANDERSON ST.",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 517.76001,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:5"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "HIGHLAND AVE.",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 526.719971,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:61"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WALNUT ST.",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 526.719971,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:163"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ESSEX ST.",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 526.719971,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:42"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BAY ST.",
+          "cents": 875,
+          "section": "main",
+          "zone": 5,
+          "y": 535.679993,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:15"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ORANGE",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 544.640015,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:117"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "GLEN RIDGE",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 544.640015,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:50"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BRICK CHURCH",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 553.599976,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:23"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "BLOOMFIELD",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 553.599976,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:19"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "GARFIELD",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 553.599976,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:46"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PASSAIC",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 553.599976,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:120"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "TETERBORO",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 553.599976,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:156"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "EAST ORANGE",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 562.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:36"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WATSESSING",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 562.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:166"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WESMONT",
+          "cents": 815,
+          "section": "main",
+          "zone": 4,
+          "y": 562.559998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:168"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RUTHERFORD",
+          "cents": 660,
+          "section": "main",
+          "zone": 3,
+          "y": 571.52002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:142"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "DELAWANNA",
+          "cents": 660,
+          "section": "main",
+          "zone": 3,
+          "y": 571.52002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:32"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WOOD-RIDGE",
+          "cents": 660,
+          "section": "main",
+          "zone": 3,
+          "y": 571.52002,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:176"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "Newark Penn Station",
+          "cents": 630,
+          "section": "main",
+          "zone": 2,
+          "y": 580.47998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:112"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "Newark Broad St",
+          "cents": 630,
+          "section": "main",
+          "zone": 2,
+          "y": 580.47998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:111"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "LYNDHURST",
+          "cents": 630,
+          "section": "main",
+          "zone": 2,
+          "y": 580.47998,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:75"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "KINGSLAND",
+          "cents": 630,
+          "section": "main",
+          "zone": 2,
+          "y": 589.440002,
+          "reason": null,
+          "originIds": [],
+          "stationIds": [],
+          "mappingReason": "Unmatched/ambiguous PDF station: KINGSLAND (KINGSLAND)"
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "Secaucus LOWER LEVEL",
+          "cents": 505,
+          "section": "main",
+          "zone": 1,
+          "y": 598.400024,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:144"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "Secaucus UPPER LEVEL",
+          "cents": 505,
+          "section": "main",
+          "zone": 1,
+          "y": 616.320007,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:145"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "PRINCETON",
+          "cents": 2160,
+          "section": "exception",
+          "zone": null,
+          "y": 0,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:131"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "SUFFERN/MAHWAH",
+          "cents": 1480,
+          "section": "exception",
+          "zone": 14,
+          "y": 1,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:154",
+            "njt-rail:78"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RAMSEY/RAMSEY RT. 17",
+          "cents": 1480,
+          "section": "exception",
+          "zone": 12,
+          "y": 2,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:135",
+            "njt-rail:136"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ALLENDALE",
+          "cents": 1430,
+          "section": "exception",
+          "zone": 11,
+          "y": 3,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:3"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WALDWICK/HO-HO-KUS",
+          "cents": 1305,
+          "section": "exception",
+          "zone": 10,
+          "y": 4,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:162",
+            "njt-rail:64"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WOODCLIFF LAKE/PARK RIDGE/MONTVALE",
+          "cents": 1155,
+          "section": "exception",
+          "zone": 10,
+          "y": 5,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:175",
+            "njt-rail:119",
+            "njt-rail:91"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "WESTWOOD/HILLSDALE",
+          "cents": 1155,
+          "section": "exception",
+          "zone": 9,
+          "y": 6,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:170",
+            "njt-rail:62"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "EMERSON",
+          "cents": 1120,
+          "section": "exception",
+          "zone": 8,
+          "y": 7,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:41"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ORADELL",
+          "cents": 1030,
+          "section": "exception",
+          "zone": 7,
+          "y": 8,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:116"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "RIVER EDGE/NEW BRIDGE LANDING",
+          "cents": 940,
+          "section": "exception",
+          "zone": 6,
+          "y": 9,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:140",
+            "njt-rail:105"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "New York Penn Station",
+          "station": "ANDERSON ST/ESSEX ST",
+          "cents": 875,
+          "section": "exception",
+          "zone": 5,
+          "y": 10,
+          "reason": null,
+          "originIds": [
+            "njt-rail:109"
+          ],
+          "stationIds": [
+            "njt-rail:5",
+            "njt-rail:42"
+          ],
+          "mappingReason": null
+        }
+      ],
+      "metadata": {
+        "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/New%20York%20Penn%20Station.pdf",
+        "method": "GET",
+        "requestedAt": "2026-10-12T05:37:58.687Z",
+        "status": 200,
+        "contentType": "application/pdf",
+        "location": null,
+        "bytes": 243543,
+        "sha256": "c2fb9ec534b275f0eacd3059df2a0388ed55ddd0696ca03e8e179abf50fa2891",
+        "blocked": false
+      }
+    },
+    {
+      "title": "Atlantic City Rail Line",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Atlantic%20City%20Rail%20Line.pdf",
+      "titleText": "ATLANTIC CITY RAIL LINE",
+      "dateText": null,
+      "symmetric": true,
+      "continuationText": null,
+      "rows": [
+        {
+          "origin": "Atlantic City",
+          "station": "Absecon",
+          "cents": 180,
+          "section": "acrl",
+          "zone": null,
+          "y": 4,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:2"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Egg Harbor",
+          "cents": 420,
+          "section": "acrl",
+          "zone": null,
+          "y": 5,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:38"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Hammonton",
+          "cents": 605,
+          "section": "acrl",
+          "zone": null,
+          "y": 6,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:56"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Atco",
+          "cents": 605,
+          "section": "acrl",
+          "zone": null,
+          "y": 7,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:8"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Lindenwold",
+          "cents": 630,
+          "section": "acrl",
+          "zone": null,
+          "y": 8,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:71"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Cherry Hill",
+          "cents": 845,
+          "section": "acrl",
+          "zone": null,
+          "y": 9,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:28"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Pennsauken",
+          "cents": 845,
+          "section": "acrl",
+          "zone": null,
+          "y": 10,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atlantic City",
+          "station": "Philadelphia",
+          "cents": 1305,
+          "section": "acrl",
+          "zone": null,
+          "y": 11,
+          "reason": null,
+          "originIds": [
+            "njt-rail:9"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Egg Harbor",
+          "cents": 180,
+          "section": "acrl",
+          "zone": null,
+          "y": 15,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:38"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Hammonton",
+          "cents": 480,
+          "section": "acrl",
+          "zone": null,
+          "y": 16,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:56"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Atco",
+          "cents": 505,
+          "section": "acrl",
+          "zone": null,
+          "y": 17,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:8"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Lindenwold",
+          "cents": 505,
+          "section": "acrl",
+          "zone": null,
+          "y": 18,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:71"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Cherry Hill",
+          "cents": 785,
+          "section": "acrl",
+          "zone": null,
+          "y": 19,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:28"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Pennsauken",
+          "cents": 785,
+          "section": "acrl",
+          "zone": null,
+          "y": 20,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Absecon",
+          "station": "Philadelphia",
+          "cents": 1245,
+          "section": "acrl",
+          "zone": null,
+          "y": 21,
+          "reason": null,
+          "originIds": [
+            "njt-rail:2"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Egg Harbor City",
+          "station": "Hammonton",
+          "cents": 265,
+          "section": "acrl",
+          "zone": null,
+          "y": 25,
+          "reason": null,
+          "originIds": [
+            "njt-rail:38"
+          ],
+          "stationIds": [
+            "njt-rail:56"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Egg Harbor City",
+          "station": "Atco",
+          "cents": 450,
+          "section": "acrl",
+          "zone": null,
+          "y": 26,
+          "reason": null,
+          "originIds": [
+            "njt-rail:38"
+          ],
+          "stationIds": [
+            "njt-rail:8"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Egg Harbor City",
+          "station": "Lindenwold",
+          "cents": 505,
+          "section": "acrl",
+          "zone": null,
+          "y": 27,
+          "reason": null,
+          "originIds": [
+            "njt-rail:38"
+          ],
+          "stationIds": [
+            "njt-rail:71"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Egg Harbor City",
+          "station": "Cherry Hill",
+          "cents": 785,
+          "section": "acrl",
+          "zone": null,
+          "y": 28,
+          "reason": null,
+          "originIds": [
+            "njt-rail:38"
+          ],
+          "stationIds": [
+            "njt-rail:28"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Egg Harbor City",
+          "station": "Pennsauken",
+          "cents": 785,
+          "section": "acrl",
+          "zone": null,
+          "y": 29,
+          "reason": null,
+          "originIds": [
+            "njt-rail:38"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Egg Harbor City",
+          "station": "Philadelphia",
+          "cents": 1245,
+          "section": "acrl",
+          "zone": null,
+          "y": 30,
+          "reason": null,
+          "originIds": [
+            "njt-rail:38"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hammonton",
+          "station": "Atco",
+          "cents": 180,
+          "section": "acrl",
+          "zone": null,
+          "y": 35,
+          "reason": null,
+          "originIds": [
+            "njt-rail:56"
+          ],
+          "stationIds": [
+            "njt-rail:8"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hammonton",
+          "station": "Lindenwold",
+          "cents": 365,
+          "section": "acrl",
+          "zone": null,
+          "y": 36,
+          "reason": null,
+          "originIds": [
+            "njt-rail:56"
+          ],
+          "stationIds": [
+            "njt-rail:71"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hammonton",
+          "station": "Cherry Hill",
+          "cents": 575,
+          "section": "acrl",
+          "zone": null,
+          "y": 37,
+          "reason": null,
+          "originIds": [
+            "njt-rail:56"
+          ],
+          "stationIds": [
+            "njt-rail:28"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hammonton",
+          "station": "Pennsauken",
+          "cents": 575,
+          "section": "acrl",
+          "zone": null,
+          "y": 38,
+          "reason": null,
+          "originIds": [
+            "njt-rail:56"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Hammonton",
+          "station": "Philadelphia",
+          "cents": 970,
+          "section": "acrl",
+          "zone": null,
+          "y": 39,
+          "reason": null,
+          "originIds": [
+            "njt-rail:56"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atco",
+          "station": "Lindenwold",
+          "cents": 180,
+          "section": "acrl",
+          "zone": null,
+          "y": 43,
+          "reason": null,
+          "originIds": [
+            "njt-rail:8"
+          ],
+          "stationIds": [
+            "njt-rail:71"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atco",
+          "station": "Cherry Hill",
+          "cents": 420,
+          "section": "acrl",
+          "zone": null,
+          "y": 44,
+          "reason": null,
+          "originIds": [
+            "njt-rail:8"
+          ],
+          "stationIds": [
+            "njt-rail:28"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atco",
+          "station": "Pennsauken",
+          "cents": 420,
+          "section": "acrl",
+          "zone": null,
+          "y": 45,
+          "reason": null,
+          "originIds": [
+            "njt-rail:8"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Atco",
+          "station": "Philadelphia",
+          "cents": 845,
+          "section": "acrl",
+          "zone": null,
+          "y": 46,
+          "reason": null,
+          "originIds": [
+            "njt-rail:8"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Lindenwold",
+          "station": "Cherry Hill",
+          "cents": 240,
+          "section": "acrl",
+          "zone": null,
+          "y": 50,
+          "reason": null,
+          "originIds": [
+            "njt-rail:71"
+          ],
+          "stationIds": [
+            "njt-rail:28"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Lindenwold",
+          "station": "Pennsauken",
+          "cents": 240,
+          "section": "acrl",
+          "zone": null,
+          "y": 51,
+          "reason": null,
+          "originIds": [
+            "njt-rail:71"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Lindenwold",
+          "station": "Philadelphia",
+          "cents": 630,
+          "section": "acrl",
+          "zone": null,
+          "y": 52,
+          "reason": null,
+          "originIds": [
+            "njt-rail:71"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Cherry Hill",
+          "station": "Pennsauken",
+          "cents": 180,
+          "section": "acrl",
+          "zone": null,
+          "y": 56,
+          "reason": null,
+          "originIds": [
+            "njt-rail:28"
+          ],
+          "stationIds": [
+            "njt-rail:124"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Cherry Hill",
+          "station": "Philadelphia",
+          "cents": 505,
+          "section": "acrl",
+          "zone": null,
+          "y": 57,
+          "reason": null,
+          "originIds": [
+            "njt-rail:28"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        },
+        {
+          "origin": "Pennsauken",
+          "station": "Philadelphia",
+          "cents": 505,
+          "section": "acrl",
+          "zone": null,
+          "y": 61,
+          "reason": null,
+          "originIds": [
+            "njt-rail:124"
+          ],
+          "stationIds": [
+            "njt-rail:126"
+          ],
+          "mappingReason": null
+        }
+      ],
+      "metadata": {
+        "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Atlantic%20City%20Rail%20Line.pdf",
+        "method": "GET",
+        "requestedAt": "2026-10-12T05:37:59.834Z",
+        "status": 200,
+        "contentType": "application/pdf",
+        "location": null,
+        "bytes": 146536,
+        "sha256": "76a1e61986a93333e8eee0f0d23761463e6eee276d53a15e568f2106197f2f72",
+        "blocked": false
+      }
+    }
+  ]
+}

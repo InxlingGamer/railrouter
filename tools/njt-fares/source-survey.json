@@ -1,0 +1,1866 @@
+{
+  "date": "2026-10-12",
+  "ledger": [
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/ATLC-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:14.052Z",
+      "lastRequestedAt": "2026-10-12T06:12:14.052Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/MB-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:15.254Z",
+      "lastRequestedAt": "2026-10-12T06:12:15.254Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/MC-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:16.479Z",
+      "lastRequestedAt": "2026-10-12T06:12:16.479Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/ME-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:17.731Z",
+      "lastRequestedAt": "2026-10-12T06:12:17.731Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/NEC-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:19.992Z",
+      "lastRequestedAt": "2026-10-12T06:12:19.992Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/NJCL-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:18.759Z",
+      "lastRequestedAt": "2026-10-12T06:12:18.759Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/PV-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:21.165Z",
+      "lastRequestedAt": "2026-10-12T06:12:21.165Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/2026-10/RVL-combined.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:22.307Z",
+      "lastRequestedAt": "2026-10-12T06:12:22.307Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/ACL-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:18.417Z",
+      "lastRequestedAt": "2026-10-12T06:04:18.417Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/ACL-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:19.621Z",
+      "lastRequestedAt": "2026-10-12T06:04:19.621Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/agenda/NJT-10-15-2026-FINAL-BOARD-MEETING-AGENDA.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:10.357Z",
+      "lastRequestedAt": "2026-10-12T06:12:10.357Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/Committee%20Agendas/Administration/NJT-09-30-2026-Administration-Committee-Meeting-Agenda.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:09.094Z",
+      "lastRequestedAt": "2026-10-12T06:12:09.094Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/Committee%20Agendas/notice/NJT%20Board%20Committee%20Meetings%20Notice%20-%209-30-2026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:06.582Z",
+      "lastRequestedAt": "2026-10-12T06:12:06.582Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/Committee%20Agendas/Ops%20%26%20Cust%20Serv/NJT-09-30-2026-Operations-and-Customer-Service-Committee-Meeting-Agenda.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:07.817Z",
+      "lastRequestedAt": "2026-10-12T06:12:07.817Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/edreport/CEO_MonthlyLetter_September2026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:04.093Z",
+      "lastRequestedAt": "2026-10-12T06:12:04.093Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/edreport/edreport-September-2026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:05.253Z",
+      "lastRequestedAt": "2026-10-12T06:12:05.253Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:02.825Z",
+      "lastRequestedAt": "2026-10-12T06:12:02.825Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:01.556Z",
+      "lastRequestedAt": "2026-10-12T06:12:01.556Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_03_12_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:11:59.156Z",
+      "lastRequestedAt": "2026-10-12T06:11:59.156Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_04_15_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:11:57.718Z",
+      "lastRequestedAt": "2026-10-12T06:11:57.718Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_05_13_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:11:56.423Z",
+      "lastRequestedAt": "2026-10-12T06:11:56.423Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_06_10_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:11:54.981Z",
+      "lastRequestedAt": "2026-10-12T06:11:54.981Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_07_16_OpenSess.pdf",
+      "firstRequestedAt": "2026-10-12T06:11:53.530Z",
+      "lastRequestedAt": "2026-10-12T06:11:53.530Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Board minutes/agenda/materials reviewed, including July 2026 budget and annual fare adjustment. No current station-pair fare matrix found."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/FINAL%20NJCL-WKND-101126%20(Manasquan%20Version).pdf",
+      "firstRequestedAt": "2026-10-12T06:05:01.622Z",
+      "lastRequestedAt": "2026-10-12T06:05:01.622Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Atlantic%20City%20Rail%20Line.pdf",
+      "firstRequestedAt": "2026-10-12T05:37:59.834Z",
+      "lastRequestedAt": "2026-10-12T05:37:59.834Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 72,
+      "outcome": "72 selected ordered pairs; authorized current hub/ACRL chart. Named-table checks passed; Waterfront alternatives retained separately."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Hoboken%20Station.pdf",
+      "firstRequestedAt": "2026-10-12T05:37:56.199Z",
+      "lastRequestedAt": "2026-10-12T05:37:56.199Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 354,
+      "outcome": "354 selected ordered pairs; authorized current hub/ACRL chart. Named-table checks passed; Waterfront alternatives retained separately."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/New%20York%20Penn%20Station.pdf",
+      "firstRequestedAt": "2026-10-12T05:37:58.687Z",
+      "lastRequestedAt": "2026-10-12T05:37:58.687Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 282,
+      "outcome": "282 selected ordered pairs; authorized current hub/ACRL chart. Named-table checks passed; Waterfront alternatives retained separately."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Newark%20Penn%20Station.pdf",
+      "firstRequestedAt": "2026-10-12T05:37:57.490Z",
+      "lastRequestedAt": "2026-10-12T05:37:57.490Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 208,
+      "outcome": "208 selected ordered pairs; authorized current hub/ACRL chart. Named-table checks passed; Waterfront alternatives retained separately."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/FY25_FA.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:11.591Z",
+      "lastRequestedAt": "2026-10-12T06:12:11.591Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Historical FY25 (2024/2025) proposal/presentation/feedback. No current July 2026 station-pair matrix; old prices excluded, no scaling."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/NJ%20TRANSIT%20FY25%20Fare%20Adjustment%20Proposal%20Feedback%20Summary%20and%20Responses.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:12.781Z",
+      "lastRequestedAt": "2026-10-12T06:12:12.781Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Historical FY25 (2024/2025) proposal/presentation/feedback. No current July 2026 station-pair matrix; old prices excluded, no scaling."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/MB-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:26.834Z",
+      "lastRequestedAt": "2026-10-12T06:04:26.834Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/MB-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:28.053Z",
+      "lastRequestedAt": "2026-10-12T06:04:28.053Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/MC-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:35.387Z",
+      "lastRequestedAt": "2026-10-12T06:04:35.387Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/MC-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:36.432Z",
+      "lastRequestedAt": "2026-10-12T06:04:36.432Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/ME-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:44.745Z",
+      "lastRequestedAt": "2026-10-12T06:04:44.745Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/ME-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:45.769Z",
+      "lastRequestedAt": "2026-10-12T06:04:45.769Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/NEC-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:52.203Z",
+      "lastRequestedAt": "2026-10-12T06:04:52.203Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/NEC-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:53.435Z",
+      "lastRequestedAt": "2026-10-12T06:04:53.435Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/NJCL-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:02.779Z",
+      "lastRequestedAt": "2026-10-12T06:05:02.779Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/NJCL-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:04.997Z",
+      "lastRequestedAt": "2026-10-12T06:05:04.997Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/PV-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:12.422Z",
+      "lastRequestedAt": "2026-10-12T06:05:12.422Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/PV-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:13.529Z",
+      "lastRequestedAt": "2026-10-12T06:05:13.529Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/RVL-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:20.537Z",
+      "lastRequestedAt": "2026-10-12T06:05:20.537Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/RVL-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:21.708Z",
+      "lastRequestedAt": "2026-10-12T06:05:21.708Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/UPPERNEC-WKDY.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:26.287Z",
+      "lastRequestedAt": "2026-10-12T06:05:26.287Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/portal/UPPERNEC-WKND.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:27.301Z",
+      "lastRequestedAt": "2026-10-12T06:05:27.301Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0010-Pascack%20Valley-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:16.989Z",
+      "lastRequestedAt": "2026-10-12T06:05:16.989Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 6,
+      "outcome": "6 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0020-MainBergen-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:31.803Z",
+      "lastRequestedAt": "2026-10-12T06:04:31.803Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 16,
+      "outcome": "16 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0030-MontclairBoonton-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:39.962Z",
+      "lastRequestedAt": "2026-10-12T06:04:39.962Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 24,
+      "outcome": "24 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0040-MorrisEssex-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:49.070Z",
+      "lastRequestedAt": "2026-10-12T06:04:49.070Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 28,
+      "outcome": "28 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0060-Raritan%20Valley-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:25.129Z",
+      "lastRequestedAt": "2026-10-12T06:05:25.129Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "0 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0070-NorthEastCorridor-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:56.785Z",
+      "lastRequestedAt": "2026-10-12T06:04:56.785Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 20,
+      "outcome": "20 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0080-NJCoastLine-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:08.890Z",
+      "lastRequestedAt": "2026-10-12T06:05:08.890Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 19,
+      "outcome": "19 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0090-Atlantic%20City-Rider%20Guide.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:20.808Z",
+      "lastRequestedAt": "2026-10-12T06:04:20.808Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "0 selected ordered pairs; dated July 2026 adult one-way printed cells. Eight-guide set: 350/350 overlapping PDF pairs agree. Route/platform/airport conditions retained; no reverse inference."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/MB-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:22.059Z",
+      "lastRequestedAt": "2026-10-12T06:04:22.059Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/MB-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:24.488Z",
+      "lastRequestedAt": "2026-10-12T06:04:24.488Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/MC-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:32.957Z",
+      "lastRequestedAt": "2026-10-12T06:04:32.957Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/MC-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:34.171Z",
+      "lastRequestedAt": "2026-10-12T06:04:34.171Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/ME-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:41.212Z",
+      "lastRequestedAt": "2026-10-12T06:04:41.212Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/ME-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:42.365Z",
+      "lastRequestedAt": "2026-10-12T06:04:42.365Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/NEC-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:50.112Z",
+      "lastRequestedAt": "2026-10-12T06:04:50.112Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/NEC-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:51.158Z",
+      "lastRequestedAt": "2026-10-12T06:04:51.158Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/NJCL-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:58.035Z",
+      "lastRequestedAt": "2026-10-12T06:04:58.035Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/NJCL-WKDY-101126%20(Manasquan%20Version).pdf",
+      "firstRequestedAt": "2026-10-12T06:04:59.218Z",
+      "lastRequestedAt": "2026-10-12T06:04:59.218Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/NJCL-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:00.422Z",
+      "lastRequestedAt": "2026-10-12T06:05:00.422Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/ACL-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:23.577Z",
+      "lastRequestedAt": "2026-10-12T06:12:23.577Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/MC-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:24.750Z",
+      "lastRequestedAt": "2026-10-12T06:12:24.750Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/ME-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:25.953Z",
+      "lastRequestedAt": "2026-10-12T06:12:25.953Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/NEC-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:28.399Z",
+      "lastRequestedAt": "2026-10-12T06:12:28.399Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/NJCL-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:27.188Z",
+      "lastRequestedAt": "2026-10-12T06:12:27.188Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/PV-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:29.616Z",
+      "lastRequestedAt": "2026-10-12T06:12:29.616Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/pdfs/rail/RVL-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:12:30.818Z",
+      "lastRequestedAt": "2026-10-12T06:12:30.818Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Complete/current rail timetable reviewed; guide fare tables duplicate the eight current rider guides; no additional pairs."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/Printable%20Public%20Schedule%20-%20Southern%20Tier%20Busing%20-%20Saturdays%20and%20Sundays%20-%209-13-26%20until%2010-11-26_0.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:25.661Z",
+      "lastRequestedAt": "2026-10-12T06:04:25.661Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/Printable%20Public%20Schedule%20-%20Southern%20Tier%20Busing%20-%20Weekdays%20-%209-14-26%20until%2011-13-26_0.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:23.258Z",
+      "lastRequestedAt": "2026-10-12T06:04:23.258Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/Printable%20Public%20Schedule%20for%20Gladstone%20Busing%20-%20Weekends%20-%209-13-26%20to%2010-10-26.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:43.609Z",
+      "lastRequestedAt": "2026-10-12T06:04:43.609Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/PV-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:10.094Z",
+      "lastRequestedAt": "2026-10-12T06:05:10.094Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/PV-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:11.313Z",
+      "lastRequestedAt": "2026-10-12T06:05:11.313Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/RVL-WKDY-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:18.192Z",
+      "lastRequestedAt": "2026-10-12T06:05:18.192Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/RVL-WKND-083026.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:19.380Z",
+      "lastRequestedAt": "2026-10-12T06:05:19.380Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-MB_L1_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:29.255Z",
+      "lastRequestedAt": "2026-10-12T06:04:29.255Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-MB_L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:30.535Z",
+      "lastRequestedAt": "2026-10-12T06:04:30.535Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-MC_L1_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:37.587Z",
+      "lastRequestedAt": "2026-10-12T06:04:37.587Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-MC_L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:38.807Z",
+      "lastRequestedAt": "2026-10-12T06:04:38.807Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-ME_L1_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:46.797Z",
+      "lastRequestedAt": "2026-10-12T06:04:46.797Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-ME_L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:47.964Z",
+      "lastRequestedAt": "2026-10-12T06:04:47.964Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-NC-L1_Updated_2025-09_0.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:06.153Z",
+      "lastRequestedAt": "2026-10-12T06:05:06.153Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-NC-L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:07.687Z",
+      "lastRequestedAt": "2026-10-12T06:05:07.687Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-NE-L1_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:54.463Z",
+      "lastRequestedAt": "2026-10-12T06:04:54.463Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-NE-L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:04:55.631Z",
+      "lastRequestedAt": "2026-10-12T06:04:55.631Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-PV_L1_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:14.663Z",
+      "lastRequestedAt": "2026-10-12T06:05:14.663Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-PV_L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:15.835Z",
+      "lastRequestedAt": "2026-10-12T06:05:15.835Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-RV_L2_Updated_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:23.940Z",
+      "lastRequestedAt": "2026-10-12T06:05:23.940Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/SW-RV-L1_Updaed_2025-09.pdf",
+      "firstRequestedAt": "2026-10-12T06:05:22.734Z",
+      "lastRequestedAt": "2026-10-12T06:05:22.734Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Printable rail timetable reviewed: times/operating notes, no adult station-pair table; refers readers to rider guide. Temporary bus substitution and old severe-weather timetables excluded from fare collection."
+    },
+    {
+      "url": "https://data.nj.gov/api/search/views.json?q=NJ%20TRANSIT",
+      "firstRequestedAt": "2026-10-12T06:12:37.469Z",
+      "lastRequestedAt": "2026-10-12T06:12:37.469Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public portal searched. Railroad geography, annual reports and other datasets; no current station-pair fare table found."
+    },
+    {
+      "url": "https://data.nj.gov/browse?q=NJ%20TRANSIT",
+      "firstRequestedAt": "2026-10-12T06:06:19.656Z",
+      "lastRequestedAt": "2026-10-12T06:06:19.656Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public portal searched. Railroad geography, annual reports and other datasets; no current station-pair fare table found."
+    },
+    {
+      "url": "https://data.nj.gov/browse?q=rail%20fare",
+      "firstRequestedAt": "2026-10-12T06:12:38.975Z",
+      "lastRequestedAt": "2026-10-12T06:12:38.975Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public portal searched. Railroad geography, annual reports and other datasets; no current station-pair fare table found."
+    },
+    {
+      "url": "https://webtickets.njtransit.com/",
+      "firstRequestedAt": "2026-10-12T05:26:35.075Z",
+      "lastRequestedAt": "2026-10-12T05:26:35.075Z",
+      "requests": 1,
+      "statuses": [
+        403
+      ],
+      "selectedPairs": 0,
+      "outcome": "Historical HTTP 403. Forbidden; never requested again."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/4TGIPXyA.js",
+      "firstRequestedAt": "2026-10-12T06:08:26.619Z",
+      "lastRequestedAt": "2026-10-12T06:08:26.619Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/9KvLIh4R.js",
+      "firstRequestedAt": "2026-10-12T06:08:22.554Z",
+      "lastRequestedAt": "2026-10-12T06:08:22.554Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Bdn5pJjB.js",
+      "firstRequestedAt": "2026-10-12T06:08:20.513Z",
+      "lastRequestedAt": "2026-10-12T06:08:20.513Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Bhf3TNTP.js",
+      "firstRequestedAt": "2026-10-12T06:08:30.717Z",
+      "lastRequestedAt": "2026-10-12T06:08:30.717Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BkR3AUe9.js",
+      "firstRequestedAt": "2026-10-12T06:08:24.578Z",
+      "lastRequestedAt": "2026-10-12T06:08:24.578Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BN7nH7vV.js",
+      "firstRequestedAt": "2026-10-12T06:08:15.396Z",
+      "lastRequestedAt": "2026-10-12T06:08:15.396Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BoMLM_W7.js",
+      "firstRequestedAt": "2026-10-12T06:08:01.101Z",
+      "lastRequestedAt": "2026-10-12T06:08:01.101Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BPmRT0aT.js",
+      "firstRequestedAt": "2026-10-12T06:08:27.651Z",
+      "lastRequestedAt": "2026-10-12T06:08:27.651Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BQXZrdcO.js",
+      "firstRequestedAt": "2026-10-12T06:08:03.156Z",
+      "lastRequestedAt": "2026-10-12T06:08:03.156Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BWFEpk-k.js",
+      "firstRequestedAt": "2026-10-12T06:08:16.425Z",
+      "lastRequestedAt": "2026-10-12T06:08:16.425Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Bww1ujtL.js",
+      "firstRequestedAt": "2026-10-12T06:08:06.228Z",
+      "lastRequestedAt": "2026-10-12T06:08:06.228Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/BZorA2JD.js",
+      "firstRequestedAt": "2026-10-12T06:08:18.465Z",
+      "lastRequestedAt": "2026-10-12T06:08:18.465Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/C2SDyfTL.js",
+      "firstRequestedAt": "2026-10-12T06:08:04.186Z",
+      "lastRequestedAt": "2026-10-12T06:08:04.186Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/C4D7EtP-.js",
+      "firstRequestedAt": "2026-10-12T06:07:53.928Z",
+      "lastRequestedAt": "2026-10-12T06:07:53.928Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/CCTiJDbe.js",
+      "firstRequestedAt": "2026-10-12T06:08:13.352Z",
+      "lastRequestedAt": "2026-10-12T06:08:13.352Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/CHoajMEW.js",
+      "firstRequestedAt": "2026-10-12T06:08:25.592Z",
+      "lastRequestedAt": "2026-10-12T06:08:25.592Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/CIcVlIh0.js",
+      "firstRequestedAt": "2026-10-12T06:08:31.741Z",
+      "lastRequestedAt": "2026-10-12T06:08:31.741Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/CiL5Ierg.js",
+      "firstRequestedAt": "2026-10-12T06:07:54.956Z",
+      "lastRequestedAt": "2026-10-12T06:07:54.956Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/CiNNsA0k.js",
+      "firstRequestedAt": "2026-10-12T06:08:10.299Z",
+      "lastRequestedAt": "2026-10-12T06:08:10.299Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/ClqT35pw.js",
+      "firstRequestedAt": "2026-10-12T06:08:00.076Z",
+      "lastRequestedAt": "2026-10-12T06:08:00.076Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Cm1kt3eE.js",
+      "firstRequestedAt": "2026-10-12T06:08:11.313Z",
+      "lastRequestedAt": "2026-10-12T06:08:11.313Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/cQGU1P4B.js",
+      "firstRequestedAt": "2026-10-12T06:08:29.689Z",
+      "lastRequestedAt": "2026-10-12T06:08:29.689Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/D_y7svZy.js",
+      "firstRequestedAt": "2026-10-12T06:07:55.970Z",
+      "lastRequestedAt": "2026-10-12T06:07:55.970Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/D3L91ya7.js",
+      "firstRequestedAt": "2026-10-12T06:08:02.128Z",
+      "lastRequestedAt": "2026-10-12T06:08:02.128Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/D5bSS7pT.js",
+      "firstRequestedAt": "2026-10-12T06:08:12.328Z",
+      "lastRequestedAt": "2026-10-12T06:08:12.328Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/dBPX1Po_.js",
+      "firstRequestedAt": "2026-10-12T06:08:23.566Z",
+      "lastRequestedAt": "2026-10-12T06:08:23.566Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/DCM9MKzq.js",
+      "firstRequestedAt": "2026-10-12T06:08:05.214Z",
+      "lastRequestedAt": "2026-10-12T06:08:05.214Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/DL07PHFo.js",
+      "firstRequestedAt": "2026-10-12T06:07:52.901Z",
+      "lastRequestedAt": "2026-10-12T06:07:52.901Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/DMNKQQcs.js",
+      "firstRequestedAt": "2026-10-12T06:08:21.528Z",
+      "lastRequestedAt": "2026-10-12T06:08:21.528Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Dpit6Fv-.js",
+      "firstRequestedAt": "2026-10-12T06:07:58.021Z",
+      "lastRequestedAt": "2026-10-12T06:07:58.021Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/DRFk7YGr.js",
+      "firstRequestedAt": "2026-10-12T06:08:08.258Z",
+      "lastRequestedAt": "2026-10-12T06:08:08.258Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/DTGziY53.js",
+      "firstRequestedAt": "2026-10-12T06:07:50.841Z",
+      "lastRequestedAt": "2026-10-12T06:07:50.841Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Dyn5s5LY.js",
+      "firstRequestedAt": "2026-10-12T06:08:28.677Z",
+      "lastRequestedAt": "2026-10-12T06:08:28.677Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/emYR8nbz.js",
+      "firstRequestedAt": "2026-10-12T06:07:51.870Z",
+      "lastRequestedAt": "2026-10-12T06:07:51.870Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/gYXqbm9M.js",
+      "firstRequestedAt": "2026-10-12T06:07:48.733Z",
+      "lastRequestedAt": "2026-10-12T06:07:48.733Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/icDq1n9c.js",
+      "firstRequestedAt": "2026-10-12T06:07:59.052Z",
+      "lastRequestedAt": "2026-10-12T06:07:59.052Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/MayLkh5l.js",
+      "firstRequestedAt": "2026-10-12T06:08:19.494Z",
+      "lastRequestedAt": "2026-10-12T06:08:19.494Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/ngFNk8CN.js",
+      "firstRequestedAt": "2026-10-12T06:08:14.381Z",
+      "lastRequestedAt": "2026-10-12T06:08:14.381Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/Ry2ma2Vp.js",
+      "firstRequestedAt": "2026-10-12T06:08:17.437Z",
+      "lastRequestedAt": "2026-10-12T06:08:17.437Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/SLfnq7ex.js",
+      "firstRequestedAt": "2026-10-12T06:08:09.284Z",
+      "lastRequestedAt": "2026-10-12T06:08:09.284Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/ttLKGcvn.js",
+      "firstRequestedAt": "2026-10-12T06:07:49.827Z",
+      "lastRequestedAt": "2026-10-12T06:07:49.827Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/uGZjpHK6.js",
+      "firstRequestedAt": "2026-10-12T06:07:56.995Z",
+      "lastRequestedAt": "2026-10-12T06:07:56.995Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/_nuxt/wpj3IUuv.js",
+      "firstRequestedAt": "2026-10-12T06:08:07.243Z",
+      "lastRequestedAt": "2026-10-12T06:08:07.243Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public site JavaScript inspected for the published catalogue, schedule and Rail Only trip-planner query. Discovery only; zero fares taken from code/defaults."
+    },
+    {
+      "url": "https://www.njtransit.com/about/legal-notices",
+      "firstRequestedAt": "2026-10-12T06:12:36.145Z",
+      "lastRequestedAt": "2026-10-12T06:12:36.145Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/adjustedfares",
+      "firstRequestedAt": "2026-10-12T05:26:21.659Z",
+      "lastRequestedAt": "2026-10-12T05:26:21.659Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/api/graphql/graphql",
+      "firstRequestedAt": "2026-10-12T06:09:23.703Z",
+      "lastRequestedAt": "2026-10-12T07:15:08.080Z",
+      "requests": 887,
+      "statuses": [
+        200,
+        400
+      ],
+      "selectedPairs": 2528,
+      "outcome": "2528 accepted direct single-train pairs; 343/343 unconditional official overlaps agree (100%). Official PDFs/guides win. Multi-leg totals rejected; full-planner diagnostic 511/768 and schedule 4/6 fail 99%. Introspection refused (400), no retry/bypass."
+    },
+    {
+      "url": "https://www.njtransit.com/board",
+      "firstRequestedAt": "2026-10-12T06:03:37.787Z",
+      "lastRequestedAt": "2026-10-12T06:03:37.787Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/board-committee-meetings",
+      "firstRequestedAt": "2026-10-12T06:06:10.418Z",
+      "lastRequestedAt": "2026-10-12T06:06:10.418Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/board-meeting-minutes",
+      "firstRequestedAt": "2026-10-12T06:06:08.645Z",
+      "lastRequestedAt": "2026-10-12T06:06:08.645Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/board/agenda/final_agenda",
+      "firstRequestedAt": "2026-10-12T06:06:11.830Z",
+      "lastRequestedAt": "2026-10-12T06:06:11.830Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/contact/open-public-records-act",
+      "firstRequestedAt": "2026-10-12T06:03:42.431Z",
+      "lastRequestedAt": "2026-10-12T06:03:42.431Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "OPRA information/form, no published fare-response dataset or price matrix found. No request submitted."
+    },
+    {
+      "url": "https://www.njtransit.com/destinations/newark-liberty-international-airport",
+      "firstRequestedAt": "2026-10-12T06:06:15.554Z",
+      "lastRequestedAt": "2026-10-12T06:06:15.554Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Undated EWR destination page quotes $17.25 and $12.30, disagreeing with dated July 2026 guide ($17.50/$12.40). Excluded as current fare evidence."
+    },
+    {
+      "url": "https://www.njtransit.com/destinations/princeton-dinky",
+      "firstRequestedAt": "2026-10-12T06:06:16.900Z",
+      "lastRequestedAt": "2026-10-12T06:06:16.900Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/fares",
+      "firstRequestedAt": "2026-10-12T06:12:31.940Z",
+      "lastRequestedAt": "2026-10-12T06:12:31.940Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/hearing",
+      "firstRequestedAt": "2026-10-12T06:03:39.174Z",
+      "lastRequestedAt": "2026-10-12T06:03:39.174Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/our-agency/office-civil-rights",
+      "firstRequestedAt": "2026-10-12T06:12:34.611Z",
+      "lastRequestedAt": "2026-10-12T06:12:34.611Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/press-releases",
+      "firstRequestedAt": "2026-10-12T06:12:40.301Z",
+      "lastRequestedAt": "2026-10-12T06:12:40.301Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/proposedfares",
+      "firstRequestedAt": "2026-10-12T06:03:01.553Z",
+      "lastRequestedAt": "2026-10-12T06:03:01.553Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/resources/regulations-statute-bylaws",
+      "firstRequestedAt": "2026-10-12T06:03:40.882Z",
+      "lastRequestedAt": "2026-10-12T06:03:40.882Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/schedules-and-fares/",
+      "firstRequestedAt": "2026-10-12T06:06:13.158Z",
+      "lastRequestedAt": "2026-10-12T06:06:13.158Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/schedules/printable",
+      "firstRequestedAt": "2026-10-12T06:03:03.107Z",
+      "lastRequestedAt": "2026-10-12T06:03:03.107Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/tickets",
+      "firstRequestedAt": "2026-10-12T06:12:33.299Z",
+      "lastRequestedAt": "2026-10-12T06:12:33.299Z",
+      "requests": 1,
+      "statuses": [
+        404
+      ],
+      "selectedPairs": 0,
+      "outcome": "Not found (404); no prices used."
+    },
+    {
+      "url": "https://www.njtransit.com/tickets/train-tickets",
+      "firstRequestedAt": "2026-10-12T06:03:35.574Z",
+      "lastRequestedAt": "2026-10-12T06:03:35.574Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/train-to",
+      "firstRequestedAt": "2026-10-12T06:03:36.711Z",
+      "lastRequestedAt": "2026-10-12T06:03:36.711Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://www.njtransit.com/trip-planner-to",
+      "firstRequestedAt": "2026-10-12T06:06:14.491Z",
+      "lastRequestedAt": "2026-10-12T06:06:14.491Z",
+      "requests": 1,
+      "statuses": [
+        200
+      ],
+      "selectedPairs": 0,
+      "outcome": "Public page/link inventory reviewed; zero new direct prices. Followed relevant rail fare, timetable, hearing and board links; out-of-scope bus/light-rail charts excluded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/IntraCommuter.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Northern%20Interstate.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Northern%20Intrastate.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Southern%20Interstate.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Southern%20Intrastate.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/HBLR.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/Newark%20Light%20Rail.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    },
+    {
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/Fares/RiverLine.pdf",
+      "firstRequestedAt": "2026-10-12",
+      "lastRequestedAt": "2026-10-12",
+      "requests": 0,
+      "statuses": [],
+      "selectedPairs": 0,
+      "outcome": "Link inspected on adjusted/proposed fare pages. Excluded: bus or light rail, not NJT commuter rail. Not downloaded."
+    }
+  ],
+  "responses": 1416,
+  "amendment2Responses": 1410,
+  "minimumStartIntervalSeconds": 0.726,
+  "paceNote": "Two early separate probe processes started 0.726 seconds apart. Fixed with a shared persistent pace guard. The sequential bulk collector waits at least 1 second after each response, with no parallel HTTP requests.",
+  "requestAudit": "tools/njt-fares/cache-audit.json",
+  "newRequestsThisReview": 0
+}

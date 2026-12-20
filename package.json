@@ -1,0 +1,32 @@
+{
+  "name": "railrouter",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.18.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json",
+    "feeds:fetch": "tsx packages/pipeline/src/cli/fetch.ts",
+    "feeds:inventory": "tsx packages/pipeline/src/cli/inventory.ts",
+    "data:build": "tsx packages/pipeline/src/cli/build.ts",
+    "data:gate": "tsx packages/pipeline/src/cli/data-gate.ts",
+    "plan": "tsx packages/pipeline/src/cli/plan.ts",
+    "feeds:health": "tsx packages/pipeline/src/cli/feed-health.ts",
+    "feeds:ids": "tsx packages/pipeline/src/cli/feed-ids.ts",
+    "e2e": "corepack pnpm --filter @railrouter/web e2e",
+    "prod-journeys": "corepack pnpm --filter @railrouter/web prod-journeys",
+    "js-budget": "node apps/web/scripts/js-budget.mjs",
+    "bench": "tsx tools/bench/engine-bench.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.158.0"
+  }
+}

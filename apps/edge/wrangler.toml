@@ -1,0 +1,33 @@
+# Cloudflare Worker: realtime relay for RailRouter (free tier). Deployed by hand (see docs/RUNBOOK.md).
+name = "railrouter-rt"
+main = "src/index.ts"
+compatibility_date = "2026-09-01"
+
+# Served at rt.railrouter.app (Worker custom domain on the railrouter.app zone). The workers.dev
+# address stays enabled for older clients; the Cache API (20 s feed cache, per-IP budget) works on
+# both, with separate caches per hostname (verified live 2026-10-11).
+workers_dev = true
+routes = [{ pattern = "rt.railrouter.app", custom_domain = true }]
+
+[vars]
+# Comma-separated origins allowed to call the relay (the site on its domain and on Pages, + local dev).
+ALLOWED_ORIGINS = "https://railrouter.app,https://railrouter.pages.dev,http://localhost:3000"
+
+# NJT credentials are secrets, never vars:  wrangler secret put NJT_USERNAME / NJT_PASSWORD
+# Shared key for /static (data workflow downloads via the relay token): wrangler secret put STATIC_KEY
+# (same value as the GitHub Actions secret RELAY_STATIC_KEY).
+
+# NJT login tokens (~24 h, logins are rate-limited by NJT) shared by every Cloudflare location.
+[[kv_namespaces]]
+binding = "NJT_TOKENS"
+id = "7313e706a56642b0a86682d880ce05b6"
+
+# Single NJT login coordinator (F16): one instance worldwide serializes logins, which KV's
+# eventually consistent lock cannot. Reachable only through this binding, never from the internet.
+[[durable_objects.bindings]]
+name = "NJT_LOGIN"
+class_name = "NjtLogin"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["NjtLogin"]

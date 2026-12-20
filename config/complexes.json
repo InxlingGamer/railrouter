@@ -1,0 +1,1287 @@
+{
+  "$comment": "Curated station complexes and transfer walk times. Members are namespaced stop ids; 'subway:<parent>' expands to that parent's platform stops. Stops in a complex are never merged — they are linked by transfers whose walkSec comes from 'walks' (curated) or a distance estimate. walkSec values marked 'curated-estimate' are planner estimates pending verification (OTP/OSM cross-check, task C5); the 300 s floor and pair rules still apply on top.",
+  "complexes": [
+    {
+      "id": "ninth-st-congress",
+      "name": "9th Street–Congress Street",
+      "locality": "Hoboken, NJ",
+      "aliases": [
+        "9th St",
+        "9th Street",
+        "Congress St",
+        "9th St Congress",
+        "9th St Hoboken"
+      ],
+      "members": [
+        "njt-hblr:38442"
+      ]
+    },
+    {
+      "id": "hoboken",
+      "name": "Hoboken Terminal",
+      "locality": "Hoboken, NJ",
+      "aliases": [
+        "Hoboken",
+        "Hoboken Station",
+        "HOB"
+      ],
+      "members": [
+        "njt-rail@HB",
+        "njt-hblr:39348",
+        "path:781743",
+        "path:781744"
+      ]
+    },
+    {
+      "id": "exchange-place",
+      "name": "Exchange Place",
+      "locality": "Jersey City, NJ",
+      "aliases": [
+        "EXP",
+        "Exchange Pl"
+      ],
+      "members": [
+        "njt-hblr:36994",
+        "path:781730",
+        "path:781731"
+      ]
+    },
+    {
+      "id": "newport",
+      "name": "Newport",
+      "locality": "Jersey City, NJ",
+      "aliases": [
+        "Pavonia",
+        "Pavonia/Newport",
+        "Newport Centre"
+      ],
+      "members": [
+        "njt-hblr:37378",
+        "path:781728",
+        "path:781729"
+      ]
+    },
+    {
+      "id": "newark-penn",
+      "name": "Newark Penn Station",
+      "locality": "Newark, NJ",
+      "aliases": [
+        "Newark Penn",
+        "NWK",
+        "Newark"
+      ],
+      "members": [
+        "njt-rail@NP",
+        "path:781718",
+        "path:781719"
+      ]
+    },
+    {
+      "id": "ny-penn",
+      "name": "Penn Station",
+      "locality": "New York, NY",
+      "aliases": [
+        "NY Penn",
+        "New York Penn",
+        "Penn",
+        "Moynihan",
+        "34 St–Penn Station",
+        "NYP"
+      ],
+      "members": [
+        "njt-rail@NY",
+        "lirr:237",
+        "subway:128",
+        "subway:A28"
+      ]
+    },
+    {
+      "id": "path-33rd",
+      "name": "33rd Street (PATH)",
+      "locality": "Manhattan, NY",
+      "aliases": [
+        "33rd St",
+        "33 St",
+        "33rd Street"
+      ],
+      "members": [
+        "path:781740",
+        "path:781742"
+      ]
+    },
+    {
+      "id": "herald-sq",
+      "name": "34 St–Herald Sq",
+      "locality": "Manhattan, NY",
+      "aliases": [
+        "Herald Square",
+        "Herald Sq"
+      ],
+      "members": [
+        "subway:D17",
+        "subway:R17"
+      ]
+    },
+    {
+      "id": "wtc",
+      "name": "World Trade Center",
+      "locality": "Manhattan, NY",
+      "aliases": [
+        "WTC",
+        "Oculus",
+        "World Trade"
+      ],
+      "members": [
+        "path:781747",
+        "path:781750",
+        "subway:E01"
+      ]
+    },
+    {
+      "id": "jamaica",
+      "name": "Jamaica",
+      "locality": "Queens, NY",
+      "aliases": [
+        "Jamaica Station",
+        "Sutphin Blvd–Archer Av",
+        "JFK AirTrain"
+      ],
+      "members": [
+        "lirr:102",
+        "subway:G06"
+      ]
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic Terminal / Barclays Center",
+      "locality": "Brooklyn, NY",
+      "aliases": [
+        "Atlantic Terminal",
+        "Atlantic Av",
+        "Barclays Center"
+      ],
+      "members": [
+        "lirr:241",
+        "subway:235",
+        "subway:D24",
+        "subway:R31"
+      ]
+    },
+    {
+      "id": "grand-central",
+      "name": "Grand Central",
+      "locality": "Manhattan, NY",
+      "aliases": [
+        "Grand Central Madison",
+        "GCT",
+        "Grand Central–42 St"
+      ],
+      "members": [
+        "lirr:349",
+        "subway:631",
+        "subway:723",
+        "subway:901"
+      ]
+    },
+    {
+      "id": "woodside",
+      "name": "Woodside",
+      "locality": "Queens, NY",
+      "aliases": [
+        "61 St–Woodside"
+      ],
+      "members": [
+        "lirr:214",
+        "subway:712"
+      ]
+    },
+    {
+      "id": "secaucus",
+      "name": "Secaucus Junction",
+      "locality": "Secaucus, NJ",
+      "aliases": [
+        "Secaucus",
+        "Frank R. Lautenberg Station"
+      ],
+      "members": [
+        "njt-rail@TS",
+        "njt-rail@SE"
+      ]
+    },
+    {
+      "id": "union-nj",
+      "name": "Union",
+      "locality": "Union, NJ",
+      "aliases": [
+        "Union NJ",
+        "Union Station NJ",
+        "Kean University"
+      ],
+      "members": [
+        "njt-rail@US"
+      ]
+    },
+    {
+      "id": "bellmore",
+      "name": "Bellmore",
+      "locality": "Bellmore, NY",
+      "aliases": [],
+      "members": [
+        "lirr:16"
+      ]
+    }
+  ],
+  "expectNames": {
+    "$comment": "Each curated raw stop id must still carry a matching feed stop_name (case-insensitive regex), or the build fails. Catches an agency reusing an id for another station.",
+    "njt-rail@HB": "hoboken",
+    "njt-rail@NY": "new york|\\bny\\b",
+    "njt-rail@NP": "newark.?penn|penn.*newark",
+    "njt-rail@TS": "secaucus",
+    "njt-rail@SE": "secaucus",
+    "njt-rail@US": "union"
+  },
+  "stopNames": {
+    "$comment": "Display-name overrides. NJT stops are named by RailData station code (njt-rail@<code>), which survived the 2026-11-03 renumbering; these keep the names riders saw before it (the new feed is ALL CAPS, e.g. MSU, 30TH ST. PHL.).",
+    "njt-rail@TS": "Secaucus Lower Level",
+    "njt-rail@SE": "Secaucus Upper Level",
+    "njt-rail@NY": "New York Penn Station",
+    "njt-rail@17": "Route 17 Station",
+    "njt-rail@23": "Route 23",
+    "njt-rail@AC": "Atlantic City Terminal",
+    "njt-rail@CW": "Salisbury Mills",
+    "njt-rail@ED": "Edison",
+    "njt-rail@EH": "Egg Harbor City",
+    "njt-rail@GK": "Glen Rock (Boro Hall)",
+    "njt-rail@HI": "Highland Ave",
+    "njt-rail@JA": "Jersey Avenue",
+    "njt-rail@MC": "Bay Street (Montclair)",
+    "njt-rail@MD": "Middletown, NY",
+    "njt-rail@MI": "Middletown",
+    "njt-rail@MS": "Mountain Ave",
+    "njt-rail@MT": "Mountain Sta",
+    "njt-rail@NA": "Newark Int'l Airport",
+    "njt-rail@PH": "Philadelphia 30th St",
+    "njt-rail@PJ": "Princeton Junction",
+    "njt-rail@PN": "Pennsauken",
+    "njt-rail@PR": "Princeton Station",
+    "njt-rail@RM": "Harriman Station",
+    "njt-rail@RS": "Glen Rock (Main Line)",
+    "njt-rail@TR": "Trenton Station",
+    "njt-rail@UF": "Ho-Ho-Kus",
+    "njt-rail@US": "Union Station",
+    "njt-rail@UV": "Montclair State University",
+    "njt-rail@WA": "Walnut Street (Montclair)",
+    "njt-rail@WT": "Watsessing Avenue (Bloomfield)"
+  },
+  "walks": [
+    {
+      "a": [
+        "njt-hblr:39348"
+      ],
+      "b": [
+        "path:781743",
+        "path:781744"
+      ],
+      "walkSec": 420,
+      "source": "osm-otp-2026-10-12",
+      "note": "Hoboken HBLR platform to PATH platforms"
+    },
+    {
+      "a": [
+        "njt-hblr:39348"
+      ],
+      "b": [
+        "njt-rail@HB"
+      ],
+      "walkSec": 390,
+      "source": "osm-otp-2026-10-12",
+      "note": "Hoboken HBLR to NJT concourse/tracks"
+    },
+    {
+      "a": [
+        "path:781743",
+        "path:781744"
+      ],
+      "b": [
+        "njt-rail@HB"
+      ],
+      "walkSec": 180,
+      "source": "curated-estimate",
+      "note": "Hoboken PATH to NJT tracks"
+    },
+    {
+      "a": [
+        "njt-hblr:36994"
+      ],
+      "b": [
+        "path:781730",
+        "path:781731"
+      ],
+      "walkSec": 240,
+      "source": "curated-estimate",
+      "note": "Exchange Place HBLR (street level) to PATH platforms"
+    },
+    {
+      "a": [
+        "njt-hblr:37378"
+      ],
+      "b": [
+        "path:781728",
+        "path:781729"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "Newport HBLR to PATH Newport entrance"
+    },
+    {
+      "a": [
+        "njt-rail@NP"
+      ],
+      "b": [
+        "path:781718",
+        "path:781719"
+      ],
+      "walkSec": 180,
+      "source": "curated-estimate",
+      "note": "Newark Penn NJT tracks to PATH platform"
+    },
+    {
+      "a": [
+        "njt-rail@NY"
+      ],
+      "b": [
+        "lirr:237"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "NY Penn NJT to LIRR concourse"
+    },
+    {
+      "a": [
+        "njt-rail@NY",
+        "lirr:237"
+      ],
+      "b": [
+        "subway:128"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "NY Penn to 34 St–Penn (1/2/3)"
+    },
+    {
+      "a": [
+        "njt-rail@NY",
+        "lirr:237"
+      ],
+      "b": [
+        "subway:A28"
+      ],
+      "walkSec": 510,
+      "source": "osm-otp-2026-10-12",
+      "note": "NY Penn to 34 St–Penn (A/C/E)"
+    },
+    {
+      "a": [
+        "path:781740",
+        "path:781742"
+      ],
+      "b": [
+        "njt-rail@NY",
+        "lirr:237",
+        "subway:128",
+        "subway:A28"
+      ],
+      "walkSec": 630,
+      "source": "osm-otp-2026-10-12",
+      "note": "PATH 33rd St to Penn Station (6th Ave → 7th Ave); pair rule requires ≥ 600 s"
+    },
+    {
+      "a": [
+        "path:781740",
+        "path:781742"
+      ],
+      "b": [
+        "subway:D17",
+        "subway:R17"
+      ],
+      "walkSec": 210,
+      "source": "osm-otp-2026-10-12",
+      "note": "PATH 33rd St connects to Herald Sq mezzanine"
+    },
+    {
+      "a": [
+        "path:781747",
+        "path:781750"
+      ],
+      "b": [
+        "subway:E01"
+      ],
+      "walkSec": 390,
+      "source": "osm-otp-2026-10-12",
+      "note": "WTC PATH to E via Oculus/West Concourse"
+    },
+    {
+      "a": [
+        "path:781747",
+        "path:781750"
+      ],
+      "b": [
+        "subway:138"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "WTC PATH to WTC Cortlandt (1)"
+    },
+    {
+      "a": [
+        "path:781747",
+        "path:781750"
+      ],
+      "b": [
+        "subway:R25"
+      ],
+      "walkSec": 360,
+      "source": "curated-estimate",
+      "note": "WTC PATH to Cortlandt St (R/W)"
+    },
+    {
+      "a": [
+        "path:781747",
+        "path:781750"
+      ],
+      "b": [
+        "subway:229",
+        "subway:418",
+        "subway:A38",
+        "subway:M22"
+      ],
+      "walkSec": 480,
+      "source": "curated-estimate",
+      "note": "WTC PATH to Fulton Center via Dey St passage"
+    },
+    {
+      "a": [
+        "lirr:102"
+      ],
+      "b": [
+        "subway:G06"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "Jamaica LIRR to Sutphin Blvd–Archer Av (E/J/Z)"
+    },
+    {
+      "a": [
+        "lirr:241"
+      ],
+      "b": [
+        "subway:235",
+        "subway:D24",
+        "subway:R31"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "Atlantic Terminal to Atlantic Av–Barclays Ctr"
+    },
+    {
+      "a": [
+        "lirr:349"
+      ],
+      "b": [
+        "subway:631",
+        "subway:723",
+        "subway:901"
+      ],
+      "walkSec": 480,
+      "source": "curated-estimate",
+      "note": "Grand Central Madison (deep cavern) to subway"
+    },
+    {
+      "a": [
+        "lirr:214"
+      ],
+      "b": [
+        "subway:712"
+      ],
+      "walkSec": 240,
+      "source": "curated-estimate",
+      "note": "Woodside LIRR to 61 St–Woodside (7)"
+    },
+    {
+      "a": [
+        "njt-rail@TS"
+      ],
+      "b": [
+        "njt-rail@SE"
+      ],
+      "walkSec": 300,
+      "source": "curated-estimate",
+      "note": "Secaucus lower to upper level"
+    },
+    {
+      "a": [
+        "lirr:237"
+      ],
+      "b": [
+        "subway:129"
+      ],
+      "walkSec": 570,
+      "source": "osm-otp-2026-10-12",
+      "note": "Penn Station LIRR to 28 St (1) via 7th Ave"
+    },
+    {
+      "a": [
+        "path:781747",
+        "path:781750"
+      ],
+      "b": [
+        "subway:A36"
+      ],
+      "walkSec": 510,
+      "source": "osm-otp-2026-10-12",
+      "note": "WTC PATH to Chambers St (A/C)"
+    },
+    {
+      "a": [
+        "subway:A27"
+      ],
+      "b": [
+        "subway:902",
+        "subway:R16"
+      ],
+      "walkSec": 450,
+      "source": "osm-otp-2026-10-12",
+      "note": "42 St–Port Authority (A/C/E) to Times Sq shuttle and N/Q/R/W"
+    },
+    {
+      "a": [
+        "subway:A36"
+      ],
+      "b": [
+        "subway:E01"
+      ],
+      "walkSec": 450,
+      "source": "osm-otp-2026-10-12",
+      "note": "Chambers St (A/C) to World Trade Center (E)"
+    },
+    {
+      "a": [
+        "subway:132"
+      ],
+      "b": [
+        "subway:D19"
+      ],
+      "walkSec": 390,
+      "source": "osm-otp-2026-10-12",
+      "note": "14 St (1/2/3) to 14 St (F/M)"
+    },
+    {
+      "a": [
+        "subway:A27"
+      ],
+      "b": [
+        "subway:725"
+      ],
+      "walkSec": 360,
+      "source": "osm-otp-2026-10-12",
+      "note": "42 St–Port Authority (A/C/E) to Times Sq (7)"
+    },
+    {
+      "a": [
+        "subway:F23"
+      ],
+      "b": [
+        "subway:R33"
+      ],
+      "walkSec": 360,
+      "source": "osm-otp-2026-10-12",
+      "note": "4 Av–9 St (F/G) to 4 Av–9 St (R)"
+    },
+    {
+      "a": [
+        "subway:F11"
+      ],
+      "b": [
+        "subway:630"
+      ],
+      "walkSec": 360,
+      "source": "osm-otp-2026-10-12",
+      "note": "Lexington Av/53 St (E/M) to 51 St (6)"
+    },
+    {
+      "a": [
+        "subway:228"
+      ],
+      "b": [
+        "subway:E01"
+      ],
+      "walkSec": 330,
+      "source": "osm-otp-2026-10-12",
+      "note": "Park Place (2/3) to World Trade Center (E)"
+    },
+    {
+      "a": [
+        "subway:A51"
+      ],
+      "b": [
+        "subway:L22"
+      ],
+      "walkSec": 330,
+      "source": "osm-otp-2026-10-12",
+      "note": "Broadway Junction (A/C) to L"
+    },
+    {
+      "a": [
+        "subway:132"
+      ],
+      "b": [
+        "subway:L02"
+      ],
+      "walkSec": 300,
+      "source": "osm-otp-2026-10-12",
+      "note": "14 St (1/2/3) to 6 Av (L)"
+    },
+    {
+      "a": [
+        "subway:E01"
+      ],
+      "b": [
+        "subway:R25"
+      ],
+      "walkSec": 300,
+      "source": "osm-otp-2026-10-12",
+      "note": "World Trade Center (E) to Cortlandt St (R/W)"
+    },
+    {
+      "a": [
+        "subway:A51"
+      ],
+      "b": [
+        "subway:J27"
+      ],
+      "walkSec": 300,
+      "source": "osm-otp-2026-10-12",
+      "note": "Broadway Junction (A/C) to J/Z"
+    },
+    {
+      "a": [
+        "subway:902"
+      ],
+      "b": [
+        "subway:R16"
+      ],
+      "walkSec": 300,
+      "source": "osm-otp-2026-10-12",
+      "note": "Times Sq shuttle to N/Q/R/W"
+    },
+    {
+      "a": [
+        "subway:423"
+      ],
+      "b": [
+        "subway:R28"
+      ],
+      "walkSec": 300,
+      "source": "osm-otp-2026-10-12",
+      "note": "Borough Hall (4/5) to Court St (R)"
+    },
+    {
+      "a": [
+        "subway:F09"
+      ],
+      "b": [
+        "subway:G22"
+      ],
+      "walkSec": 300,
+      "source": "osm-otp-2026-10-12",
+      "note": "Court Sq–23 St (E/M) to Court Sq (G)"
+    },
+    {
+      "a": [
+        "subway:902"
+      ],
+      "b": [
+        "subway:725"
+      ],
+      "walkSec": 270,
+      "source": "osm-otp-2026-10-12",
+      "note": "Times Sq shuttle to 7"
+    },
+    {
+      "a": [
+        "subway:902"
+      ],
+      "b": [
+        "subway:127"
+      ],
+      "walkSec": 270,
+      "source": "osm-otp-2026-10-12",
+      "note": "Times Sq shuttle to 1/2/3"
+    },
+    {
+      "a": [
+        "subway:254"
+      ],
+      "b": [
+        "subway:L26"
+      ],
+      "walkSec": 240,
+      "source": "osm-otp-2026-10-12",
+      "note": "Junius St (3) to Livonia Av (L)"
+    },
+    {
+      "a": [
+        "subway:724"
+      ],
+      "b": [
+        "subway:D16"
+      ],
+      "walkSec": 240,
+      "source": "osm-otp-2026-10-12",
+      "note": "5 Av (7) to 42 St–Bryant Pk (B/D/F/M)"
+    },
+    {
+      "a": [
+        "subway:631"
+      ],
+      "b": [
+        "subway:901"
+      ],
+      "walkSec": 240,
+      "source": "osm-otp-2026-10-12",
+      "note": "Grand Central (4/5/6) to shuttle"
+    },
+    {
+      "a": [
+        "subway:G29"
+      ],
+      "b": [
+        "subway:L10"
+      ],
+      "walkSec": 240,
+      "source": "osm-otp-2026-10-12",
+      "note": "Metropolitan Av (G) to Lorimer St (L)"
+    },
+    {
+      "a": [
+        "subway:235"
+      ],
+      "b": [
+        "subway:R31"
+      ],
+      "walkSec": 240,
+      "source": "osm-otp-2026-10-12",
+      "note": "Atlantic Av (2/3) to Atlantic Av (D/N/R)"
+    },
+    {
+      "a": [
+        "subway:637"
+      ],
+      "b": [
+        "subway:D21"
+      ],
+      "walkSec": 210,
+      "source": "osm-otp-2026-10-12",
+      "note": "Bleecker St (6) to Broadway–Lafayette St (B/D/F/M)"
+    },
+    {
+      "a": [
+        "subway:229"
+      ],
+      "b": [
+        "subway:M22"
+      ],
+      "walkSec": 210,
+      "source": "osm-otp-2026-10-12",
+      "note": "Fulton St (2/3) to Fulton St (J/Z)"
+    },
+    {
+      "a": [
+        "subway:A31"
+      ],
+      "b": [
+        "subway:L01"
+      ],
+      "walkSec": 210,
+      "source": "osm-otp-2026-10-12",
+      "note": "14 St (A/C/E) to 8 Av (L)"
+    }
+  ],
+  "formerIds": {
+    "$comment": "Station ids used before NJT renumbered its stop_ids on 2026-11-03 (njt-rail-<old stop_id>), so saved pins, recents and share links still open the same station. Generated from the stop_code of each station in production generation f8888e1493d5.",
+    "njt-am": [
+      "njt-rail-1"
+    ],
+    "njt-ab": [
+      "njt-rail-2"
+    ],
+    "njt-az": [
+      "njt-rail-3"
+    ],
+    "njt-ah": [
+      "njt-rail-4"
+    ],
+    "njt-as": [
+      "njt-rail-5"
+    ],
+    "njt-an": [
+      "njt-rail-6"
+    ],
+    "njt-ap": [
+      "njt-rail-7"
+    ],
+    "njt-ao": [
+      "njt-rail-8"
+    ],
+    "njt-ac": [
+      "njt-rail-9"
+    ],
+    "njt-av": [
+      "njt-rail-10"
+    ],
+    "njt-bi": [
+      "njt-rail-13"
+    ],
+    "njt-bh": [
+      "njt-rail-14"
+    ],
+    "njt-mc": [
+      "njt-rail-15"
+    ],
+    "njt-bs": [
+      "njt-rail-16"
+    ],
+    "njt-by": [
+      "njt-rail-17"
+    ],
+    "njt-bv": [
+      "njt-rail-18"
+    ],
+    "njt-bm": [
+      "njt-rail-19"
+    ],
+    "njt-bn": [
+      "njt-rail-20"
+    ],
+    "njt-bk": [
+      "njt-rail-21"
+    ],
+    "njt-bb": [
+      "njt-rail-22"
+    ],
+    "njt-bu": [
+      "njt-rail-23"
+    ],
+    "njt-bw": [
+      "njt-rail-24"
+    ],
+    "njt-bf": [
+      "njt-rail-25"
+    ],
+    "njt-cb": [
+      "njt-rail-26"
+    ],
+    "njt-cm": [
+      "njt-rail-27"
+    ],
+    "njt-cy": [
+      "njt-rail-28"
+    ],
+    "njt-if": [
+      "njt-rail-29"
+    ],
+    "njt-cn": [
+      "njt-rail-30"
+    ],
+    "njt-xc": [
+      "njt-rail-31"
+    ],
+    "njt-dl": [
+      "njt-rail-32"
+    ],
+    "njt-dv": [
+      "njt-rail-33"
+    ],
+    "njt-do": [
+      "njt-rail-34"
+    ],
+    "njt-dn": [
+      "njt-rail-35"
+    ],
+    "njt-eo": [
+      "njt-rail-36"
+    ],
+    "njt-ed": [
+      "njt-rail-37"
+    ],
+    "njt-eh": [
+      "njt-rail-38"
+    ],
+    "njt-el": [
+      "njt-rail-39"
+    ],
+    "njt-ez": [
+      "njt-rail-40"
+    ],
+    "njt-en": [
+      "njt-rail-41"
+    ],
+    "njt-ex": [
+      "njt-rail-42"
+    ],
+    "njt-fw": [
+      "njt-rail-43"
+    ],
+    "njt-fh": [
+      "njt-rail-44"
+    ],
+    "njt-gd": [
+      "njt-rail-46"
+    ],
+    "njt-gw": [
+      "njt-rail-47"
+    ],
+    "njt-gi": [
+      "njt-rail-48"
+    ],
+    "njt-gl": [
+      "njt-rail-49"
+    ],
+    "njt-gg": [
+      "njt-rail-50"
+    ],
+    "njt-gk": [
+      "njt-rail-51"
+    ],
+    "njt-rs": [
+      "njt-rail-52"
+    ],
+    "njt-hq": [
+      "njt-rail-54"
+    ],
+    "njt-hl": [
+      "njt-rail-55"
+    ],
+    "njt-hn": [
+      "njt-rail-56"
+    ],
+    "njt-rm": [
+      "njt-rail-57"
+    ],
+    "njt-hw": [
+      "njt-rail-58"
+    ],
+    "njt-hz": [
+      "njt-rail-59"
+    ],
+    "njt-hg": [
+      "njt-rail-60"
+    ],
+    "njt-hi": [
+      "njt-rail-61"
+    ],
+    "njt-hd": [
+      "njt-rail-62"
+    ],
+    "njt-uf": [
+      "njt-rail-64"
+    ],
+    "njt-ja": [
+      "njt-rail-65"
+    ],
+    "njt-hp": [
+      "njt-rail-67"
+    ],
+    "njt-on": [
+      "njt-rail-68"
+    ],
+    "njt-lp": [
+      "njt-rail-69"
+    ],
+    "njt-li": [
+      "njt-rail-70"
+    ],
+    "njt-lw": [
+      "njt-rail-71"
+    ],
+    "njt-fa": [
+      "njt-rail-72"
+    ],
+    "njt-ls": [
+      "njt-rail-73"
+    ],
+    "njt-lb": [
+      "njt-rail-74"
+    ],
+    "njt-ln": [
+      "njt-rail-75"
+    ],
+    "njt-ly": [
+      "njt-rail-76"
+    ],
+    "njt-ma": [
+      "njt-rail-77"
+    ],
+    "njt-mz": [
+      "njt-rail-78"
+    ],
+    "njt-sq": [
+      "njt-rail-79"
+    ],
+    "njt-mw": [
+      "njt-rail-80"
+    ],
+    "njt-mp": [
+      "njt-rail-82"
+    ],
+    "njt-mu": [
+      "njt-rail-83"
+    ],
+    "njt-mi": [
+      "njt-rail-84"
+    ],
+    "njt-md": [
+      "njt-rail-85"
+    ],
+    "njt-mb": [
+      "njt-rail-86"
+    ],
+    "njt-go": [
+      "njt-rail-87"
+    ],
+    "njt-hs": [
+      "njt-rail-89"
+    ],
+    "njt-uv": [
+      "njt-rail-90"
+    ],
+    "njt-zm": [
+      "njt-rail-91"
+    ],
+    "njt-mx": [
+      "njt-rail-92"
+    ],
+    "njt-mr": [
+      "njt-rail-93"
+    ],
+    "njt-hv": [
+      "njt-rail-94"
+    ],
+    "njt-ol": [
+      "njt-rail-95"
+    ],
+    "njt-tb": [
+      "njt-rail-96"
+    ],
+    "njt-ms": [
+      "njt-rail-97"
+    ],
+    "njt-ml": [
+      "njt-rail-98"
+    ],
+    "njt-mt": [
+      "njt-rail-99"
+    ],
+    "njt-mv": [
+      "njt-rail-100"
+    ],
+    "njt-mh": [
+      "njt-rail-101"
+    ],
+    "njt-nn": [
+      "njt-rail-102"
+    ],
+    "njt-nt": [
+      "njt-rail-103"
+    ],
+    "njt-ne": [
+      "njt-rail-104"
+    ],
+    "njt-nh": [
+      "njt-rail-105"
+    ],
+    "njt-nb": [
+      "njt-rail-106"
+    ],
+    "njt-nv": [
+      "njt-rail-108"
+    ],
+    "njt-na": [
+      "njt-rail-110"
+    ],
+    "njt-nd": [
+      "njt-rail-111"
+    ],
+    "njt-or": [
+      "njt-rail-113"
+    ],
+    "njt-nz": [
+      "njt-rail-114"
+    ],
+    "njt-od": [
+      "njt-rail-116"
+    ],
+    "njt-og": [
+      "njt-rail-117"
+    ],
+    "njt-os": [
+      "njt-rail-118"
+    ],
+    "njt-pv": [
+      "njt-rail-119"
+    ],
+    "njt-ps": [
+      "njt-rail-120"
+    ],
+    "njt-rn": [
+      "njt-rail-121"
+    ],
+    "njt-pc": [
+      "njt-rail-122"
+    ],
+    "njt-pq": [
+      "njt-rail-123"
+    ],
+    "njt-pn": [
+      "njt-rail-124"
+    ],
+    "njt-pe": [
+      "njt-rail-125"
+    ],
+    "njt-ph": [
+      "njt-rail-126"
+    ],
+    "njt-pf": [
+      "njt-rail-127"
+    ],
+    "njt-pl": [
+      "njt-rail-128"
+    ],
+    "njt-pp": [
+      "njt-rail-129"
+    ],
+    "njt-po": [
+      "njt-rail-130"
+    ],
+    "njt-pr": [
+      "njt-rail-131"
+    ],
+    "njt-pj": [
+      "njt-rail-132"
+    ],
+    "njt-fz": [
+      "njt-rail-133"
+    ],
+    "njt-rh": [
+      "njt-rail-134"
+    ],
+    "njt-ry": [
+      "njt-rail-135"
+    ],
+    "njt-17": [
+      "njt-rail-136"
+    ],
+    "njt-ra": [
+      "njt-rail-137"
+    ],
+    "njt-rb": [
+      "njt-rail-138"
+    ],
+    "njt-rw": [
+      "njt-rail-139"
+    ],
+    "njt-rg": [
+      "njt-rail-140"
+    ],
+    "njt-rl": [
+      "njt-rail-141"
+    ],
+    "njt-rf": [
+      "njt-rail-142"
+    ],
+    "njt-cw": [
+      "njt-rail-143"
+    ],
+    "njt-rt": [
+      "njt-rail-146"
+    ],
+    "njt-xg": [
+      "njt-rail-147"
+    ],
+    "njt-sm": [
+      "njt-rail-148"
+    ],
+    "njt-ch": [
+      "njt-rail-149"
+    ],
+    "njt-so": [
+      "njt-rail-150"
+    ],
+    "njt-la": [
+      "njt-rail-151"
+    ],
+    "njt-sv": [
+      "njt-rail-152"
+    ],
+    "njt-sg": [
+      "njt-rail-153"
+    ],
+    "njt-sf": [
+      "njt-rail-154"
+    ],
+    "njt-st": [
+      "njt-rail-155"
+    ],
+    "njt-te": [
+      "njt-rail-156"
+    ],
+    "njt-to": [
+      "njt-rail-157"
+    ],
+    "njt-tr": [
+      "njt-rail-158"
+    ],
+    "njt-tc": [
+      "njt-rail-159"
+    ],
+    "njt-um": [
+      "njt-rail-161"
+    ],
+    "njt-wk": [
+      "njt-rail-162"
+    ],
+    "njt-wa": [
+      "njt-rail-163"
+    ],
+    "njt-wg": [
+      "njt-rail-165"
+    ],
+    "njt-wt": [
+      "njt-rail-166"
+    ],
+    "njt-23": [
+      "njt-rail-167"
+    ],
+    "njt-wm": [
+      "njt-rail-168"
+    ],
+    "njt-wf": [
+      "njt-rail-169"
+    ],
+    "njt-ww": [
+      "njt-rail-170"
+    ],
+    "njt-wh": [
+      "njt-rail-171"
+    ],
+    "njt-wb": [
+      "njt-rail-174"
+    ],
+    "njt-wl": [
+      "njt-rail-175"
+    ],
+    "njt-wr": [
+      "njt-rail-176"
+    ]
+  }
+}

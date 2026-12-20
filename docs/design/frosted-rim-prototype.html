@@ -1,0 +1,675 @@
+<!doctype html>
+<!-- Approved reference prototype for ADR-010 (Frosted Rim). Approved settings: Frost = Light (3px band), Speed = Normal, Current step = Line glow. Design study only; sample data copied from railrouter.app on 2026-10-20. Open this file in a browser. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RailRouter Frosted Rim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: two phone frames side by side (light, dark), one at a time below 860px. Page chrome follows the viewer's theme; each frame is a fixed-theme specimen of the app. */
+:root {
+  --page-bg: #f3f5f8; --page-fg: #0d1117; --page-fg-2: #4a5363; --page-fg-3: #5f6673;
+  --page-line: rgba(16, 24, 40, 0.1); --page-accent: #2448ff; --page-surface: #ffffff;
+  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --slow: 1;
+  --band: 3px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --page-bg: #0a0c10; --page-fg: #eef1f6; --page-fg-2: #aab2c0; --page-fg-3: #949cab; --page-line: rgba(255, 255, 255, 0.1); --page-accent: #7a94ff; --page-surface: #12151b; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --page-bg: #0a0c10; --page-fg: #eef1f6; --page-fg-2: #aab2c0; --page-fg-3: #949cab; --page-line: rgba(255, 255, 255, 0.1); --page-accent: #7a94ff; --page-surface: #12151b; color-scheme: dark; }
+
+/* ---- Frame themes: RailRouter's own colours (globals.css) + proposed glass tokens ---- */
+.fl {
+  --bg: #f4f5f7; --bg-grid: rgba(16, 24, 40, 0.05);
+  --surface: #ffffff; --surface-2: #f4f6f9; --text: #0d1117; --text-2: #4a5363; --text-3: #5f6673;
+  --border: rgba(16, 24, 40, 0.09); --border-strong: rgba(16, 24, 40, 0.16);
+  --accent: #2448ff; --accent-soft: rgba(36, 72, 255, 0.1); --accent-ink: #ffffff;
+  --ok: #0d7841; --warn: #9f5400; --warn-soft: rgba(219, 120, 0, 0.12); --danger: #c2262e; --live: #0d7841;
+  /* frost band: cool, translucent, grained; the card's interior stays pure surface */
+  --glass: rgba(203, 212, 228, 0.55); --glass-open: rgba(190, 204, 252, 0.72); --chrome: rgba(244, 245, 247, 0.72);
+  --sheen: rgba(255, 255, 255, 0.85); --hi: rgba(255, 255, 255, 1); --edge: rgba(16, 24, 40, 0.08); --rim: rgba(255, 255, 255, 1);
+  --inner-edge: rgba(16, 24, 40, 0.07); --inner-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  /* solid frost: opaque, grained, light-catching; for buttons and chips */
+  --sf: #fbfcfd; --sf-sheen: rgba(255, 255, 255, 1); --sf-edge: rgba(16, 24, 40, 0.1); --sf-press: #eef1f5; --sf-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 6px -2px rgba(16, 24, 40, 0.08);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 28px -12px rgba(16, 24, 40, 0.2);
+  --shadow-lift: 0 2px 6px rgba(16, 24, 40, 0.06), 0 22px 44px -18px rgba(16, 24, 40, 0.3);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .43 0 0 0 0 .5 0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blur: 14px;
+  color-scheme: light;
+}
+.fd {
+  --bg: #0a0c10; --bg-grid: rgba(255, 255, 255, 0.04);
+  --surface: #12151b; --surface-2: #1a1e26; --text: #eef1f6; --text-2: #aab2c0; --text-3: #949cab;
+  --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #7a94ff; --accent-soft: rgba(122, 148, 255, 0.16); --accent-ink: #0a0c10;
+  --ok: #3ccf86; --warn: #ffb547; --warn-soft: rgba(255, 181, 71, 0.14); --danger: #ff6b70; --live: #3ccf86;
+  --glass: rgba(150, 165, 195, 0.13); --glass-open: rgba(122, 148, 255, 0.24); --chrome: rgba(10, 12, 16, 0.66);
+  --sheen: rgba(255, 255, 255, 0.1); --hi: rgba(255, 255, 255, 0.14); --edge: rgba(255, 255, 255, 0.06); --rim: rgba(255, 255, 255, 0.4);
+  --inner-edge: rgba(255, 255, 255, 0.06); --inner-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --sf: #1b1f28; --sf-sheen: rgba(255, 255, 255, 0.05); --sf-edge: rgba(255, 255, 255, 0.09); --sf-press: #232834; --sf-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -16px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.45), 0 26px 50px -18px rgba(0, 0, 0, 0.85);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .82 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --blur: 14px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--page-bg); color: var(--page-fg); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+button { font: inherit; color: inherit; }
+.tabular { font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+.intro h1 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin: 8px 0 0; max-width: 70ch; color: var(--page-fg-2); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font-size: 13px; color: var(--page-fg-2); }
+.controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.cg { display: inline-flex; align-items: center; gap: 8px; }
+.cg > span { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--page-fg-3); }
+.frame-pick { display: none; }
+
+/* ---- Segmented control with a sliding highlight (page + frames) ---- */
+.seg { position: relative; display: inline-flex; padding: 3px; border-radius: 12px; background: var(--seg-bg, rgba(127, 135, 150, 0.12)); isolation: isolate; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; padding: 6px 11px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--seg-fg, var(--page-fg-2)); cursor: pointer; white-space: nowrap; transition: color 180ms ease; }
+.seg button[aria-checked="true"] { color: var(--seg-on, var(--page-fg)); }
+.seg button:focus-visible { outline: 2px solid var(--accent, var(--page-accent)); outline-offset: 1px; }
+.seg-ind { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: var(--w, 0px); transform: translateX(var(--x, 0px)); border-radius: 9px;
+  background: var(--seg-ind, var(--page-surface)); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1), 0 2px 8px -2px rgba(16, 24, 40, 0.16);
+  transition: transform calc(var(--dur-snappy) * var(--slow)) var(--spring-snappy), width calc(var(--dur-snappy) * var(--slow)) var(--spring-snappy); }
+
+.frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; justify-items: center; }
+@media (max-width: 859px) {
+  .frame-pick { display: inline-flex; }
+  .frames { grid-template-columns: minmax(0, 1fr); }
+  .phone:not(.shown) { display: none; }
+}
+.phone { display: flex; flex-direction: column; gap: 10px; width: min(375px, 100%); }
+.nw { white-space: nowrap; }
+@media (max-width: 440px) { .phone { width: calc(100% + 32px); margin: 0 -16px; } .phone-label { padding: 0 16px; } .device { border-radius: 0; border-inline: 0; } }
+.phone-label { font-size: 13px; color: var(--page-fg-2); }
+.phone-label b { color: var(--page-fg); font-weight: 600; }
+
+/* ---- The device: the app's grid background stays put, content scrolls over it ---- */
+.device { position: relative; height: 740px; border-radius: 38px; overflow: hidden; isolation: isolate; border: 1px solid var(--page-line); color: var(--text);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--bg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 32px 32px; box-shadow: 0 30px 60px -30px rgba(16, 24, 40, 0.35); }
+.scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; overscroll-behavior: contain; }
+.scroller::-webkit-scrollbar { display: none; }
+.screen { padding: 0 12px 28px; }
+.screen.enter-fwd { animation: enterFwd calc(var(--dur-smooth) * var(--slow)) var(--spring-smooth) both; }
+.screen.enter-back { animation: enterBack calc(var(--dur-smooth) * var(--slow)) var(--spring-smooth) both; }
+@keyframes enterFwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes enterBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+/* ---- Frosted glass: translucent fill + grain + top sheen over a blurred backdrop, with a light-catching rim ---- */
+.frost { position: relative; isolation: isolate; background-color: var(--glass);
+  background-image: var(--grain), linear-gradient(180deg, var(--sheen), rgba(255, 255, 255, 0) 45%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.6); backdrop-filter: blur(var(--blur)) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), var(--shadow);
+  transition: background-color calc(320ms * var(--slow)) ease; }
+.frost::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+  background: linear-gradient(155deg, var(--rim), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, var(--rim));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0.8; }
+/* Frosted rim: the glass is only a band around the edge; everything you read sits on a solid inner surface. */
+.rim { padding: var(--band); border-radius: 22px; transition: padding calc(var(--dur-snappy) * var(--slow)) var(--spring-snappy), background-color calc(320ms * var(--slow)) ease; }
+.rim > .inner { position: relative; z-index: 1; background: var(--surface); border-radius: calc(22px - var(--band)); box-shadow: inset 0 0 0 1px var(--inner-edge), var(--inner-shadow); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .frost { background-color: var(--surface-2); } }
+/* Solid frost: no transparency or blur; an opaque surface with the same grain and bright top edge. Buttons and chips. */
+.sfrost { background-color: var(--sf); background-image: var(--grain), linear-gradient(180deg, var(--sf-sheen), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--sf-edge), var(--sf-shadow); transition: transform 120ms ease, background-color 160ms ease, color 160ms ease; }
+.sfrost:hover { color: var(--text); }
+.sfrost:active { background-color: var(--sf-press); }
+.solid-frames .frost { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--surface-2); }
+
+/* ---- Sticky frosted header (full glass: it floats) ---- */
+.appbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; margin: 0 -12px; padding: 14px 20px 12px; }
+.appbar::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 220ms ease;
+  background-color: var(--chrome); background-image: var(--grain);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); box-shadow: inset 0 -1px 0 var(--edge), 0 6px 18px -12px rgba(16, 24, 40, 0.3); }
+.appbar.scrolled::after { opacity: 1; }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.brand svg { width: 28px; height: 28px; border-radius: 8px; }
+.iconbtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: var(--text-2); cursor: pointer; }
+
+/* ---- Compact search (phones, after a search) ---- */
+.summary { margin-top: 4px; }
+.summary-row { display: flex; align-items: center; gap: 10px; padding: 11px 10px 11px 14px; }
+.summary-text { flex: 1; min-width: 0; }
+.summary-text .route { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.summary-text .when { font-size: 12px; color: var(--text-2); }
+.pillbtn { min-height: 34px; padding: 0 12px; border-radius: 10px; border: 0; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 120ms ease; }
+.pillbtn:active { transform: scale(0.95); }
+.pillbtn:focus-visible, .iconbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows calc(var(--dur-smooth) * var(--slow)) var(--spring-smooth); }
+.open .expand, .editing .expand { grid-template-rows: 1fr; }
+.expand > div { min-height: 0; overflow: hidden; }
+.form { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.field { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 12px; background: var(--surface-2); }
+.field .lab { width: 36px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.field .name { font-weight: 500; }
+.field .loc { font-size: 12px; color: var(--text-3); margin-left: 4px; }
+.form-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.form .seg { --seg-bg: var(--surface-2); --seg-fg: var(--text-2); --seg-on: var(--text); --seg-ind: var(--surface); }
+.fd .form .seg { --seg-ind: #2a303c; }
+.searchbtn { min-height: 38px; padding: 0 18px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; transition: transform 120ms ease; }
+.searchbtn:active { transform: scale(0.97); }
+
+/* ---- Results header + live chips (steady dot; one ring on refresh) ---- */
+.reshead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 4px 10px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.reshead .sub { font-size: 13px; color: var(--text-2); }
+.minibtn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 10px; border: 0; font-size: 12px; font-weight: 500; color: var(--text-2); cursor: pointer; transition: transform 120ms ease, color 160ms ease; }
+.minibtn:active { transform: scale(0.95); }
+.minibtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 2px 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; color: var(--text-2); border: 0; cursor: pointer; }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dot { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--live); flex: none; }
+.dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--live); opacity: 0; }
+.ping .dot::after { animation: ping calc(900ms * var(--slow)) ease-out 1; }
+@keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.2); opacity: 0; } }
+
+/* ---- Route cards ---- */
+.cards { display: flex; flex-direction: column; gap: 12px; }
+.card { transition: transform calc(var(--dur-snappy) * var(--slow)) var(--spring-snappy), box-shadow calc(320ms * var(--slow)) ease, background-color calc(320ms * var(--slow)) ease; }
+.card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 4;
+  background: linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 30%, transparent) 55%, color-mix(in srgb, var(--accent) 65%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity calc(280ms * var(--slow)) ease; }
+/* Selected: the frost takes on the accent, an accent rim fades in, the card lifts 2 px. */
+.card.open { background-color: var(--glass-open); transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), 0 0 0 3px var(--accent-soft), var(--shadow-lift); }
+.card.open::after { opacity: 1; }
+.card-head { display: block; width: 100%; text-align: left; padding: 14px; background: none; border: 0; cursor: pointer; border-radius: inherit; -webkit-tap-highlight-color: transparent; }
+.card-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card:not(.open):has(.card-head:active) { transform: scale(0.985); transition-duration: calc(120ms * var(--slow)); }
+.labels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.label { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.label.fast { background: var(--accent-soft); color: var(--accent); }
+.label.few { background: var(--surface-2); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--border); }
+.label.comfy { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); }
+.times { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.clock { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.clock .arrow { color: var(--text-3); font-weight: 500; }
+.dur { font-size: 13px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.pills { display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.pills .sep { color: var(--text-3); }
+.fare-total { margin-left: auto; font-size: 14px; font-weight: 600; }
+.pill { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 6px; font-size: 11px; font-weight: 600; color: #0d1117; letter-spacing: -0.01em; }
+.pill.md { height: 24px; font-size: 12px; }
+.strip { display: flex; gap: 3px; height: 8px; margin-top: 12px; }
+.strip > i { display: block; border-radius: 999px; min-width: 4px; }
+.strip > i.gap { background: repeating-linear-gradient(90deg, var(--border-strong) 0 3px, transparent 3px 6px); }
+.meta { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--text-2); }
+.meta-items { flex: 1; min-width: 0; overflow: hidden; }
+.meta-items > span { display: flex; flex-wrap: wrap; row-gap: 4px; margin-left: -1.25rem; }
+.meta-items > span > span::before { content: "·"; content: "·" / ""; display: inline-block; width: 1.25rem; text-align: center; color: var(--text-3); }
+.ok { color: var(--ok); font-weight: 500; }
+.warn { color: var(--warn); font-weight: 500; }
+.live { color: var(--live); font-weight: 500; }
+.chev { flex: none; width: 16px; height: 16px; color: var(--text-3); transition: transform calc(var(--dur-snappy) * var(--slow)) var(--spring-snappy); }
+.open .card-head .chev { transform: rotate(180deg); }
+
+.body { padding: 0 14px 14px; }
+.rv { opacity: 0; transform: translateY(10px); transition: opacity calc(160ms * var(--slow)) ease, transform calc(var(--dur-snappy) * var(--slow)) var(--spring-snappy); }
+.open .rv, .static .rv { opacity: 1; transform: none; }
+.open .rv { transition-delay: calc((90ms + var(--i, 0) * 45ms) * var(--slow)); transition-duration: calc(260ms * var(--slow)), calc(var(--dur-snappy) * var(--slow)); }
+.actions { display: flex; justify-content: flex-end; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border-radius: 10px; border: 0; font-size: 12px; font-weight: 500; color: var(--text-2); cursor: pointer; }
+.btn:active { transform: scale(0.96); }
+.btn.primary { color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Timeline */
+.tl { list-style: none; margin: 10px 0 0; padding: 0; }
+.ride, .xfer { display: grid; grid-template-columns: 3.9rem 1.1rem minmax(0, 1fr); column-gap: 8px; }
+.t { text-align: right; font-size: 14px; font-weight: 600; padding-top: 1px; white-space: nowrap; }
+.t.live-t { color: var(--live); }
+.railcol { position: relative; display: flex; justify-content: center; }
+.node { position: absolute; z-index: 1; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--c); background: var(--surface); }
+.node.top { top: 5px; }
+.node.bottom { bottom: 0; }
+.rail-line { position: absolute; top: 12px; bottom: 6px; width: 4px; border-radius: 999px; background: var(--c); transform: scaleY(0); transform-origin: top; transition: transform calc(var(--dur-smooth) * var(--slow)) var(--spring-smooth); }
+.open .rail-line, .static .rail-line { transform: scaleY(1); }
+.open .rail-line { transition-delay: calc((120ms + var(--i, 0) * 45ms) * var(--slow)); }
+.stop { font-weight: 600; line-height: 1.25; }
+.ride-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; }
+.ride-info .head { font-weight: 500; }
+.agency { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+.muted { color: var(--text-2); }
+.track { color: var(--text-2); background: var(--surface-2); border-radius: 4px; padding: 0 6px; }
+.subline { margin-top: 4px; font-size: 12px; color: var(--text-3); }
+.prov { margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+.prov.is-live { color: var(--live); }
+.alert { margin-top: 8px; border-radius: 10px; background: var(--warn-soft); font-size: 12px; }
+.alert button { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; width: 100%; text-align: left; border: 0; background: none; padding: 7px 10px; cursor: pointer; border-radius: 10px; }
+.alert button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.alert svg { color: var(--warn); margin-top: 1px; }
+.alert-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.alert.full .alert-text { -webkit-line-clamp: unset; display: block; }
+.alert-more { display: block; margin-top: 2px; font-weight: 600; color: var(--warn); }
+.alight { padding: 12px 0 14px; }
+.xfer-box { margin: 4px 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); font-size: 13px; }
+.xfer-box .walk { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.xfer-box .walk svg { color: var(--text-2); flex: none; }
+.dash { width: 0; border-left: 2px dashed var(--border-strong); height: 100%; }
+.fare { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 13px; }
+.fare-row { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+.fare-row:first-child { margin-top: 0; font-weight: 600; }
+.fare-row .what { flex: 1; min-width: 0; color: var(--text-2); }
+.peak { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); margin-left: 4px; }
+.fare-note { margin-top: 6px; font-size: 11px; color: var(--text-3); }
+.foot { margin: 22px 8px 0; font-size: 11px; color: var(--text-3); text-align: center; }
+
+/* ---- Journey screen ---- */
+.backrow { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 2px; }
+.back { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 8px 0 2px; border: 0; background: none; color: var(--text-2); font-size: 14px; font-weight: 500; cursor: pointer; border-radius: 10px; }
+.back:focus-visible { outline: 2px solid var(--accent); }
+.arr { font-size: 13px; color: var(--text-2); }
+.jtitle { margin: 2px 4px 0; font-size: 26px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+.jtitle span { color: var(--accent); }
+.jfrom { margin: 4px 4px 0; font-size: 13px; color: var(--text-2); }
+/* The Now card's frost carries the accent: it's the one card that says "this is where you are". */
+.now { margin-top: 16px; background-color: var(--glass-open); }
+.now .inner { padding: 14px; }
+.now .toprow { display: flex; justify-content: space-between; }
+.now h2 { margin: 8px 0 0; font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.now .info { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--text-2); }
+.leaves { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 14px; }
+.leaves .lbl { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.leaves .big { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.countdown { font-size: 15px; font-weight: 600; color: var(--accent); padding-bottom: 4px; }
+.provline { margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--live); }
+.then { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+.nowbtns { display: flex; gap: 8px; margin-top: 14px; }
+.primary-btn { flex: 1; min-height: 46px; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; cursor: pointer; transition: transform 120ms ease, background-color 240ms ease, color 240ms ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.primary-btn:active { transform: scale(0.97); }
+.primary-btn.done { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.ghost-btn { min-height: 46px; padding: 0 14px; border: 0; border-radius: 14px; color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; }
+.ghost-btn:active { transform: scale(0.97); }
+.primary-btn:focus-visible, .ghost-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.steps { margin-top: 14px; }
+.steps .inner { padding: 12px 10px 12px; }
+.steps .eyebrow { margin: 0 4px 4px; }
+.jgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.jgrid button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border: 0; border-radius: 14px; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; }
+.jgrid button svg { color: var(--text-3); }
+.jgrid button:active { transform: scale(0.97); }
+.jgrid button:disabled { color: var(--text-3); cursor: default; }
+.jgrid button:disabled svg { opacity: 0.6; }
+.jgrid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.jgrid .end { color: var(--danger); }
+.jgrid .end svg { color: var(--danger); }
+
+/* ---- Active step: three options to compare (switch "Current step" above the phones) ---- */
+.nowtag { display: none; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 2px; color: var(--accent); background: var(--accent-soft); }
+/* Today: the blue box, kept for comparison */
+.act-today .cur { background: var(--accent-soft); }
+.act-today .cur.top { border-radius: 12px 12px 0 0; }
+.act-today .cur.bot { border-radius: 0 0 12px 12px; }
+.act-today .node.now { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* Line glow: no box; the ride you're on glows in its own line colour and carries a "Now" tag */
+.act-glow .nowtag, .act-plate .nowtag { display: inline-block; }
+.act-glow .cur .rail-line { width: 6px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent), 0 0 16px 2px color-mix(in srgb, var(--c) 45%, transparent); }
+.act-glow .node.now { width: 14px; height: 14px; top: 4px; border-width: 4px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.act-glow .steps li:not(.cur) .stop, .act-glow .steps li:not(.cur) .t:not(.live-t) { color: var(--text-2); }
+/* Frosted plate: the current ride sits on a raised solid-frost plate in the card's own language; no blue */
+.act-plate .cur { background-color: var(--sf); background-image: var(--grain), linear-gradient(180deg, var(--sf-sheen), rgba(255, 255, 255, 0) 40%); }
+.act-plate .cur.top { border-radius: 14px 14px 0 0; box-shadow: inset 0 1px 0 var(--hi), inset 1px 0 0 var(--sf-edge), inset -1px 0 0 var(--sf-edge), inset 0 1px 0 1px var(--sf-edge); }
+.act-plate .cur.bot { border-radius: 0 0 14px 14px; box-shadow: inset 1px 0 0 var(--sf-edge), inset -1px 0 0 var(--sf-edge), inset 0 -1px 0 var(--sf-edge), 0 6px 14px -10px rgba(0, 0, 0, 0.35); }
+.act-plate .node.now { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+.cur.top, .cur.bot { margin: 0 -4px; padding: 0 4px; }
+
+/* Reduced motion: instant (page toggle or OS setting). */
+.rm *, .rm *::before, .rm *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; } }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 28px; font-size: 13px; color: var(--page-fg-2); }
+.notes h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--page-fg); }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>Frosted rim, light and dark</h1>
+    <p>Round three, with your settings: light frost and normal speed. Buttons, Pin, Refresh and the live chips are now solid frost instead of see-through glass. The journey screen's bottom bar is gone. The current-step highlight has three options to compare. Both phones scroll. The data is the same real result as before: Red Bank → Bellmore, railrouter.app, 2:39 PM Oct 20. This is a design study, not the app.</p>
+  </header>
+
+  <div class="controls">
+    <div class="cg"><span>Screen</span>
+      <div class="seg" role="radiogroup" aria-label="Screen" id="screen-seg">
+        <button type="button" role="radio" aria-checked="true" data-v="results">Results</button>
+        <button type="button" role="radio" aria-checked="false" data-v="journey">Journey</button>
+        <span class="seg-ind" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="cg"><span>Frost</span>
+      <div class="seg" role="radiogroup" aria-label="Frosted edge thickness" id="band-seg">
+        <button type="button" role="radio" aria-checked="true" data-v="3px">Light</button>
+        <button type="button" role="radio" aria-checked="false" data-v="6px">Medium</button>
+        <button type="button" role="radio" aria-checked="false" data-v="10px">Heavy</button>
+        <span class="seg-ind" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="cg"><span>Current step</span>
+      <div class="seg" role="radiogroup" aria-label="Current step highlight" id="act-seg">
+        <button type="button" role="radio" aria-checked="true" data-v="glow">Line glow</button>
+        <button type="button" role="radio" aria-checked="false" data-v="plate">Frosted plate</button>
+        <button type="button" role="radio" aria-checked="false" data-v="today">Today</button>
+        <span class="seg-ind" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="cg"><span>Speed</span>
+      <div class="seg" role="radiogroup" aria-label="Animation speed" id="speed-seg">
+        <button type="button" role="radio" aria-checked="true" data-v="1">Normal</button>
+        <button type="button" role="radio" aria-checked="false" data-v="4">Slow motion</button>
+        <span class="seg-ind" aria-hidden="true"></span>
+      </div>
+    </div>
+    <label><input type="checkbox" id="rm"> Reduced motion</label>
+    <label><input type="checkbox" id="noblur"> Phone without blur</label>
+    <div class="cg frame-pick"><span>Phone</span>
+      <div class="seg" role="radiogroup" aria-label="Phone shown" id="frame-seg">
+        <button type="button" role="radio" aria-checked="true" data-v="light">Light</button>
+        <button type="button" role="radio" aria-checked="false" data-v="dark">Dark</button>
+        <span class="seg-ind" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="frames act-glow">
+    <section class="phone shown" data-frame="light" aria-label="Light mode phone">
+      <div class="phone-label"><b>Light.</b> Cool frost, white interiors.</div>
+      <div class="device fl"><div class="scroller"></div></div>
+    </section>
+    <section class="phone" data-frame="dark" aria-label="Dark mode phone">
+      <div class="phone-label"><b>Dark.</b> Same frost, the app's dark surfaces inside.</div>
+      <div class="device fd"><div class="scroller"></div></div>
+    </section>
+  </div>
+
+  <div class="notes">
+    <div>
+      <h2>What to try</h2>
+      <ul>
+        <li>Scroll a phone: the header becomes frosted glass once something passes under it.</li>
+        <li>Tap the second card: the first one closes and the card you tapped stays still. The selected card's frost turns blue.</li>
+        <li>Tap Edit on the search summary, a service alert, or a live chip.</li>
+        <li>Tap Start journey, then use the Current step switch to compare the three highlights in the All steps list.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Three kinds of surface</h2>
+      <ul>
+        <li><b>Frosted rim:</b> a thin frosted edge around a solid inside. Result cards, the search summary, the Now card and the step list.</li>
+        <li><b>Solid frost:</b> opaque, with the same grain and bright top edge. Pin, Refresh, live chips and every secondary button, including Undo, Find another way, Show on map and End journey.</li>
+        <li><b>Clear frosted glass:</b> only the sticky header, because content scrolls under it.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Current step options</h2>
+      <ul>
+        <li><b>Line glow</b> (my pick): no box. The ride you're on glows in its own line colour, its stop gets a small "Now" tag, and the other steps step back a shade.</li>
+        <li><b>Frosted plate:</b> the current ride sits on a raised solid-frost plate, in the same material as the buttons, with the "Now" tag. No blue.</li>
+        <li><b>Today:</b> the current blue box, for comparison.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---- Spring easings as CSS linear() (simulated once, no library) ----
+  function spring(k, c) {
+    let x = 0, v = 0, t = 0, still = 0; const dt = 1 / 600, s = [];
+    while (t < 2.5) {
+      const a = -k * (x - 1) - c * v; v += a * dt; x += v * dt; t += dt; s.push([t, x]);
+      still = Math.abs(x - 1) < 0.002 && Math.abs(v) < 0.02 ? still + dt : 0;
+      if (still > 0.03) break;
+    }
+    const n = 36, pts = [];
+    for (let i = 0; i <= n; i++) { const target = (t * i) / n; const p = s.find((q) => q[0] >= target) || s[s.length - 1]; pts.push(+p[1].toFixed(4)); }
+    pts[0] = 0; pts[n] = 1;
+    return { easing: `linear(${pts.join(", ")})`, ms: Math.round(t * 1000) };
+  }
+  const css = document.documentElement.style;
+  const linearOk = window.CSS && CSS.supports("transition-timing-function", "linear(0, 1)");
+  const snappy = spring(380, 30), smooth = spring(240, 32);
+  css.setProperty("--spring-snappy", linearOk ? snappy.easing : "cubic-bezier(0.2, 0.9, 0.25, 1.15)");
+  css.setProperty("--dur-snappy", (linearOk ? snappy.ms : 420) + "ms");
+  css.setProperty("--spring-smooth", linearOk ? smooth.easing : "cubic-bezier(0.22, 1, 0.36, 1)");
+  css.setProperty("--dur-smooth", (linearOk ? smooth.ms : 480) + "ms");
+
+  // ---- Real sample data (railrouter.app, Oct 20, 2:39 PM search) ----
+  const NJCL = "#03a3df", BAB = "#00985f";
+  const NJT_ALERT = "NJ TRANSIT rail service (except ACRL) is operating on the Portal Cutover weekday schedule. Midtown Direct service on the Morristown Line, Gladstone Branch and Montclair-Boonton Line is being diverted to Hoboken. Rail tickets and passes are being cross honored by NY Waterway to/from Midtown/39th Street, the NJ TRANSIT 126 bus and PATH only at Hoboken and 33rd St. PATH stations; NJT customers boarding at any other PATH station will need the appropriate PATH fare. Atlantic City Rail Line service is operating on a regular weekday schedule. Customers should visit NJTRANSIT website for additional information.";
+  const LIRR_ALERT = "The elevator at Rockville Centre is out of service";
+  const ITS = [
+    { labels: [["Fastest", "fast"], ["Fewest transfers", "few"], ["Most comfortable", "comfy"]], dep: "3:19 PM", arr: "6:07 PM", dur: "2 h 48 min", leave: 37, risk: ["Comfortable connection", "ok"], live: true, strip: [[89, NJCL], [31], [48, BAB]],
+      legs: [
+        { t: "3:19 PM", from: "Red Bank", pill: "NJCL", c: NJCL, head: "Penn Station New York", ag: "NJT", train: "3256", track: "2", sub: "1 h 29 min · 12 stops", live: true, alert: NJT_ALERT, at: "4:48 PM", to: "New York Penn Station" },
+        { walk: "Walk ~5 min to Penn Station (LIRR)", conn: "31 min to connect", risk: ["Comfortable", "ok"] },
+        { t: "5:19 PM", from: "Penn Station", pill: "Babylon", c: BAB, head: "Wantagh", ag: "LIRR", train: "1162", sub: "48 min · 8 stops", live: false, alert: LIRR_ALERT, at: "6:07 PM", to: "Bellmore" } ] },
+    { labels: [], dep: "4:33 PM", arr: "6:55 PM", dur: "2 h 22 min", leave: 111, risk: ["Tight connection", "warn"], live: false, strip: [[87, NJCL], [7], [48, BAB]],
+      legs: [
+        { t: "4:33 PM", from: "Red Bank", pill: "NJCL", c: NJCL, head: "Penn Station New York", ag: "NJT", train: "3260", track: "2", sub: "1 h 27 min · 11 stops", live: false, alert: NJT_ALERT, at: "6:00 PM", to: "New York Penn Station" },
+        { walk: "Walk ~5 min to Penn Station (LIRR)", conn: "7 min to connect", risk: ["Tight", "warn"] },
+        { t: "6:07 PM", from: "Penn Station", pill: "Babylon", c: BAB, head: "Wantagh", ag: "LIRR", train: "1172", sub: "48 min · 7 stops", live: false, alert: LIRR_ALERT, at: "6:55 PM", to: "Bellmore" } ] },
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+  const LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#10141c"/><g transform="translate(11.5 9) scale(0.71875)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 25H16.5C21 25 24.5 27.5 27 30.5" stroke="#e9ecf2" stroke-width="6.2"/><path d="M27.5 36.5C21 40 9 40.5 7 48.5V58" stroke="#e9ecf2" stroke-width="6.2" stroke-linecap="butt"/><path d="M8.5 9.5H41A12 12 0 0 1 41 33.5H31M31 33.5L52.5 53" stroke="#5b7bff" stroke-width="6.2"/><g fill="#10141c" stroke="#5b7bff" stroke-width="3.6"><circle cx="8.5" cy="9.5" r="4.4"/><circle cx="31" cy="33.5" r="4.4"/><circle cx="52.5" cy="53" r="4.4"/></g></g></svg>';
+  const I = {
+    chev: '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>',
+    alert: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2l6.2 11H1.8z"/><path d="M8 6.5v3.2M8 11.6v.1" stroke-linecap="round"/></svg>',
+    walk: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.6" cy="2.6" r="1.2"/><path d="M6 14l1.6-4 2 1.6V14M7.6 10l.6-3.6-2.4 1.2-.8 2M8.2 6.4l1.6 1.8 2 .6"/></svg>',
+    play: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.5v9l7-4.5z"/></svg>',
+    map: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 3.6l4-1.6 4.4 1.6 4-1.6v10.4l-4 1.6-4.4-1.6-4 1.6z"/><path d="M5.8 2v10.4M10.2 3.6V14"/></svg>',
+    pin: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h4l-.6 4 2.6 2.4H4L6.6 6zM8 8.4V14"/></svg>',
+    refresh: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8"/></svg>',
+    moon: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>',
+    sun: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg>',
+    undo: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5L2.5 6.5l3 3"/><path d="M2.5 6.5h7a4 4 0 0 1 0 8H7"/></svg>',
+    stop: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="2"/></svg>',
+    check: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+  };
+  const pill = (name, c, md) => `<span class="pill${md ? " md" : ""}" style="background:${c}">${name}</span>`;
+
+  function rideHTML(l, i, cur) {
+    return `<li class="ride rv${cur ? " cur top" : ""}" style="--i:${i};--c:${l.c}"${cur ? ' aria-current="step"' : ""}>
+      <div class="t tabular${l.live ? " live-t" : ""}">${l.t}</div>
+      <div class="railcol"><span class="node top${cur ? " now" : ""}"></span><span class="rail-line" style="--i:${i}"></span><span class="node bottom"></span></div>
+      <div>
+        <div class="stop">${esc(l.from)}${cur ? '<span class="nowtag">Now</span>' : ""}</div>
+        <div class="ride-info">${pill(l.pill, l.c, true)}<span class="head">to ${esc(l.head)}</span><span class="agency">${l.ag}</span><span class="muted tabular">Train ${l.train}</span>${l.track ? `<span class="track">Track ${l.track}</span>` : ""}</div>
+        <div class="subline tabular">${l.sub}</div>
+        <div class="prov${l.live ? " is-live" : ""}">${l.live ? '<span class="dot" aria-hidden="true"></span>Live' : "Scheduled"}</div>
+        <div class="alert"><button type="button" aria-expanded="false" data-alert>${I.alert}<span><span class="alert-text">${esc(l.alert)}</span>${l.alert.length > 90 ? '<span class="alert-more">Read more</span>' : ""}</span></button></div>
+      </div>
+    </li>
+    <li class="ride rv${cur ? " cur bot" : ""}" style="--i:${i + 0.5}"><div class="t tabular alight">${l.at}</div><div></div><div class="stop alight">${esc(l.to)}</div></li>`;
+  }
+  const xferHTML = (l, i) => `<li class="xfer rv" style="--i:${i}"><div></div><div class="railcol"><span class="dash"></span></div>
+    <div class="xfer-box"><div class="walk">${I.walk}${esc(l.walk)}</div><div class="muted tabular" style="margin-top:4px">${l.conn} · <span class="${l.risk[1]}">${l.risk[0]}</span></div></div></li>`;
+  const timeline = (it, cur) => `<ol class="tl">${it.legs.map((l, n) => (l.walk ? xferHTML(l, n + 1) : rideHTML(l, n + 1, cur && n === 0))).join("")}</ol>`;
+  const fareHTML = (i) => `<div class="fare rv" style="--i:${i}">
+    <div class="fare-row"><span class="what" style="color:var(--text)">Fare estimate</span><span class="tabular">$34.75</span></div>
+    <div class="fare-row"><span class="agency">NJT</span><span class="what">Red Bank → New York Penn Station</span><span class="tabular">$19.50</span></div>
+    <div class="fare-row"><span class="agency">LIRR</span><span class="what">Penn Station → Bellmore<span class="peak">Peak</span></span><span class="tabular">$15.25</span></div>
+    <div class="fare-note">Adult one-way, bought before boarding.</div></div>`;
+
+  function cardHTML(it, n, uid) {
+    const total = it.strip.reduce((s, p) => s + p[0], 0);
+    return `<article class="card frost rim"><div class="inner">
+        <button type="button" class="card-head" aria-expanded="false" aria-controls="${uid}-b${n}">
+          ${it.labels.length ? `<div class="labels">${it.labels.map(([t, c]) => `<span class="label ${c}">${t}</span>`).join("")}</div>` : ""}
+          <div class="times"><div class="clock tabular"><span class="nw">${it.dep} <span class="arrow">→</span></span> <span class="nw">${it.arr}</span></div><div class="dur tabular">${it.dur}</div></div>
+          <div class="pills">${pill("NJCL", NJCL)}<span class="sep" aria-hidden="true">›</span>${pill("Babylon", BAB)}<span class="fare-total tabular">$34.75</span></div>
+          <div class="strip" aria-hidden="true">${it.strip.map(([w, c]) => (c ? `<i style="flex-grow:${w / total};background:${c}"></i>` : `<i class="gap" style="flex-grow:${w / total}"></i>`)).join("")}</div>
+          <div class="meta"><span class="meta-items"><span>
+            <span class="tabular">Leave in ${it.leave} min</span><span>1 transfer</span><span>5 min walking</span>
+            <span class="${it.risk[1]}">${it.risk[0]}</span>${it.live ? '<span class="live">Live times</span>' : "<span>Scheduled times</span>"}<span class="warn">2 service alerts</span></span></span>${I.chev}</div>
+        </button>
+        <div class="expand" id="${uid}-b${n}" inert><div><div class="body">
+          <div class="actions rv" style="--i:0"><button type="button" class="btn sfrost primary" data-start>${I.play} Start journey</button><button type="button" class="btn sfrost">${I.map} Show on map</button></div>
+          ${timeline(it, false)}
+          ${fareHTML(5)}
+        </div></div></div>
+      </div></article>`;
+  }
+
+  const appbar = (dark) => `<header class="appbar"><div class="brand">${LOGO}RailRouter</div><button type="button" class="iconbtn" aria-label="Theme">${dark ? I.sun : I.moon}</button></header>`;
+
+  function resultsHTML(dark, uid) {
+    return `${appbar(dark)}
+      <section class="summary frost rim" data-summary><div class="inner">
+        <div class="summary-row"><div class="summary-text"><div class="route">Red Bank → Bellmore</div><div class="when tabular">Leave now · Tue, Oct 20, 2:39 PM</div></div>
+          <button type="button" class="pillbtn" aria-expanded="false" data-edit>Edit</button></div>
+        <div class="expand"><div><div class="form">
+          <div class="field"><span class="lab">From</span><div><span class="name">Red Bank</span><div style="margin-top:3px">${pill("NJCL", NJCL)}<span class="loc">New Jersey</span></div></div></div>
+          <div class="field"><span class="lab">To</span><div><span class="name">Bellmore</span><div style="margin-top:3px">${pill("Babylon", BAB)}<span class="loc">Bellmore, NY</span></div></div></div>
+          <div class="form-row"><div class="seg" role="radiogroup" aria-label="When"><button type="button" role="radio" aria-checked="true">Leave now</button><button type="button" role="radio" aria-checked="false">Depart at</button><button type="button" role="radio" aria-checked="false">Arrive by</button><span class="seg-ind" aria-hidden="true"></span></div>
+            <button type="button" class="searchbtn" data-edit-done>Search</button></div>
+        </div></div></div>
+      </div></section>
+      <div class="reshead"><div><div class="eyebrow">2 options</div><div class="sub">Leaving 2:39 PM, Tue, Oct 20</div></div>
+        <div style="display:flex;gap:6px"><button type="button" class="minibtn sfrost">${I.pin} Pin</button><button type="button" class="minibtn sfrost">${I.refresh} Refresh</button></div></div>
+      <div class="chips">
+        <button type="button" class="chip sfrost" data-chip><span class="dot" aria-hidden="true"></span>NJ Transit live · <span class="tabular" data-age>5s</span> ago</button>
+        <button type="button" class="chip sfrost" data-chip><span class="dot" aria-hidden="true"></span>LIRR live · <span class="tabular" data-age>1s</span> ago</button>
+        <button type="button" class="chip sfrost" data-chip><span class="dot" aria-hidden="true"></span>NJ Transit tracks</button>
+      </div>
+      <div class="cards">${ITS.map((it, n) => cardHTML(it, n, uid)).join("")}</div>
+      <p class="foot">Timetable data from NJ TRANSIT, PATH, MTA LIRR and NYC Subway; not affiliated with any agency.</p>`;
+  }
+
+  function journeyHTML(dark) {
+    return `${appbar(dark)}
+      <div class="backrow"><button type="button" class="back" data-back>${I.back} Back</button><span class="arr tabular">arr 6:07 PM</span></div>
+      <h1 class="jtitle">Journey to <span>Bellmore</span></h1>
+      <p class="jfrom tabular">From Red Bank · 3:19 PM–6:07 PM</p>
+      <section class="now frost rim" aria-label="Now"><div class="inner">
+        <div class="toprow"><span class="eyebrow">First step</span><span class="eyebrow tabular">Step 1 of 3</span></div>
+        <h2>Board ${pill("NJCL", NJCL, true)} to Penn Station New York</h2>
+        <div class="info"><span class="agency">NJT</span><span class="tabular">Train 3256</span><span class="track">Track 2</span><span>Get off at New York Penn Station</span></div>
+        <div class="leaves"><div><div class="lbl">Leaves</div><div class="big tabular">3:19 PM</div></div><div class="countdown tabular">in 37 min</div></div>
+        <div class="provline"><span class="dot" aria-hidden="true"></span>Live · 5s ago</div>
+        <div class="then">Then change at New York Penn Station: 31 min to connect · <span class="ok">Comfortable</span></div>
+        <div class="nowbtns" data-nowbtns><button type="button" class="primary-btn" data-board>I'm on this train</button><button type="button" class="ghost-btn sfrost">I missed it</button></div>
+      </div></section>
+      <section class="steps frost rim static"><div class="inner"><div class="eyebrow">All steps</div>${timeline(ITS[0], true)}${fareHTML(5)}</div></section>
+      <div class="jgrid"><button type="button" class="sfrost" disabled>${I.undo} Undo</button><button type="button" class="sfrost">${I.refresh} Find another way</button><button type="button" class="sfrost">${I.map} Show on map</button><button type="button" class="sfrost end">${I.stop} End journey</button></div>`;
+  }
+
+  // ---- Segmented controls ----
+  function placeIndicator(seg) {
+    const on = seg.querySelector('[aria-checked="true"]'), ind = seg.querySelector(".seg-ind");
+    if (!on || !ind || !seg.offsetParent) return;
+    ind.style.setProperty("--x", on.offsetLeft + "px"); ind.style.setProperty("--w", on.offsetWidth + "px");
+  }
+  function wireSeg(seg, onPick) {
+    const btns = [...seg.querySelectorAll('[role="radio"]')];
+    const pick = (b, focus) => {
+      btns.forEach((x) => { x.setAttribute("aria-checked", String(x === b)); x.tabIndex = x === b ? 0 : -1; });
+      if (focus) b.focus(); placeIndicator(seg); onPick && onPick(b.dataset.v);
+    };
+    btns.forEach((b, i) => {
+      b.tabIndex = b.getAttribute("aria-checked") === "true" ? 0 : -1;
+      b.addEventListener("click", () => pick(b));
+      b.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!d) return; e.preventDefault(); pick(btns[(i + d + btns.length) % btns.length], true);
+      });
+    });
+    requestAnimationFrame(() => placeIndicator(seg));
+  }
+  const slowFactor = () => Number(getComputedStyle(document.documentElement).getPropertyValue("--slow")) || 1;
+
+  // ---- Frames ----
+  const frames = [...document.querySelectorAll(".device")].map((device, f) => {
+    const scroller = device.querySelector(".scroller"), dark = device.classList.contains("fd");
+    const uid = "f" + f;
+    const onScroll = () => scroller.querySelector(".appbar")?.classList.toggle("scrolled", scroller.scrollTop > 4);
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+
+    function render(screen, dir) {
+      scroller.innerHTML = `<div class="screen${dir ? ` enter-${dir}` : ""}">${screen === "journey" ? journeyHTML(dark) : resultsHTML(dark, uid)}</div>`;
+      scroller.scrollTop = 0; onScroll();
+      scroller.querySelectorAll(".seg").forEach((s) => wireSeg(s));
+      screen === "journey" ? wireJourney() : wireResults();
+      scroller.querySelectorAll("[data-alert]").forEach((b) => b.addEventListener("click", () => {
+        const box = b.parentElement, full = !box.classList.contains("full");
+        box.classList.toggle("full", full); b.setAttribute("aria-expanded", String(full));
+        const more = b.querySelector(".alert-more"); if (more) more.textContent = full ? "Show less" : "Read more";
+      }));
+    }
+
+    function wireResults() {
+      const cards = [...scroller.querySelectorAll(".card")];
+      const setOpen = (c, open) => {
+        c.classList.toggle("open", open);
+        c.querySelector(".card-head").setAttribute("aria-expanded", String(open));
+        const body = c.querySelector(".expand"); open ? body.removeAttribute("inert") : body.setAttribute("inert", "");
+      };
+      // Keep the tapped card still while one above it closes (Safari has no scroll anchoring).
+      const anchor = (el, ms) => {
+        const start = performance.now(); let top = el.getBoundingClientRect().top;
+        const step = (now) => { const t = el.getBoundingClientRect().top; if (Math.abs(t - top) > 0.5) scroller.scrollTop += t - top; top = el.getBoundingClientRect().top; if (now - start < ms) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      };
+      cards.forEach((c) => c.querySelector(".card-head").addEventListener("click", () => {
+        const willOpen = !c.classList.contains("open");
+        if (willOpen) cards.forEach((o) => o !== c && o.classList.contains("open") && setOpen(o, false));
+        setOpen(c, willOpen); anchor(c, 700 * slowFactor());
+      }));
+      setOpen(cards[0], true);
+      const summary = scroller.querySelector("[data-summary]"), edit = summary.querySelector("[data-edit]");
+      const toggleEdit = (on) => { summary.classList.toggle("editing", on); edit.setAttribute("aria-expanded", String(on)); edit.textContent = on ? "Close" : "Edit"; requestAnimationFrame(() => summary.querySelectorAll(".seg").forEach(placeIndicator)); };
+      edit.addEventListener("click", () => toggleEdit(!summary.classList.contains("editing")));
+      summary.querySelector("[data-edit-done]").addEventListener("click", () => toggleEdit(false));
+      scroller.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => go("journey", "fwd")));
+      scroller.querySelectorAll("[data-chip]").forEach((chip) => chip.addEventListener("click", () => {
+        const age = chip.querySelector("[data-age]"); if (age) age.textContent = "0s";
+        chip.classList.remove("ping"); void chip.offsetWidth; chip.classList.add("ping");
+      }));
+    }
+
+    function wireJourney() {
+      scroller.querySelectorAll("[data-board]").forEach((b) => b.addEventListener("click", () => { b.classList.add("done"); b.innerHTML = `${I.check} On this train`; }));
+      scroller.querySelector("[data-back]").addEventListener("click", () => go("results", "back"));
+    }
+    return { render };
+  });
+
+  const screenSeg = document.getElementById("screen-seg");
+  function go(screen, dir) {
+    frames.forEach((fr) => fr.render(screen, dir));
+    screenSeg.querySelectorAll('[role="radio"]').forEach((b) => { const on = b.dataset.v === screen; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+    placeIndicator(screenSeg);
+  }
+  wireSeg(screenSeg, (v) => frames.forEach((fr) => fr.render(v, v === "journey" ? "fwd" : "back")));
+  wireSeg(document.getElementById("band-seg"), (v) => css.setProperty("--band", v));
+  wireSeg(document.getElementById("speed-seg"), (v) => css.setProperty("--slow", v));
+  wireSeg(document.getElementById("act-seg"), (v) => {
+    const fr = document.querySelector(".frames");
+    fr.classList.remove("act-glow", "act-plate", "act-today"); fr.classList.add(`act-${v}`);
+    if (screenSeg.querySelector('[aria-checked="true"]').dataset.v !== "journey") go("journey", "fwd");
+  });
+  document.getElementById("rm").addEventListener("change", (e) => document.documentElement.classList.toggle("rm", e.target.checked));
+  document.getElementById("noblur").addEventListener("change", (e) => document.querySelector(".frames").classList.toggle("solid-frames", e.target.checked));
+  wireSeg(document.getElementById("frame-seg"), (v) => {
+    document.querySelectorAll(".phone").forEach((p) => p.classList.toggle("shown", p.dataset.frame === v));
+    document.querySelectorAll(".phone.shown .seg").forEach(placeIndicator);
+  });
+  frames.forEach((fr) => fr.render("results"));
+  const all = () => document.querySelectorAll(".seg").forEach(placeIndicator);
+  addEventListener("resize", all);
+  document.fonts && document.fonts.ready.then(all);
+})();
+</script>
+
+</html>

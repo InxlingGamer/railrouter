@@ -1,0 +1,40 @@
+{
+  "name": "@railrouter/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "sync-vendor": "node scripts/sync-vendor.mjs",
+    "dev": "node scripts/sync-data.mjs && node scripts/sync-vendor.mjs && next dev --webpack --port 3000",
+    "build": "node scripts/sync-data.mjs && node scripts/sync-vendor.mjs && next build --webpack && node scripts/build-sw.mjs && node scripts/build-headers.mjs",
+    "start": "npx serve out -l 3000",
+    "e2e": "playwright test",
+    "prod-journeys": "playwright test -c playwright.prod.config.ts",
+    "js-budget": "node scripts/js-budget.mjs",
+    "lighthouse": "node e2e/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@railrouter/core": "workspace:*",
+    "@railrouter/engine": "workspace:*",
+    "@railrouter/fares": "workspace:*",
+    "@railrouter/realtime": "workspace:*",
+    "@railrouter/verify": "workspace:*",
+    "comlink": "^4.4.2",
+    "maplibre-gl": "6.16.0",
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
+    "@tailwindcss/postcss": "^4.3.4",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "0.28.2",
+    "lighthouse": "^13.6.0",
+    "tailwindcss": "^4.3.4",
+    "typescript": "^5.9.0"
+  }
+}

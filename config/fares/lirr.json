@@ -1,0 +1,321 @@
+{
+  "effectiveFrom": "2026-01-04",
+  "retrievedAt": "2026-10-12",
+  "source": "https://www.mta.info/document/194866",
+  "policySource": "https://www.mta.info/fares-tolls/lirr-metro-north",
+  "terminalSource": "https://www.mta.info/document/189001",
+  "terminals": [
+    "lirr:237",
+    "lirr:349",
+    "lirr:241",
+    "lirr:90",
+    "lirr:118"
+  ],
+  "zones": {
+    "lirr:1": "7",
+    "lirr:100": "10",
+    "lirr:101": "4",
+    "lirr:102": "3",
+    "lirr:107": "1",
+    "lirr:11": "3",
+    "lirr:111": "10",
+    "lirr:113": "7",
+    "lirr:114": "4",
+    "lirr:117": "9",
+    "lirr:118": "1",
+    "lirr:119": "3",
+    "lirr:120": "3",
+    "lirr:122": "3",
+    "lirr:123": "7",
+    "lirr:124": "4",
+    "lirr:125": "4",
+    "lirr:126": "14",
+    "lirr:127": "4",
+    "lirr:129": "10",
+    "lirr:13": "14",
+    "lirr:130": "3",
+    "lirr:131": "4",
+    "lirr:132": "4",
+    "lirr:135": "7",
+    "lirr:136": "7",
+    "lirr:14": "10",
+    "lirr:140": "12",
+    "lirr:141": "14",
+    "lirr:142": "4",
+    "lirr:148": "1",
+    "lirr:149": "4",
+    "lirr:152": "4",
+    "lirr:153": "9",
+    "lirr:154": "7",
+    "lirr:155": "7",
+    "lirr:157": "10",
+    "lirr:16": "7",
+    "lirr:162": "4",
+    "lirr:163": "10",
+    "lirr:164": "10",
+    "lirr:165": "9",
+    "lirr:171": "4",
+    "lirr:175": "3",
+    "lirr:176": "14",
+    "lirr:179": "10",
+    "lirr:180": "3",
+    "lirr:182": "7",
+    "lirr:183": "7",
+    "lirr:184": "3",
+    "lirr:185": "7",
+    "lirr:187": "7",
+    "lirr:190": "14",
+    "lirr:191": "14",
+    "lirr:193": "10",
+    "lirr:195": "4",
+    "lirr:198": "12",
+    "lirr:199": "1",
+    "lirr:2": "3",
+    "lirr:20": "7",
+    "lirr:202": "10",
+    "lirr:204": "10",
+    "lirr:205": "7",
+    "lirr:21": "12",
+    "lirr:211": "4",
+    "lirr:213": "7",
+    "lirr:214": "1",
+    "lirr:215": "7",
+    "lirr:216": "4",
+    "lirr:217": "4",
+    "lirr:219": "4",
+    "lirr:220": "9",
+    "lirr:223": "12",
+    "lirr:225": "7",
+    "lirr:226": "7",
+    "lirr:23": "4",
+    "lirr:233": "14",
+    "lirr:237": "1",
+    "lirr:241": "1",
+    "lirr:25": "3",
+    "lirr:26": "10",
+    "lirr:27": "9",
+    "lirr:29": "10",
+    "lirr:31": "7",
+    "lirr:32": "4",
+    "lirr:33": "10",
+    "lirr:349": "1",
+    "lirr:359": "4",
+    "lirr:36": "4",
+    "lirr:38": "9",
+    "lirr:39": "7",
+    "lirr:4": "14",
+    "lirr:40": "9",
+    "lirr:42": "3",
+    "lirr:44": "9",
+    "lirr:48": "14",
+    "lirr:50": "1",
+    "lirr:51": "7",
+    "lirr:52": "4",
+    "lirr:55": "1",
+    "lirr:56": "3",
+    "lirr:59": "7",
+    "lirr:63": "4",
+    "lirr:64": "7",
+    "lirr:65": "4",
+    "lirr:66": "4",
+    "lirr:67": "7",
+    "lirr:68": "4",
+    "lirr:71": "7",
+    "lirr:72": "4",
+    "lirr:73": "14",
+    "lirr:74": "10",
+    "lirr:76": "7",
+    "lirr:77": "7",
+    "lirr:78": "9",
+    "lirr:8": "9",
+    "lirr:83": "14",
+    "lirr:84": "4",
+    "lirr:85": "4",
+    "lirr:89": "3",
+    "lirr:90": "1",
+    "lirr:91": "9",
+    "lirr:92": "7",
+    "lirr:94": "4",
+    "lirr:99": "7"
+  },
+  "fares": {
+    "1|1": {
+      "peak": 7.25,
+      "offPeak": 5.25
+    },
+    "1|3": {
+      "peak": 7.25,
+      "offPeak": 5.25
+    },
+    "1|4": {
+      "peak": 13.5,
+      "offPeak": 10
+    },
+    "1|7": {
+      "peak": 15.25,
+      "offPeak": 11.25
+    },
+    "1|9": {
+      "peak": 18.25,
+      "offPeak": 13.5
+    },
+    "1|10": {
+      "peak": 21.5,
+      "offPeak": 16
+    },
+    "1|12": {
+      "peak": 25.5,
+      "offPeak": 18.75
+    },
+    "1|14": {
+      "peak": 33,
+      "offPeak": 24.5
+    },
+    "3|3": {
+      "peak": 6,
+      "offPeak": 4.5
+    },
+    "3|4": {
+      "peak": 9,
+      "offPeak": 6.75
+    },
+    "3|7": {
+      "peak": 10.75,
+      "offPeak": 8
+    },
+    "3|9": {
+      "peak": 13.25,
+      "offPeak": 9.75
+    },
+    "3|10": {
+      "peak": 16.5,
+      "offPeak": 12.25
+    },
+    "3|12": {
+      "peak": 22,
+      "offPeak": 16.25
+    },
+    "3|14": {
+      "peak": 28.25,
+      "offPeak": 21
+    },
+    "4|4": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "4|7": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "4|9": {
+      "peak": 6.5,
+      "offPeak": 6.5
+    },
+    "4|10": {
+      "peak": 8.25,
+      "offPeak": 8.25
+    },
+    "4|12": {
+      "peak": 12.25,
+      "offPeak": 12.25
+    },
+    "4|14": {
+      "peak": 19.5,
+      "offPeak": 19.5
+    },
+    "7|7": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "7|9": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "7|10": {
+      "peak": 6.5,
+      "offPeak": 6.5
+    },
+    "7|12": {
+      "peak": 10.75,
+      "offPeak": 10.75
+    },
+    "7|14": {
+      "peak": 18,
+      "offPeak": 18
+    },
+    "9|9": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "9|10": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "9|12": {
+      "peak": 8.25,
+      "offPeak": 8.25
+    },
+    "9|14": {
+      "peak": 14.75,
+      "offPeak": 14.75
+    },
+    "10|10": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "10|12": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "10|14": {
+      "peak": 10.5,
+      "offPeak": 10.5
+    },
+    "12|12": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    },
+    "12|14": {
+      "peak": 7.25,
+      "offPeak": 7.25
+    },
+    "14|14": {
+      "peak": 3.75,
+      "offPeak": 3.75
+    }
+  },
+  "offPeakHolidays": [
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-07-04",
+    "2026-09-07",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-05-31",
+    "2027-07-04",
+    "2027-09-06",
+    "2027-11-25",
+    "2027-11-26",
+    "2027-12-25"
+  ],
+  "gaps": [],
+  "cityTicket": {
+    "peak": 7.25,
+    "offPeak": 5.25,
+    "source": "https://www.mta.info/fares-tolls/lirr-metro-north",
+    "note": "Zone 1/3 one-way fares are already at or below CityTicket prices (zone 3 within-zone is 6.00/4.50). CityTicket excludes Elmont-UBS Arena, Belmont Park and Far Rockaway; Far Rockaway is in zone 4."
+  },
+  "notes": [
+    "Peak: scheduled terminal arrival >=06:00 and <10:00, or departure >=16:00 and <20:00, weekdays except the listed holidays. Hunterspoint Avenue and Long Island City are included; official branch timetable marks their AM/PM trains Peak.",
+    "Holiday dates expand the nine named holidays in the MTA fare policy for 2026-2027. Independence Day and Christmas use the actual calendar day; substitute observed weekdays are not confirmed and are not inferred.",
+    "Regular zone fares only: restricted Far Rockaway Ticket purchase requires being at/near Far Rockaway, which cannot be established from an itinerary.",
+    "The requested endpoint-zone estimate does not model via-ticket direction changes or Train to the Game exceptions. MTA instructs riders changing direction to buy a ticket via their transfer point.",
+    "Station name aliases: GTFS Flushing Main Street = chart Flushing; GTFS Yaphank-BNL = chart Yaphank; GTFS Elmont-UBS Arena = chart Elmont-UBS."
+  ]
+}

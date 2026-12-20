@@ -1,0 +1,202 @@
+{
+  "$comment": "Positive allow-list of routable routes per feed (layer 1 of bus exclusion, ADR-003 #10). A route must be listed in allowRoutes AND have an allowed route_type. Routes of allowed types that are not listed are quarantined (build warning) until reviewed. Never add a bus route.",
+  "feeds": {
+    "njt-rail": {
+      "$comment": "NJ TRANSIT rail from the developer API GTFS (same trip ids as its GTFS-RT). route_type 113 = extended 'rail'. Routes are keyed by NJT's line code (route_short_name), not route_id: NJT numbers routes by position in the file, so the ids after a seasonal line shift whenever it comes or goes (2026-11-05: Meadowlands MRL dropped out and Pascack Valley moved from 14 to 13). Trips keep the feed's route_id. A quarantined line code fails the build, see `pnpm feeds:ids`.",
+      "routeKey": "route_short_name",
+      "defaultAgency": "njt-rail",
+      "routeTypes": [
+        2,
+        100,
+        101,
+        102,
+        103,
+        106,
+        109,
+        113
+      ],
+      "allowRoutes": [
+        "ATLC",
+        "BNTN",
+        "BNTNM",
+        "MNBN",
+        "MNBNP",
+        "MNE",
+        "MNEG",
+        "MRL",
+        "NEC",
+        "NJCL",
+        "NJCLL",
+        "PASC",
+        "PRIN",
+        "RARV"
+      ],
+      "trainNumberField": "trip_short_name",
+      "routeNames": {
+        "ATLC": "ACRL",
+        "BNTN": "Montclair-Boonton",
+        "BNTNM": "Montclair-Boonton",
+        "MNBN": "Main/Bergen County",
+        "MNBNP": "Port Jervis",
+        "MNE": "Morris & Essex",
+        "MNEG": "Gladstone",
+        "MRL": "Meadowlands",
+        "NEC": "NEC",
+        "NJCL": "NJCL",
+        "NJCLL": "NJCL",
+        "PASC": "Pascack Valley",
+        "PRIN": "Princeton",
+        "RARV": "Raritan Valley"
+      },
+      "expectRouteNames": {
+        "ATLC": "atlantic city",
+        "BNTN": "montclair",
+        "BNTNM": "montclair",
+        "MNBN": "main|bergen",
+        "MNBNP": "port jervis",
+        "MNE": "morris",
+        "MNEG": "gladstone",
+        "MRL": "meadowlands",
+        "NEC": "northeast corridor",
+        "NJCL": "north jersey coast",
+        "NJCLL": "north jersey coast",
+        "PASC": "pascack",
+        "PRIN": "princeton",
+        "RARV": "raritan"
+      },
+      "knownExcluded": {
+        "HBLR": "Hudson-Bergen Light Rail (HBLR comes from the HBLR feeds; listed here with no trips)",
+        "NLR": "Newark Light Rail (out of scope; no trips in this file)",
+        "RVLN": "RiverLINE (out of scope; no trips in this file)"
+      }
+    },
+    "njt-hblr": {
+      "$comment": "Hudson-Bergen Light Rail from the public rail_data.zip. NJT rail routes in that file are superseded by the API feed. Keyed by line code (route_short_name) like njt-rail: this file numbers routes by position too, so HBLR, NLR and RVLN ids shift whenever a line before them comes or goes (2026-11-27: MRL dropped out, NLR 13 -> 12, RiverLINE 17 -> 16). Trips keep the feed's route_id.",
+      "routeKey": "route_short_name",
+      "defaultAgency": "njt-hblr",
+      "routeTypes": [
+        0
+      ],
+      "allowRoutes": [
+        "HBLR"
+      ],
+      "expectRouteNames": {
+        "HBLR": "hudson.?bergen"
+      },
+      "knownExcluded": {
+        "NLR": "Newark Light Rail (out of scope)",
+        "RVLN": "RiverLINE (out of scope)"
+      },
+      "nonPassengerStops": [
+        "41551",
+        "40337"
+      ],
+      "nonPassengerStopsReason": "HBLR timing points: Tonnelle–Westside DeKalb Jct, Communipaw Junction",
+      "routeNames": {
+        "HBLR": "HBLR"
+      }
+    },
+    "njt-hblr-api": {
+      "$comment": "Hudson-Bergen Light Rail from the developer API bus + light rail GTFS (GTFSG2/getGTFS). Only route HBLR; everything else in that file is bus (type 3) or out-of-scope light rail. Rebased onto the public file's stop/route ids at build time (route HBLR → 4).",
+      "defaultAgency": "njt-hblr",
+      "routeTypes": [
+        0
+      ],
+      "allowRoutes": [
+        "HBLR"
+      ],
+      "knownExcluded": {
+        "NLR": "Newark Light Rail (out of scope)",
+        "RvLN": "RiverLINE (out of scope)"
+      },
+      "nonPassengerStops": [
+        "30848",
+        "30849"
+      ],
+      "nonPassengerStopsReason": "HBLR timing points: Tonnelle–Westside DeKalb Jct, Communipaw Junction (this feed's stop_id is the public file's stop_code; listed in its trips since 2026-12-19, absent from the public file)",
+      "routeNames": {
+        "HBLR": "HBLR"
+      }
+    },
+    "path": {
+      "defaultAgency": "path",
+      "routeTypes": [
+        1
+      ],
+      "allowRoutes": [
+        "ATW",
+        "BLU",
+        "GRE",
+        "RED",
+        "YEL"
+      ],
+      "routeNames": {
+        "ATW": "JSQ–33 via HOB",
+        "BLU": "HOB–33",
+        "GRE": "HOB–WTC",
+        "RED": "NWK–WTC",
+        "YEL": "JSQ–33"
+      }
+    },
+    "lirr": {
+      "defaultAgency": "lirr",
+      "routeTypes": [
+        2
+      ],
+      "allowRoutes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "trainNumberField": "trip_short_name"
+    },
+    "subway": {
+      "defaultAgency": "subway",
+      "routeTypes": [
+        1,
+        2
+      ],
+      "allowRoutes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6X",
+        "7",
+        "7X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "FS",
+        "FX",
+        "G",
+        "GS",
+        "H",
+        "J",
+        "L",
+        "M",
+        "N",
+        "Q",
+        "R",
+        "SI",
+        "W",
+        "Z"
+      ]
+    }
+  }
+}

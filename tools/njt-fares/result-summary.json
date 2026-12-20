@@ -1,0 +1,908 @@
+{
+  "stations": 164,
+  "orderedPairs": 916,
+  "expected": 26732,
+  "hubOrdered": 844,
+  "expectedHubOrdered": 972,
+  "hubs": [
+    {
+      "id": "njt-rail:109",
+      "name": "New York Penn Station",
+      "priced": 141,
+      "missing": [
+        {
+          "id": "njt-rail:102",
+          "name": "Nanuet",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:110",
+          "name": "Newark Int'l Airport",
+          "reason": "Newark Airport and its access fee are not listed in any authorized PDF"
+        },
+        {
+          "id": "njt-rail:118",
+          "name": "Otisville",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:123",
+          "name": "Pearl River",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:124",
+          "name": "Pennsauken",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:126",
+          "name": "Philadelphia 30th St",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:130",
+          "name": "Port Jervis",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:143",
+          "name": "Salisbury Mills",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:147",
+          "name": "Sloatsburg",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:152",
+          "name": "Spring Valley",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:159",
+          "name": "Tuxedo",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:2",
+          "name": "Absecon",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:26",
+          "name": "Campbell Hall",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:28",
+          "name": "Cherry Hill",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:38",
+          "name": "Egg Harbor City",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:56",
+          "name": "Hammonton",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:57",
+          "name": "Harriman Station",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:63",
+          "name": "Hoboken",
+          "reason": "No printed fare for this hub pair in the four PDFs"
+        },
+        {
+          "id": "njt-rail:71",
+          "name": "Lindenwold",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:8",
+          "name": "Atco",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:85",
+          "name": "Middletown, NY",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:9",
+          "name": "Atlantic City Terminal",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail:112",
+      "name": "Newark Penn Station",
+      "priced": 142,
+      "missing": [
+        {
+          "id": "njt-rail:102",
+          "name": "Nanuet",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:110",
+          "name": "Newark Int'l Airport",
+          "reason": "Newark Airport and its access fee are not listed in any authorized PDF"
+        },
+        {
+          "id": "njt-rail:118",
+          "name": "Otisville",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:123",
+          "name": "Pearl River",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:124",
+          "name": "Pennsauken",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:126",
+          "name": "Philadelphia 30th St",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:130",
+          "name": "Port Jervis",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:143",
+          "name": "Salisbury Mills",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:147",
+          "name": "Sloatsburg",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:152",
+          "name": "Spring Valley",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:159",
+          "name": "Tuxedo",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:2",
+          "name": "Absecon",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:26",
+          "name": "Campbell Hall",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:28",
+          "name": "Cherry Hill",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:38",
+          "name": "Egg Harbor City",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:56",
+          "name": "Hammonton",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:57",
+          "name": "Harriman Station",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:71",
+          "name": "Lindenwold",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:8",
+          "name": "Atco",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:85",
+          "name": "Middletown, NY",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:9",
+          "name": "Atlantic City Terminal",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        }
+      ]
+    },
+    {
+      "id": "njt-rail:63",
+      "name": "Hoboken",
+      "priced": 141,
+      "missing": [
+        {
+          "id": "njt-rail:102",
+          "name": "Nanuet",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:109",
+          "name": "New York Penn Station",
+          "reason": "No printed fare for this hub pair in the four PDFs"
+        },
+        {
+          "id": "njt-rail:110",
+          "name": "Newark Int'l Airport",
+          "reason": "Newark Airport and its access fee are not listed in any authorized PDF"
+        },
+        {
+          "id": "njt-rail:118",
+          "name": "Otisville",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:123",
+          "name": "Pearl River",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:124",
+          "name": "Pennsauken",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:126",
+          "name": "Philadelphia 30th St",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:130",
+          "name": "Port Jervis",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:143",
+          "name": "Salisbury Mills",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:147",
+          "name": "Sloatsburg",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:152",
+          "name": "Spring Valley",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:159",
+          "name": "Tuxedo",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:2",
+          "name": "Absecon",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:26",
+          "name": "Campbell Hall",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:28",
+          "name": "Cherry Hill",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:38",
+          "name": "Egg Harbor City",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:56",
+          "name": "Hammonton",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:57",
+          "name": "Harriman Station",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:71",
+          "name": "Lindenwold",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:8",
+          "name": "Atco",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        },
+        {
+          "id": "njt-rail:85",
+          "name": "Middletown, NY",
+          "reason": "Metro-North fare referred to external Tables 8-10"
+        },
+        {
+          "id": "njt-rail:9",
+          "name": "Atlantic City Terminal",
+          "reason": "ACRL only; no fare between this station and this hub is printed"
+        }
+      ]
+    }
+  ],
+  "acrlUnorderedPairs": 36,
+  "primaryChecks": 638,
+  "primaryMismatches": 0,
+  "unmatched": [
+    {
+      "chart": "Hoboken Station",
+      "label": "KINGSLAND",
+      "cents": 420,
+      "reason": "Unmatched/ambiguous PDF station: KINGSLAND (KINGSLAND)"
+    },
+    {
+      "chart": "Newark Penn Station",
+      "label": "MONMOUTH PARK",
+      "cents": 1430,
+      "reason": "Unmatched/ambiguous PDF station: MONMOUTH PARK (MONMOUTH PARK)"
+    },
+    {
+      "chart": "New York Penn Station",
+      "label": "MONMOUTH PARK",
+      "cents": 1950,
+      "reason": "Unmatched/ambiguous PDF station: MONMOUTH PARK (MONMOUTH PARK)"
+    },
+    {
+      "chart": "New York Penn Station",
+      "label": "KINGSLAND",
+      "cents": 630,
+      "reason": "Unmatched/ambiguous PDF station: KINGSLAND (KINGSLAND)"
+    }
+  ],
+  "conditionalConflicts": [
+    {
+      "primary": {
+        "origin": "njt-rail:112",
+        "destination": "njt-rail:144",
+        "cents": 505,
+        "chart": "Newark Penn Station",
+        "label": "SECAUCUS",
+        "section": "exception",
+        "condition": null
+      },
+      "conditional": {
+        "origin": "njt-rail:112",
+        "destination": "njt-rail:144",
+        "cents": 365,
+        "chart": "Hoboken Station",
+        "label": "Secaucus Lower Level",
+        "section": "main",
+        "condition": "via Waterfront Connection"
+      }
+    },
+    {
+      "primary": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:144",
+        "cents": 365,
+        "chart": "Hoboken Station",
+        "label": "Secaucus Lower Level",
+        "section": "main",
+        "condition": null
+      },
+      "conditional": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:144",
+        "cents": 505,
+        "chart": "Newark Penn Station",
+        "label": "SECAUCUS",
+        "section": "exception",
+        "condition": "via Waterfront Connection"
+      }
+    }
+  ],
+  "printedExceptions": [
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:154",
+        "cents": 1430,
+        "chart": "Hoboken Station",
+        "label": "SUFFERN,NY",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:154",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "SUFFERN / MAHWAH",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:78",
+        "cents": 1335,
+        "chart": "Hoboken Station",
+        "label": "MAHWAH",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:78",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "SUFFERN / MAHWAH",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:136",
+        "cents": 1335,
+        "chart": "Hoboken Station",
+        "label": "RAMSEY ROUTE 17",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:136",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "RAMSEY ROUTE 17 / RAMSEY",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:135",
+        "cents": 1335,
+        "chart": "Hoboken Station",
+        "label": "RAMSEY",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:135",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "RAMSEY ROUTE 17 / RAMSEY",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:3",
+        "cents": 1305,
+        "chart": "Hoboken Station",
+        "label": "ALLENDALE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:3",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "ALLENDALE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:162",
+        "cents": 1275,
+        "chart": "Hoboken Station",
+        "label": "WALDWICK",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:162",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "WALDWICK / HO-HO-KUS",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:64",
+        "cents": 1180,
+        "chart": "Hoboken Station",
+        "label": "HO-HO-KUS",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:64",
+        "cents": 1100,
+        "chart": "Hoboken Station",
+        "label": "WALDWICK / HO-HO-KUS",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:91",
+        "cents": 1430,
+        "chart": "Hoboken Station",
+        "label": "MONTVALE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:91",
+        "cents": 975,
+        "chart": "Hoboken Station",
+        "label": "MONTVALE / PARK RIDGE / WOODCLIFF LAKE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:119",
+        "cents": 1335,
+        "chart": "Hoboken Station",
+        "label": "PARK RIDGE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:119",
+        "cents": 975,
+        "chart": "Hoboken Station",
+        "label": "MONTVALE / PARK RIDGE / WOODCLIFF LAKE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:175",
+        "cents": 1335,
+        "chart": "Hoboken Station",
+        "label": "WOODCLIFF LAKE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:175",
+        "cents": 975,
+        "chart": "Hoboken Station",
+        "label": "MONTVALE / PARK RIDGE / WOODCLIFF LAKE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:62",
+        "cents": 1335,
+        "chart": "Hoboken Station",
+        "label": "HILLSDALE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:62",
+        "cents": 975,
+        "chart": "Hoboken Station",
+        "label": "HILLSDALE / WESTWOOD",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:170",
+        "cents": 1305,
+        "chart": "Hoboken Station",
+        "label": "WESTWOOD",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:63",
+        "destination": "njt-rail:170",
+        "cents": 975,
+        "chart": "Hoboken Station",
+        "label": "HILLSDALE / WESTWOOD",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:112",
+        "destination": "njt-rail:131",
+        "cents": 1460,
+        "chart": "Newark Penn Station",
+        "label": "PRINCETON",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:112",
+        "destination": "njt-rail:131",
+        "cents": 1640,
+        "chart": "Newark Penn Station",
+        "label": "PRINCETON",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:131",
+        "cents": 1975,
+        "chart": "New York Penn Station",
+        "label": "PRINCETON",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:131",
+        "cents": 2160,
+        "chart": "New York Penn Station",
+        "label": "PRINCETON",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:154",
+        "cents": 1700,
+        "chart": "New York Penn Station",
+        "label": "SUFFERN, NY",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:154",
+        "cents": 1480,
+        "chart": "New York Penn Station",
+        "label": "SUFFERN/MAHWAH",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:78",
+        "cents": 1700,
+        "chart": "New York Penn Station",
+        "label": "MAHWAH",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:78",
+        "cents": 1480,
+        "chart": "New York Penn Station",
+        "label": "SUFFERN/MAHWAH",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:135",
+        "cents": 1485,
+        "chart": "New York Penn Station",
+        "label": "RAMSEY/RAMSEY RT 17",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:135",
+        "cents": 1480,
+        "chart": "New York Penn Station",
+        "label": "RAMSEY/RAMSEY RT. 17",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:136",
+        "cents": 1485,
+        "chart": "New York Penn Station",
+        "label": "RAMSEY/RAMSEY RT 17",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:136",
+        "cents": 1480,
+        "chart": "New York Penn Station",
+        "label": "RAMSEY/RAMSEY RT. 17",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:175",
+        "cents": 1305,
+        "chart": "New York Penn Station",
+        "label": "WOODCLIFF LAKE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:175",
+        "cents": 1155,
+        "chart": "New York Penn Station",
+        "label": "WOODCLIFF LAKE/PARK RIDGE/MONTVALE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:119",
+        "cents": 1305,
+        "chart": "New York Penn Station",
+        "label": "PARK RIDGE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:119",
+        "cents": 1155,
+        "chart": "New York Penn Station",
+        "label": "WOODCLIFF LAKE/PARK RIDGE/MONTVALE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:91",
+        "cents": 1305,
+        "chart": "New York Penn Station",
+        "label": "MONTVALE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:91",
+        "cents": 1155,
+        "chart": "New York Penn Station",
+        "label": "WOODCLIFF LAKE/PARK RIDGE/MONTVALE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:170",
+        "cents": 1180,
+        "chart": "New York Penn Station",
+        "label": "WESTWOOD",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:170",
+        "cents": 1155,
+        "chart": "New York Penn Station",
+        "label": "WESTWOOD/HILLSDALE",
+        "section": "exception",
+        "condition": null
+      }
+    },
+    {
+      "old": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:62",
+        "cents": 1180,
+        "chart": "New York Penn Station",
+        "label": "HILLSDALE",
+        "section": "main",
+        "condition": null
+      },
+      "printedException": {
+        "origin": "njt-rail:109",
+        "destination": "njt-rail:62",
+        "cents": 1155,
+        "chart": "New York Penn Station",
+        "label": "WESTWOOD/HILLSDALE",
+        "section": "exception",
+        "condition": null
+      }
+    }
+  ],
+  "trends": {
+    "patternChecks": 344,
+    "byRoute": {
+      "ATLC": 13,
+      "BNTN": 16,
+      "BNTNM": 12,
+      "MNBN": 21,
+      "MNBNP": 16,
+      "MNE": 94,
+      "MNEG": 23,
+      "NEC": 58,
+      "NJCL": 55,
+      "NJCLL": 8,
+      "PASC": 12,
+      "RARV": 16
+    },
+    "outliers": []
+  },
+  "conditionalOrderedPairs": 278,
+  "buildRuntimeSeconds": 0.214
+}

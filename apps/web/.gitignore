@@ -1,0 +1,5 @@
+public/data/
+.next/
+out/
+next-env.d.ts
+public/vendor/

@@ -1,0 +1,1858 @@
+{
+  "source": {
+    "url": "https://www.njtransit.com/api/graphql/graphql",
+    "method": "POST",
+    "requestedAt": "2026-10-12T06:09:23.703Z",
+    "status": 200,
+    "contentType": "application/json",
+    "location": null,
+    "bytes": 11339,
+    "sha256": "745274e4008ade41b75e4afb17110b18ed2f543f70f4b898fc4d213f36e6befb",
+    "blocked": false
+  },
+  "mappings": [
+    {
+      "id": "njt-rail:1",
+      "name": "Aberdeen-Matawan",
+      "title": "Aberdeen Matawan Station",
+      "stationCode": "250",
+      "aliases": [
+        "Aberdeen Matawan Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:10",
+      "name": "Avenel",
+      "title": "Avenel Station",
+      "stationCode": "220",
+      "aliases": [
+        "Avenel Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:100",
+      "name": "Mountain View",
+      "title": "Mountain View Station",
+      "stationCode": "842",
+      "aliases": [
+        "Mountain View Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:101",
+      "name": "Murray Hill",
+      "title": "Murray Hill Station",
+      "stationCode": "948",
+      "aliases": [
+        "Murray Hill Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:102",
+      "name": "Nanuet",
+      "title": "Nanuet Station",
+      "stationCode": "457",
+      "aliases": [
+        "Nanuet Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:103",
+      "name": "Netcong",
+      "title": "Netcong Station",
+      "stationCode": "878",
+      "aliases": [
+        "Netcong Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:104",
+      "name": "Netherwood",
+      "title": "Netherwood Station",
+      "stationCode": "326",
+      "aliases": [
+        "Netherwood Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:105",
+      "name": "New Bridge Landing",
+      "title": "New Bridge Landing Station",
+      "stationCode": "430",
+      "aliases": [
+        "New Bridge Landing Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:106",
+      "name": "New Brunswick",
+      "title": "New Brunswick Station",
+      "stationCode": "144",
+      "aliases": [
+        "New Brunswick Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:108",
+      "name": "New Providence",
+      "title": "New Providence Station",
+      "stationCode": "942",
+      "aliases": [
+        "New Providence Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:109",
+      "name": "New York Penn Station",
+      "title": "New York Penn Station",
+      "stationCode": "0",
+      "aliases": [
+        "New York Penn Station",
+        "NY Penn Station",
+        "Penn Station New York"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:110",
+      "name": "Newark Int'l Airport",
+      "title": "EWR Newark Airport Station",
+      "stationCode": "101",
+      "aliases": [
+        "EWR Newark Airport Station",
+        "Newark Airport Rail Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:111",
+      "name": "Newark Broad St",
+      "title": "Newark Broad Street Station",
+      "stationCode": "508",
+      "aliases": [
+        "Newark Broad Street Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:112",
+      "name": "Newark Penn Station",
+      "title": "Newark Penn Station",
+      "stationCode": "100",
+      "aliases": [
+        "Newark Penn Station",
+        "Penn Station Newark"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:113",
+      "name": "North Branch",
+      "title": "North Branch Station",
+      "stationCode": "360",
+      "aliases": [
+        "North Branch Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:114",
+      "name": "North Elizabeth",
+      "title": "North Elizabeth Station",
+      "stationCode": "102",
+      "aliases": [
+        "North Elizabeth Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:116",
+      "name": "Oradell",
+      "title": "Oradell Station",
+      "stationCode": "436",
+      "aliases": [
+        "Oradell Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:117",
+      "name": "Orange",
+      "title": "Orange Station",
+      "stationCode": "518",
+      "aliases": [
+        "Orange Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:118",
+      "name": "Otisville",
+      "title": "Otisville Station",
+      "stationCode": "796",
+      "aliases": [
+        "Otisville Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:119",
+      "name": "Park Ridge",
+      "title": "Park Ridge Station",
+      "stationCode": "446",
+      "aliases": [
+        "Park Ridge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:120",
+      "name": "Passaic",
+      "title": "Passaic Station",
+      "stationCode": "716",
+      "aliases": [
+        "Passaic Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:121",
+      "name": "Paterson",
+      "title": "Paterson Station",
+      "stationCode": "728",
+      "aliases": [
+        "Paterson Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:122",
+      "name": "Peapack",
+      "title": "Peapack Station",
+      "stationCode": "968",
+      "aliases": [
+        "Peapack Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:123",
+      "name": "Pearl River",
+      "title": "Pearl River Station",
+      "stationCode": "455",
+      "aliases": [
+        "Pearl River Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:124",
+      "name": "Pennsauken",
+      "title": "Pennsauken Transit Center Station",
+      "stationCode": "183",
+      "aliases": [
+        "Pennsauken Transit Center Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:125",
+      "name": "Perth Amboy",
+      "title": "Perth Amboy Station",
+      "stationCode": "238",
+      "aliases": [
+        "Perth Amboy Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:126",
+      "name": "Philadelphia 30th St",
+      "title": "30th Street Station Philadelphia",
+      "stationCode": "182",
+      "aliases": [
+        "30th Street Station Philadelphia",
+        "Philadelphia 30th Street Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:127",
+      "name": "Plainfield",
+      "title": "Plainfield Station",
+      "stationCode": "334",
+      "aliases": [
+        "Plainfield Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:128",
+      "name": "Plauderville",
+      "title": "Plauderville Station",
+      "stationCode": "724",
+      "aliases": [
+        "Plauderville Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:129",
+      "name": "Point Pleasant",
+      "title": "Point Pleasant Beach Station",
+      "stationCode": "286",
+      "aliases": [
+        "Point Pleasant Beach Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:13",
+      "name": "Basking Ridge",
+      "title": "Basking Ridge Station",
+      "stationCode": "960",
+      "aliases": [
+        "Basking Ridge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:130",
+      "name": "Port Jervis",
+      "title": "Port Jervis Station",
+      "stationCode": "797",
+      "aliases": [
+        "Port Jervis Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:131",
+      "name": "Princeton Station",
+      "title": "Princeton Station",
+      "stationCode": "172",
+      "aliases": [
+        "Princeton Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:132",
+      "name": "Princeton Junction",
+      "title": "Princeton Junction Station",
+      "stationCode": "164",
+      "aliases": [
+        "Princeton Junction Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:133",
+      "name": "Radburn",
+      "title": "Radburn Station",
+      "stationCode": "732",
+      "aliases": [
+        "Radburn Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:134",
+      "name": "Rahway",
+      "title": "Rahway Station",
+      "stationCode": "116",
+      "aliases": [
+        "Rahway Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:135",
+      "name": "Ramsey",
+      "title": "Ramsey Main Street Station",
+      "stationCode": "752",
+      "aliases": [
+        "Ramsey Main Street Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:136",
+      "name": "Route 17 Station",
+      "title": "Ramsey Route 17 Station",
+      "stationCode": "754",
+      "aliases": [
+        "Ramsey Route 17 Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:137",
+      "name": "Raritan",
+      "title": "Raritan Station",
+      "stationCode": "356",
+      "aliases": [
+        "Raritan Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:138",
+      "name": "Red Bank",
+      "title": "Red Bank Station",
+      "stationCode": "260",
+      "aliases": [
+        "Red Bank Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:139",
+      "name": "Ridgewood",
+      "title": "Ridgewood Station",
+      "stationCode": "742",
+      "aliases": [
+        "Ridgewood Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:14",
+      "name": "Bay Head",
+      "title": "Bay Head Station",
+      "stationCode": "288",
+      "aliases": [
+        "Bay Head Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:140",
+      "name": "River Edge",
+      "title": "River Edge Station",
+      "stationCode": "432",
+      "aliases": [
+        "River Edge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:141",
+      "name": "Roselle Park",
+      "title": "Roselle Park Station",
+      "stationCode": "306",
+      "aliases": [
+        "Roselle Park Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:142",
+      "name": "Rutherford",
+      "title": "Rutherford Station",
+      "stationCode": "712",
+      "aliases": [
+        "Rutherford Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:143",
+      "name": "Salisbury Mills",
+      "title": "Salisbury Mills Cornwall Station",
+      "stationCode": "793",
+      "aliases": [
+        "Salisbury Mills Cornwall Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:144",
+      "name": "Secaucus Lower Level",
+      "title": "Secaucus Junction Station",
+      "stationCode": "10",
+      "aliases": [
+        "Secaucus Junction Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": "NJT publishes a single station-wide code; level-to-level self quotes are unavailable."
+    },
+    {
+      "id": "njt-rail:145",
+      "name": "Secaucus Upper Level",
+      "title": "Secaucus Junction Station",
+      "stationCode": "10",
+      "aliases": [
+        "Secaucus Junction Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": "NJT publishes a single station-wide code; level-to-level self quotes are unavailable."
+    },
+    {
+      "id": "njt-rail:146",
+      "name": "Short Hills",
+      "title": "Short Hills Station",
+      "stationCode": "536",
+      "aliases": [
+        "Short Hills Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:147",
+      "name": "Sloatsburg",
+      "title": "Sloatsburg Station",
+      "stationCode": "790",
+      "aliases": [
+        "Sloatsburg Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:148",
+      "name": "Somerville",
+      "title": "Somerville Station",
+      "stationCode": "354",
+      "aliases": [
+        "Somerville Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:149",
+      "name": "South Amboy",
+      "title": "South Amboy Station",
+      "stationCode": "240",
+      "aliases": [
+        "South Amboy Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:15",
+      "name": "Bay Street (Montclair)",
+      "title": "Bay Street Station",
+      "stationCode": "624",
+      "aliases": [
+        "Bay Street Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:150",
+      "name": "South Orange",
+      "title": "South Orange Station",
+      "stationCode": "524",
+      "aliases": [
+        "South Orange Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:151",
+      "name": "Spring Lake",
+      "title": "Spring Lake Station",
+      "stationCode": "282",
+      "aliases": [
+        "Spring Lake Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:152",
+      "name": "Spring Valley",
+      "title": "Spring Valley Station",
+      "stationCode": "459",
+      "aliases": [
+        "Spring Valley Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:153",
+      "name": "Stirling",
+      "title": "Stirling Station",
+      "stationCode": "954",
+      "aliases": [
+        "Stirling Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:154",
+      "name": "Suffern",
+      "title": "Suffern Station",
+      "stationCode": "758",
+      "aliases": [
+        "Suffern Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:155",
+      "name": "Summit",
+      "title": "Summit Station",
+      "stationCode": "542",
+      "aliases": [
+        "Summit Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:156",
+      "name": "Teterboro",
+      "title": "Teterboro Station",
+      "stationCode": "418",
+      "aliases": [
+        "Teterboro Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:157",
+      "name": "Towaco",
+      "title": "Towaco Station",
+      "stationCode": "850",
+      "aliases": [
+        "Towaco Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:158",
+      "name": "Trenton Station",
+      "title": "Trenton Transit Center",
+      "stationCode": "180",
+      "aliases": [
+        "Trenton Transit Center"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:159",
+      "name": "Tuxedo",
+      "title": "Tuxedo Station",
+      "stationCode": "791",
+      "aliases": [
+        "Tuxedo Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:16",
+      "name": "Belmar",
+      "title": "Belmar Station",
+      "stationCode": "280",
+      "aliases": [
+        "Belmar Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:160",
+      "name": "Union Station",
+      "title": "Union Station",
+      "stationCode": "304",
+      "aliases": [
+        "Union Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:161",
+      "name": "Upper Montclair",
+      "title": "Upper Montclair Station",
+      "stationCode": "824",
+      "aliases": [
+        "Upper Montclair Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:162",
+      "name": "Waldwick",
+      "title": "Waldwick Station",
+      "stationCode": "748",
+      "aliases": [
+        "Waldwick Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:163",
+      "name": "Walnut Street (Montclair)",
+      "title": "Walnut Street Station",
+      "stationCode": "820",
+      "aliases": [
+        "Walnut Street Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:165",
+      "name": "Watchung Avenue",
+      "title": "Watchung Avenue Station",
+      "stationCode": "822",
+      "aliases": [
+        "Watchung Avenue Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:166",
+      "name": "Watsessing Avenue (Bloomfield)",
+      "title": "Watsessing Avenue Station",
+      "stationCode": "614",
+      "aliases": [
+        "Watsessing Avenue Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:167",
+      "name": "Route 23",
+      "title": "Wayne-Route 23 Transit Center Rail Station",
+      "stationCode": "840",
+      "aliases": [
+        "Wayne-Route 23 Transit Center Rail Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:168",
+      "name": "Wesmont",
+      "title": "Wesmont Station",
+      "stationCode": "714",
+      "aliases": [
+        "Wesmont Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:169",
+      "name": "Westfield",
+      "title": "Westfield Station",
+      "stationCode": "316",
+      "aliases": [
+        "Westfield Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:17",
+      "name": "Berkeley Heights",
+      "title": "Berkeley Heights Station",
+      "stationCode": "950",
+      "aliases": [
+        "Berkeley Heights Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:170",
+      "name": "Westwood",
+      "title": "Westwood Station",
+      "stationCode": "440",
+      "aliases": [
+        "Westwood Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:171",
+      "name": "White House",
+      "title": "White House Station",
+      "stationCode": "364",
+      "aliases": [
+        "White House Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:174",
+      "name": "Woodbridge",
+      "title": "Woodbridge Station",
+      "stationCode": "226",
+      "aliases": [
+        "Woodbridge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:175",
+      "name": "Woodcliff Lake",
+      "title": "Woodcliff Lake Station",
+      "stationCode": "444",
+      "aliases": [
+        "Woodcliff Lake Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:176",
+      "name": "Wood-Ridge",
+      "title": "Wood Ridge Station",
+      "stationCode": "412",
+      "aliases": [
+        "Wood Ridge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:18",
+      "name": "Bernardsville",
+      "title": "Bernardsville Station",
+      "stationCode": "962",
+      "aliases": [
+        "Bernardsville Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:19",
+      "name": "Bloomfield",
+      "title": "Bloomfield Rail Station",
+      "stationCode": "616",
+      "aliases": [
+        "Bloomfield Rail Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:2",
+      "name": "Absecon",
+      "title": "Absecon Station",
+      "stationCode": "196",
+      "aliases": [
+        "Absecon Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:20",
+      "name": "Boonton",
+      "title": "Boonton Station",
+      "stationCode": "856",
+      "aliases": [
+        "Boonton Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:21",
+      "name": "Bound Brook",
+      "title": "Bound Brook Station",
+      "stationCode": "344",
+      "aliases": [
+        "Bound Brook Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:22",
+      "name": "Bradley Beach",
+      "title": "Bradley Beach Station",
+      "stationCode": "278",
+      "aliases": [
+        "Bradley Beach Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:23",
+      "name": "Brick Church",
+      "title": "Brick Church Station",
+      "stationCode": "516",
+      "aliases": [
+        "Brick Church Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:24",
+      "name": "Bridgewater",
+      "title": "Bridgewater Station",
+      "stationCode": "350",
+      "aliases": [
+        "Bridgewater Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:25",
+      "name": "Broadway",
+      "title": "Broadway Station Fair Lawn",
+      "stationCode": "730",
+      "aliases": [
+        "Broadway Station Fair Lawn"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:26",
+      "name": "Campbell Hall",
+      "title": "Campbell Hall Station",
+      "stationCode": "794",
+      "aliases": [
+        "Campbell Hall Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:27",
+      "name": "Chatham",
+      "title": "Chatham Station",
+      "stationCode": "548",
+      "aliases": [
+        "Chatham Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:28",
+      "name": "Cherry Hill",
+      "title": "Cherry Hill Station",
+      "stationCode": "184",
+      "aliases": [
+        "Cherry Hill Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:29",
+      "name": "Clifton",
+      "title": "Clifton Station",
+      "stationCode": "722",
+      "aliases": [
+        "Clifton Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:3",
+      "name": "Allendale",
+      "title": "Allendale Station",
+      "stationCode": "750",
+      "aliases": [
+        "Allendale Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:30",
+      "name": "Convent",
+      "title": "Convent Station",
+      "stationCode": "552",
+      "aliases": [
+        "Convent Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:31",
+      "name": "Cranford",
+      "title": "Cranford Station",
+      "stationCode": "310",
+      "aliases": [
+        "Cranford Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:32",
+      "name": "Delawanna",
+      "title": "Delawanna Station",
+      "stationCode": "710",
+      "aliases": [
+        "Delawanna Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:33",
+      "name": "Denville",
+      "title": "Denville Station",
+      "stationCode": "563",
+      "aliases": [
+        "Denville Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:34",
+      "name": "Dover",
+      "title": "Dover Station",
+      "stationCode": "566",
+      "aliases": [
+        "Dover Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:35",
+      "name": "Dunellen",
+      "title": "Dunellen Station",
+      "stationCode": "338",
+      "aliases": [
+        "Dunellen Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:36",
+      "name": "East Orange",
+      "title": "East Orange Station",
+      "stationCode": "514",
+      "aliases": [
+        "East Orange Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:37",
+      "name": "Edison",
+      "title": "Edison Station",
+      "stationCode": "140",
+      "aliases": [
+        "Edison Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:38",
+      "name": "Egg Harbor City",
+      "title": "Egg Harbor City Station",
+      "stationCode": "194",
+      "aliases": [
+        "Egg Harbor City Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:39",
+      "name": "Elberon",
+      "title": "Elberon Station",
+      "stationCode": "270",
+      "aliases": [
+        "Elberon Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:4",
+      "name": "Allenhurst",
+      "title": "Allenhurst Station",
+      "stationCode": "274",
+      "aliases": [
+        "Allenhurst Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:40",
+      "name": "Elizabeth",
+      "title": "Elizabeth Station",
+      "stationCode": "104",
+      "aliases": [
+        "Elizabeth Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:41",
+      "name": "Emerson",
+      "title": "Emerson Station",
+      "stationCode": "438",
+      "aliases": [
+        "Emerson Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:42",
+      "name": "Essex Street",
+      "title": "Essex Street Station (PVL)",
+      "stationCode": "422",
+      "aliases": [
+        "Essex Street Station (PVL)"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:43",
+      "name": "Fanwood",
+      "title": "Fanwood Station",
+      "stationCode": "320",
+      "aliases": [
+        "Fanwood Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:44",
+      "name": "Far Hills",
+      "title": "Far Hills Station",
+      "stationCode": "966",
+      "aliases": [
+        "Far Hills Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:46",
+      "name": "Garfield",
+      "title": "Garfield Station",
+      "stationCode": "718",
+      "aliases": [
+        "Garfield Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:47",
+      "name": "Garwood",
+      "title": "Garwood Station",
+      "stationCode": "314",
+      "aliases": [
+        "Garwood Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:48",
+      "name": "Gillette",
+      "title": "Gillette Station",
+      "stationCode": "952",
+      "aliases": [
+        "Gillette Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:49",
+      "name": "Gladstone",
+      "title": "Gladstone Station",
+      "stationCode": "970",
+      "aliases": [
+        "Gladstone Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:5",
+      "name": "Anderson Street",
+      "title": "Anderson Street Station",
+      "stationCode": "424",
+      "aliases": [
+        "Anderson Street Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:50",
+      "name": "Glen Ridge",
+      "title": "Glen Ridge Station",
+      "stationCode": "618",
+      "aliases": [
+        "Glen Ridge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:51",
+      "name": "Glen Rock (Boro Hall)",
+      "title": "Glen Rock Boro Hall Station",
+      "stationCode": "739",
+      "aliases": [
+        "Glen Rock Boro Hall Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:52",
+      "name": "Glen Rock (Main Line)",
+      "title": "Glen Rock Main Line Station",
+      "stationCode": "738",
+      "aliases": [
+        "Glen Rock Main Line Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:54",
+      "name": "Hackettstown",
+      "title": "Hackettstown Station",
+      "stationCode": "882",
+      "aliases": [
+        "Hackettstown Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:55",
+      "name": "Hamilton",
+      "title": "Hamilton Station",
+      "stationCode": "176",
+      "aliases": [
+        "Hamilton Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:56",
+      "name": "Hammonton",
+      "title": "Hammonton Station",
+      "stationCode": "192",
+      "aliases": [
+        "Hammonton Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:57",
+      "name": "Harriman Station",
+      "title": "Harriman Station",
+      "stationCode": "792",
+      "aliases": [
+        "Harriman Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:58",
+      "name": "Hawthorne",
+      "title": "Hawthorne Station",
+      "stationCode": "736",
+      "aliases": [
+        "Hawthorne Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:59",
+      "name": "Hazlet",
+      "title": "Hazlet Station",
+      "stationCode": "252",
+      "aliases": [
+        "Hazlet Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:6",
+      "name": "Annandale",
+      "title": "Annandale Station",
+      "stationCode": "370",
+      "aliases": [
+        "Annandale Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:60",
+      "name": "High Bridge",
+      "title": "High Bridge Station",
+      "stationCode": "374",
+      "aliases": [
+        "High Bridge Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:61",
+      "name": "Highland Ave",
+      "title": "Highland Avenue Station",
+      "stationCode": "520",
+      "aliases": [
+        "Highland Avenue Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:62",
+      "name": "Hillsdale",
+      "title": "Hillsdale Station",
+      "stationCode": "442",
+      "aliases": [
+        "Hillsdale Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:63",
+      "name": "Hoboken",
+      "title": "Hoboken Terminal",
+      "stationCode": "999",
+      "aliases": [
+        "Hoboken Terminal"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:64",
+      "name": "Ho-Ho-Kus",
+      "title": "Ho-Ho-Kus Station",
+      "stationCode": "746",
+      "aliases": [
+        "Ho-Ho-Kus Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:65",
+      "name": "Jersey Avenue",
+      "title": "Jersey Avenue Station (Northeast Corridor)",
+      "stationCode": "146",
+      "aliases": [
+        "Jersey Avenue Station (Northeast Corridor)"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:67",
+      "name": "Lake Hopatcong",
+      "title": "Lake Hopatcong Station",
+      "stationCode": "876",
+      "aliases": [
+        "Lake Hopatcong Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:68",
+      "name": "Lebanon",
+      "title": "Lebanon Station",
+      "stationCode": "368",
+      "aliases": [
+        "Lebanon Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:69",
+      "name": "Lincoln Park",
+      "title": "Lincoln Park Station",
+      "stationCode": "848",
+      "aliases": [
+        "Lincoln Park Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:7",
+      "name": "Asbury Park",
+      "title": "Asbury Park Station",
+      "stationCode": "276",
+      "aliases": [
+        "Asbury Park Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:70",
+      "name": "Linden",
+      "title": "Linden Station",
+      "stationCode": "110",
+      "aliases": [
+        "Linden Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:71",
+      "name": "Lindenwold",
+      "title": "Lindenwold Station",
+      "stationCode": "188",
+      "aliases": [
+        "Lindenwold Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:72",
+      "name": "Little Falls",
+      "title": "Little Falls Station",
+      "stationCode": "838",
+      "aliases": [
+        "Little Falls Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:73",
+      "name": "Little Silver",
+      "title": "Little Silver Station",
+      "stationCode": "264",
+      "aliases": [
+        "Little Silver Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:74",
+      "name": "Long Branch",
+      "title": "Long Branch Station",
+      "stationCode": "268",
+      "aliases": [
+        "Long Branch Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:75",
+      "name": "Lyndhurst",
+      "title": "Lyndhurst Station",
+      "stationCode": "708",
+      "aliases": [
+        "Lyndhurst Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:76",
+      "name": "Lyons",
+      "title": "Lyons Station",
+      "stationCode": "958",
+      "aliases": [
+        "Lyons Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:77",
+      "name": "Madison",
+      "title": "Madison Station",
+      "stationCode": "550",
+      "aliases": [
+        "Madison Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:78",
+      "name": "Mahwah",
+      "title": "Mahwah Station",
+      "stationCode": "756",
+      "aliases": [
+        "Mahwah Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:79",
+      "name": "Manasquan",
+      "title": "Manasquan Station",
+      "stationCode": "284",
+      "aliases": [
+        "Manasquan Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:8",
+      "name": "Atco",
+      "title": "Atco Station",
+      "stationCode": "190",
+      "aliases": [
+        "Atco Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:80",
+      "name": "Maplewood",
+      "title": "Maplewood Station",
+      "stationCode": "532",
+      "aliases": [
+        "Maplewood Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:82",
+      "name": "Metropark",
+      "title": "Metropark Station",
+      "stationCode": "126",
+      "aliases": [
+        "Metropark Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:83",
+      "name": "Metuchen",
+      "title": "Metuchen Station",
+      "stationCode": "134",
+      "aliases": [
+        "Metuchen Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:84",
+      "name": "Middletown",
+      "title": "Middletown New Jersey Station",
+      "stationCode": "254",
+      "aliases": [
+        "Middletown New Jersey Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:85",
+      "name": "Middletown, NY",
+      "title": "Middletown New York Station",
+      "stationCode": "795",
+      "aliases": [
+        "Middletown New York Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:86",
+      "name": "Millburn",
+      "title": "Millburn Station",
+      "stationCode": "534",
+      "aliases": [
+        "Millburn Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:87",
+      "name": "Millington",
+      "title": "Millington Station",
+      "stationCode": "956",
+      "aliases": [
+        "Millington Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:89",
+      "name": "Montclair Heights",
+      "title": "Montclair Heights Station",
+      "stationCode": "832",
+      "aliases": [
+        "Montclair Heights Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:9",
+      "name": "Atlantic City Terminal",
+      "title": "Atlantic City Rail Terminal",
+      "stationCode": "198",
+      "aliases": [
+        "Atlantic City Rail Terminal"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:90",
+      "name": "Montclair State University",
+      "title": "Montclair State University Station",
+      "stationCode": "834",
+      "aliases": [
+        "Montclair State University Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:91",
+      "name": "Montvale",
+      "title": "Montvale Station",
+      "stationCode": "448",
+      "aliases": [
+        "Montvale Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:92",
+      "name": "Morris Plains",
+      "title": "Morris Plains Station",
+      "stationCode": "560",
+      "aliases": [
+        "Morris Plains Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:93",
+      "name": "Morristown",
+      "title": "Morristown Station",
+      "stationCode": "558",
+      "aliases": [
+        "Morristown Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:94",
+      "name": "Mount Arlington",
+      "title": "Mount Arlington Station",
+      "stationCode": "874",
+      "aliases": [
+        "Mount Arlington Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:95",
+      "name": "Mount Olive",
+      "title": "Mount Olive Station",
+      "stationCode": "880",
+      "aliases": [
+        "Mount Olive Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:96",
+      "name": "Mount Tabor",
+      "title": "Mount Tabor Station",
+      "stationCode": "562",
+      "aliases": [
+        "Mount Tabor Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:97",
+      "name": "Mountain Ave",
+      "title": "Mountain Avenue Station",
+      "stationCode": "830",
+      "aliases": [
+        "Mountain Avenue Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    },
+    {
+      "id": "njt-rail:98",
+      "name": "Mountain Lakes",
+      "title": "Mountain Lakes Station",
+      "stationCode": "858",
+      "aliases": [
+        "Mountain Lakes Station"
+      ],
+      "method": "exact normalized official name",
+      "note": null
+    },
+    {
+      "id": "njt-rail:99",
+      "name": "Mountain Sta",
+      "title": "Mountain Station",
+      "stationCode": "522",
+      "aliases": [
+        "Mountain Station"
+      ],
+      "method": "explicit official-name alias",
+      "note": null
+    }
+  ],
+  "excluded": [
+    {
+      "title": "Liberty International Airport",
+      "stationCode": null
+    },
+    {
+      "title": "Matawan Station",
+      "stationCode": null
+    },
+    {
+      "title": "Meadowlands Rail Station",
+      "stationCode": "410"
+    },
+    {
+      "title": "MetLife Stadium",
+      "stationCode": "410"
+    },
+    {
+      "title": "Monmouth Park Station",
+      "stationCode": "266"
+    },
+    {
+      "title": "MSU Station",
+      "stationCode": null
+    },
+    {
+      "title": "Mt. Olive Station",
+      "stationCode": null
+    },
+    {
+      "title": "Newark Liberty International Airport",
+      "stationCode": null
+    }
+  ]
+}

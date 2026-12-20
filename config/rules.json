@@ -1,0 +1,25 @@
+{
+  "$comment": "Transfer rules (README rules 2-3; ADR-008). requiredSec for a vehicle-to-vehicle transfer: at the SAME stop = floorSec (5 min); between DIFFERENT stops = walkSec + the rider's extra time (setting 0-15 min, default walkSlackSec), applied per search, with no 5-minute floor. Pair rules add a fixed minimum (minSec) and/or a walk minimum (walk + walkPlusSec). Feed min_transfer_time still applies. Stop ids are namespaced '<feed>:<stop_id>'.",
+  "floorSec": 300,
+  "walkSlackSec": 120,
+  "pairRules": [
+    {
+      "id": "path-33st-ny-penn",
+      "walkPlusSec": 300,
+      "bidirectional": true,
+      "reason": "PATH 33rd St <-> New York Penn Station: at least the walk + 5 minutes (ADR-008); a larger rider setting applies.",
+      "a": [
+        "path:781740",
+        "path:781742"
+      ],
+      "b": [
+        "njt-rail@NY",
+        "lirr:237",
+        "subway:128N",
+        "subway:128S",
+        "subway:A28N",
+        "subway:A28S"
+      ]
+    }
+  ]
+}

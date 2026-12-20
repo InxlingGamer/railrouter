@@ -1,0 +1,849 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #f4f5f7;
+  --bg-grid: rgba(16, 24, 40, 0.045);
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --border: rgba(16, 24, 40, 0.09);
+  --border-strong: rgba(16, 24, 40, 0.16);
+  --text: #0d1117;
+  --text-2: #4a5363;
+  --text-3: #5f6673;
+  --accent: #2448ff;
+  --accent-soft: rgba(36, 72, 255, 0.1);
+  --accent-text: #ffffff;
+  --ok: #0d7841;
+  --ok-soft: rgba(15, 138, 75, 0.1);
+  --warn: #9f5400;
+  --warn-soft: rgba(219, 120, 0, 0.12);
+  --danger: #c2262e;
+  --danger-soft: rgba(196, 38, 46, 0.1);
+  --live: #0d7841;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -8px rgba(16, 24, 40, 0.12);
+  --shadow-lg: 0 2px 6px rgba(16, 24, 40, 0.05), 0 24px 48px -16px rgba(16, 24, 40, 0.22);
+  /* Frosted Rim materials (ADR-010; values from docs/design/frosted-rim-prototype.html) */
+  --glass: rgba(203, 212, 228, 0.55);
+  --glass-open: rgba(190, 204, 252, 0.72);
+  --glass-solid: #dde3ed;
+  --glass-open-solid: #cdd7fb;
+  --chrome: rgba(244, 245, 247, 0.72);
+  --sheen: rgba(255, 255, 255, 0.85);
+  --hi: #ffffff;
+  --edge: rgba(16, 24, 40, 0.08);
+  --rim: #ffffff;
+  --inner-edge: rgba(16, 24, 40, 0.07);
+  --inner-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-rim: 0 1px 2px rgba(16, 24, 40, 0.05), 0 10px 28px -12px rgba(16, 24, 40, 0.2);
+  --shadow-lift: 0 2px 6px rgba(16, 24, 40, 0.06), 0 22px 44px -18px rgba(16, 24, 40, 0.3);
+  --sf: #fbfcfd;
+  --sf-sheen: #ffffff;
+  --sf-edge: rgba(16, 24, 40, 0.1);
+  --sf-press: #eef1f5;
+  --sf-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 6px -2px rgba(16, 24, 40, 0.08);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .43 0 0 0 0 .5 0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Theme-independent */
+  --rim-band: 3px;
+  --rim-radius: 22px;
+  --blur-rim: 14px;
+  /* Springs as linear() (prototype simulation: snappy k=380 c=30, smooth k=240 c=32); fallback below */
+  --dur-snappy: 480ms;
+  --ease-snappy: linear(0, 0.0337, 0.1106, 0.212, 0.3237, 0.4361, 0.5425, 0.639, 0.7234, 0.795, 0.8541, 0.9016, 0.9386, 0.9667, 0.9872, 1.0015, 1.0109, 1.0165, 1.0193, 1.0201, 1.0195, 1.018, 1.0159, 1.0137, 1.0114, 1.0093, 1.0073, 1.0056, 1.0042, 1.003, 1.002, 1.0013, 1.0007, 1.0003, 1, 0.9998, 1);
+  --dur-smooth: 647ms;
+  --ease-smooth: linear(0, 0.0368, 0.1165, 0.2147, 0.317, 0.4066, 0.4974, 0.5781, 0.6484, 0.7086, 0.7553, 0.7987, 0.835, 0.865, 0.8877, 0.9085, 0.9255, 0.9394, 0.9507, 0.9592, 0.9669, 0.9732, 0.9783, 0.982, 0.9855, 0.9882, 0.9905, 0.9923, 0.9936, 0.9948, 0.9958, 0.9966, 0.9972, 0.9977, 0.9982, 0.9985, 1);
+  --dur-press: 120ms;
+  --dur-fade: 160ms;
+  --stagger: 45ms;
+  color-scheme: light;
+}
+
+/* Browsers without linear(): cubic-bezier springs (ADR-010). */
+@supports not (transition-timing-function: linear(0, 1)) {
+  :root {
+    --dur-snappy: 420ms;
+    --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+    --dur-smooth: 480ms;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0c10;
+  --bg-grid: rgba(255, 255, 255, 0.035);
+  --surface: #12151b;
+  --surface-2: #181c23;
+  --surface-glass: rgba(20, 23, 30, 0.86);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #eef1f6;
+  --text-2: #aab2c0;
+  --text-3: #949cab;
+  --accent: #7a94ff;
+  --accent-soft: rgba(122, 148, 255, 0.16);
+  --accent-text: #0a0c10;
+  --ok: #3ccf86;
+  --ok-soft: rgba(60, 207, 134, 0.14);
+  --warn: #ffb547;
+  --warn-soft: rgba(255, 181, 71, 0.14);
+  --danger: #ff6b70;
+  --danger-soft: rgba(255, 107, 112, 0.14);
+  --live: #3ccf86;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  --glass: rgba(150, 165, 195, 0.13);
+  --glass-open: rgba(122, 148, 255, 0.24);
+  --glass-solid: #1c2027;
+  --glass-open-solid: #252d49;
+  --chrome: rgba(10, 12, 16, 0.66);
+  --sheen: rgba(255, 255, 255, 0.1);
+  --hi: rgba(255, 255, 255, 0.14);
+  --edge: rgba(255, 255, 255, 0.06);
+  --rim: rgba(255, 255, 255, 0.4);
+  --inner-edge: rgba(255, 255, 255, 0.06);
+  --inner-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-rim: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -16px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.45), 0 26px 50px -18px rgba(0, 0, 0, 0.85);
+  --sf: #1b1f28;
+  --sf-sheen: rgba(255, 255, 255, 0.05);
+  --sf-edge: rgba(255, 255, 255, 0.09);
+  --sf-press: #232834;
+  --sf-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .82 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-glass: var(--surface-glass);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-ink-2: var(--text-2);
+  --color-ink-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-live: var(--live);
+  --shadow-card: var(--shadow);
+  --shadow-float: var(--shadow-lg);
+  --color-sf: var(--sf);
+  --color-sf-press: var(--sf-press);
+  --color-glass-open: var(--glass-open);
+  --shadow-sf: var(--sf-shadow);
+  --shadow-raised: var(--shadow-lift);
+  --ease-spring: var(--ease-snappy);
+  --ease-spring-smooth: var(--ease-smooth);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* faint transit-map grid */
+  background-image:
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Live dot: steady (ADR-010 #5). A feed refresh plays one .rr-ping ring on it. */
+.live-dot {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==== Frosted Rim materials and motion (ADR-010) ====
+   In the components layer, so Tailwind utilities on the same element (radius, padding, colour) win. */
+@layer components {
+  /* Static rim: glass composited over --bg is visually equivalent here, without iOS blur
+     recompositing every card on each accordion frame. Grain, sheen and highlights stay. */
+  .rr-rim {
+    position: relative;
+    isolation: isolate;
+    padding: var(--rim-band);
+    border-radius: var(--rim-radius);
+    background-color: var(--glass-solid);
+    background-image: var(--grain), linear-gradient(180deg, var(--sheen), rgba(255, 255, 255, 0) 45%);
+    box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge), var(--shadow-rim);
+    transition:
+      transform var(--dur-snappy) var(--ease-snappy),
+      background-color 320ms ease;
+  }
+  /* The light-catching 1 px rim. */
+  .rr-rim::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(155deg, var(--rim), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, var(--rim));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0.8;
+  }
+  /* The accent ring of a selected card; fades in. */
+  .rr-rim::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 4;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 30%, transparent) 55%, color-mix(in srgb, var(--accent) 65%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+  .rr-rim-inner {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border-radius: calc(var(--rim-radius) - var(--rim-band));
+    box-shadow: inset 0 0 0 1px var(--inner-edge), var(--inner-shadow);
+  }
+  /* Selected (open result card, card on the map): accent band and ring, halo, 2 px lift. */
+  .rr-rim.is-selected {
+    background-color: var(--glass-open-solid);
+    transform: translateY(-2px);
+  }
+  .rr-rim.is-selected::after {
+    opacity: 1;
+  }
+  /* Accent band only (journey Now card, journey bar). */
+  .rr-rim.is-accent {
+    background-color: var(--glass-open-solid);
+  }
+
+  /* Solid frost: opaque, grained, bright top edge. Buttons and chips; no transparency, no blur. */
+  .rr-sfrost {
+    background-color: var(--sf);
+    background-image: var(--grain), linear-gradient(180deg, var(--sf-sheen), rgba(255, 255, 255, 0) 55%);
+    box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--sf-edge), var(--sf-shadow);
+    transition:
+      transform var(--dur-press) ease,
+      background-color var(--dur-fade) ease,
+      color var(--dur-fade) ease;
+  }
+  .rr-sfrost:where(button, a):active:not(:disabled) {
+    background-color: var(--sf-press);
+    transform: scale(0.97);
+  }
+
+  /* Height expand/collapse: grid rows 0fr → 1fr. One child; the component sets `inert` while closed. */
+  .rr-expand {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-smooth) var(--ease-smooth);
+  }
+  .rr-expand.is-open {
+    grid-template-rows: 1fr;
+  }
+  .rr-expand > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* Staggered reveal inside an opening .rr-expand (set --i per item). Collapse has no stagger. */
+  .rr-expand .rr-rv {
+    transition:
+      opacity var(--dur-fade) ease,
+      transform var(--dur-snappy) var(--ease-snappy);
+  }
+  .rr-expand:not(.is-open) .rr-rv {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .rr-expand.is-open .rr-rv {
+    transition-duration: 260ms, var(--dur-snappy);
+    transition-delay: calc(90ms + var(--i, 0) * var(--stagger));
+  }
+  /* A timeline rail that draws downwards as its card opens. */
+  .rr-expand .rr-rail-draw {
+    transform-origin: top;
+    transition: transform var(--dur-smooth) var(--ease-smooth);
+  }
+  .rr-expand:not(.is-open) .rr-rail-draw {
+    transform: scaleY(0);
+  }
+  .rr-expand.is-open .rr-rail-draw {
+    transition-delay: calc(120ms + var(--i, 0) * var(--stagger));
+  }
+
+  /* Screen changes and list entrances. */
+  .rr-enter-fwd {
+    animation: rr-enter-fwd var(--dur-smooth) var(--ease-smooth) both;
+  }
+  .rr-enter-back {
+    animation: rr-enter-back var(--dur-smooth) var(--ease-smooth) both;
+  }
+  .rr-reveal {
+    animation: rr-reveal var(--dur-snappy) var(--ease-snappy) both;
+  }
+  /* One ring around a live dot: a child of .live-dot, remounted (keyed) when that feed refreshes. */
+  .rr-ping {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1.5px solid currentColor;
+    opacity: 0;
+    pointer-events: none;
+    animation: rr-ping 900ms ease-out 1;
+  }
+}
+
+@keyframes rr-enter-fwd {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rr-enter-back {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rr-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rr-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* No backdrop blur, or the rider asked for less transparency: solid bands and header. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rr-rim,
+  .rr-rim.is-selected,
+  .rr-rim.is-accent {
+    background-color: var(--sf);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .rr-rim,
+  .rr-rim.is-selected,
+  .rr-rim.is-accent {
+    background-color: var(--sf);
+  }
+}
+
+/* ---- C33 (search, results header, home): task-specific rules go here ---- */
+
+/* iOS 26 draws a soft blur edge under the status bar that reaches a little below the safe area
+   (seen 2026-11-06: the top of the logo tile sat inside it). Extra clearance only where
+   there is a status-bar inset; 0 on desktop. */
+:root {
+  --rr-top-clear: min(16px, env(safe-area-inset-top, 0px));
+}
+
+/* Focus and in-page scrolling keep targets clear of the status bar / Dynamic Island. */
+html {
+  scroll-padding-top: calc(12px + env(safe-area-inset-top, 0px) + var(--rr-top-clear));
+}
+
+/* Page gutters keep content clear of the notch / Dynamic Island side in landscape
+   (viewport-fit=cover draws edge to edge). */
+.rr-gutter {
+  --gutter: 1rem;
+  /* A centred container's own side margin already counts towards clearing the inset (--page-max =
+     its max width; a container that isn't centred, e.g. beside the desktop map, sets 100vw). */
+  --page-margin: max(0px, (100vw - var(--page-max, 48rem)) / 2);
+  --gutter-l: max(var(--gutter), env(safe-area-inset-left, 0px) - var(--page-margin));
+  --gutter-r: max(var(--gutter), env(safe-area-inset-right, 0px) - var(--page-margin));
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+@media (min-width: 640px) {
+  .rr-gutter {
+    --gutter: 1.5rem;
+  }
+}
+
+/* The header scrolls with the page (ADR-010 amendment 2): nothing sticky or fixed sits at
+   the top edge, so iOS Safari doesn't paint a solid status-bar strip and the page shows behind the
+   status bar / Dynamic Island, in Safari and in the installed app. The header's own
+   controls start below the safe area. */
+.rr-appbar {
+  --appbar-inset: 4px;
+  margin-left: calc(-1 * var(--gutter-l));
+  margin-right: calc(-1 * var(--gutter-r));
+  padding-left: calc(var(--gutter-l) + var(--appbar-inset));
+  padding-right: calc(var(--gutter-r) + var(--appbar-inset));
+  padding-top: calc(14px + env(safe-area-inset-top, 0px) + var(--rr-top-clear));
+  padding-bottom: 12px;
+}
+@media (min-width: 640px) {
+  .rr-appbar {
+    --appbar-inset: 0px;
+  }
+}
+
+/* Keep native focus visible on every C33 control, including the existing station actions. */
+.rr-appbar :is(a, button):focus-visible,
+.rr-search :is(button, input, select):focus-visible,
+.rr-c33-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The open search must let its solid station menus extend beyond the card. */
+.rr-search-body > * {
+  transition: overflow 0s;
+  transition-behavior: allow-discrete;
+}
+.rr-search-body.is-open > * {
+  overflow: visible;
+  transition-delay: var(--dur-smooth);
+}
+@media (min-width: 640px) {
+  .rr-search-body {
+    grid-template-rows: 1fr;
+  }
+  .rr-search-body > * {
+    overflow: visible;
+  }
+}
+
+/* Phones: [When | Search] on the first row, [date/time | options] below, so Search never wraps and
+   the three mode labels keep their width down to 320 px. ≥ 640 px: [When | · | options | Search]. */
+.rr-search-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-inline: 4px;
+}
+.rr-search-actions {
+  display: contents;
+}
+.rr-modes {
+  grid-column: 1;
+  grid-row: 1;
+}
+.rr-search-submit {
+  grid-column: 2;
+  grid-row: 1;
+}
+.rr-search-time {
+  grid-column: 1;
+  grid-row: 2;
+}
+.rr-options-button {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+/* Below 360 px the three labels need the full width: Search joins options on the second row. */
+@media (max-width: 359px) {
+  .rr-search-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .rr-modes {
+    grid-column: 1 / -1;
+  }
+  .rr-search-submit {
+    grid-column: 3;
+    grid-row: 2;
+  }
+}
+@media (min-width: 640px) {
+  .rr-search-row {
+    grid-template-columns: max-content minmax(0, 1fr) auto auto;
+    padding-inline: 8px;
+  }
+  .rr-modes button {
+    padding-inline: 12px;
+  }
+  .rr-search-time {
+    grid-column: 1 / -1;
+  }
+  .rr-options-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .rr-search-submit {
+    grid-column: 4;
+  }
+}
+
+.rr-mode-ind {
+  position: absolute;
+  inset-block: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 9px;
+  pointer-events: none;
+  transition: transform var(--dur-snappy) var(--ease-snappy);
+}
+:root[data-theme="dark"] .rr-mode-ind {
+  background-color: #2a303c;
+}
+.rr-modes:has(> button:nth-of-type(2)[aria-checked="true"]) .rr-mode-ind {
+  transform: translateX(100%);
+}
+.rr-modes:has(> button:nth-of-type(3)[aria-checked="true"]) .rr-mode-ind {
+  transform: translateX(200%);
+}
+.rr-search-submit,
+.rr-edit {
+  transition: transform var(--dur-press) var(--ease-snappy);
+}
+.rr-edit:active {
+  transform: scale(0.97);
+}
+
+.rr-station-menu {
+  transform-origin: top;
+  animation: rr-station-open 140ms var(--ease-snappy) both;
+}
+@keyframes rr-station-open {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+.rr-preview-ready {
+  animation: rr-preview-fade var(--dur-fade) ease both;
+}
+@keyframes rr-preview-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rr-refresh-ack {
+  display: inline-flex;
+  animation: rr-refresh-ack var(--dur-snappy) var(--ease-snappy);
+}
+@keyframes rr-refresh-ack {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.2); }
+}
+
+
+/* ---- Route map: MapLibre controls and station callouts in the app's own language ---- */
+.rr-map {
+  background: var(--bg);
+  font-family: var(--font-sans);
+}
+.rr-map .maplibregl-ctrl-group {
+  background-color: var(--sf);
+  background-image: var(--grain);
+  border: 1px solid var(--sf-edge);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 var(--hi), var(--sf-shadow);
+  overflow: hidden;
+}
+.rr-map .maplibregl-ctrl-group:not(:empty) {
+  box-shadow: inset 0 1px 0 var(--hi), var(--sf-shadow);
+}
+.rr-map .maplibregl-ctrl-group button {
+  width: 34px;
+  height: 34px;
+  background-color: transparent;
+}
+.rr-map .maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border);
+}
+.rr-map .maplibregl-ctrl-group button:hover {
+  background-color: var(--surface-2);
+}
+:root[data-theme="dark"] .rr-map .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(0.85);
+}
+/* Attribution and callouts are solid frost: a blur over the WebGL canvas would be re-rendered on
+   every map frame (pans, zooms, camera moves). */
+.rr-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background-color: var(--sf);
+  background-image: var(--grain);
+  border-radius: 999px;
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.rr-map .maplibregl-ctrl-attrib a {
+  color: var(--text-2);
+}
+.rr-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: var(--sf);
+  margin: 0 8px 8px 0;
+}
+:root[data-theme="dark"] .rr-map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+/* Phones pinch to zoom; keep the map surface uncluttered. */
+@media (max-width: 1023px) {
+  .rr-map .maplibregl-ctrl-top-right {
+    display: none;
+  }
+}
+
+.rr-map-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  max-width: 200px;
+  padding: 4px 9px 5px;
+  border-radius: 10px;
+  border: 1px solid var(--sf-edge);
+  background-color: var(--sf);
+  background-image: var(--grain), linear-gradient(180deg, var(--sf-sheen), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 0 1px 0 var(--hi), var(--sf-shadow);
+  color: var(--text);
+  font: 600 12px/1.25 var(--font-sans);
+  letter-spacing: -0.005em;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
+  transition: opacity 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.rr-map-label > span {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.rr-map-label:hover {
+  border-color: var(--border-strong);
+}
+.rr-map-label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rr-map-label-kicker {
+  color: var(--text-3);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rr-map-label-detail {
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+}
+.rr-map-label.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
+}
+.rr-map-label.is-dim {
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-2);
+}
+
+/* Card summary line ("Leave in 5 min · 1 transfer · …"): each item brings its own separator and
+   the row is shifted left by one separator, so the dot that would start a wrapped line is clipped
+   and no line ends in a dangling "·". Empty alt text keeps screen readers from reading the dots. */
+.rr-meta {
+  display: block;
+  overflow: hidden;
+}
+.rr-meta > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.25rem;
+  margin-left: -1.5rem;
+}
+.rr-meta > span > span::before {
+  content: "·";
+  content: "·" / "";
+  display: inline-block;
+  width: 1.5rem;
+  text-align: center;
+  color: var(--text-2);
+  font-weight: 400;
+}
+
+/* ---- C34 (cards, journey, map): task-specific rules go here ---- */
+
+@layer components {
+  .rr-card-list {
+    overflow-anchor: none;
+  }
+  /* Layout/style only: rings, focus outlines and search menus must remain unclipped.
+     These cards have no viewport-positioned descendants; pinned actions are inner-relative. */
+  .rr-card,
+  .rr-search,
+  .rr-journey .rr-rim,
+  #journey-bar,
+  [aria-labelledby="pinned-heading"] .rr-rim {
+    contain: layout style;
+  }
+  /* Cross-fade prepainted elevation layers, including the resting shadow, so the selected
+     endpoint has exactly the original lift shadow (no doubled resting shadow underneath). */
+  .rr-card {
+    box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--edge);
+  }
+  .rr-card-shadow,
+  .rr-card-shadow::before,
+  .rr-card-shadow::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .rr-card-shadow::before,
+  .rr-card-shadow::after {
+    content: "";
+    transition: opacity 320ms ease;
+  }
+  .rr-card-shadow::before {
+    box-shadow: var(--shadow-rim);
+  }
+  .rr-card-shadow::after {
+    box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-lift);
+    opacity: 0;
+  }
+  .rr-card.is-selected > .rr-card-shadow::before {
+    opacity: 0;
+  }
+  .rr-card.is-selected > .rr-card-shadow::after {
+    opacity: 1;
+  }
+  .rr-card:not(.is-open):has(.rr-card-head:active) {
+    transform: scale(0.985);
+    transition-duration: var(--dur-press);
+  }
+  .rr-card-chevron {
+    transition: transform var(--dur-snappy) var(--ease-snappy);
+  }
+  .rr-alert-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .rr-journey-primary {
+    transition: transform var(--dur-press) ease;
+  }
+  .rr-journey-primary:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .rr-journey-action:disabled svg {
+    opacity: 0.6;
+  }
+  /* Inset focus on card headers stays visible inside the clipped inner surface. */
+  .rr-card-head:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: inherit;
+  }
+  :is(.rr-card, .rr-journey, .rr-map-panel, #journey-bar, .rr-sfrost) :is(button, a):focus-visible,
+  :is(#journey-bar, .rr-sfrost):focus-visible,
+  .rr-map :is(button, a):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* The header is clipped by its inner surface; keep this after the shared control rule. */
+  .rr-card .rr-card-head:focus-visible {
+    outline-offset: -3px;
+  }
+  .rr-map .maplibregl-ctrl-group button:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Phone sheet: slides up on open; collapsing slides it down to its header (transform only, so the
+   map keeps its size and MapLibre never resizes mid-animation). The slide-in only fills backwards,
+   so after it the collapse transform applies. */
+@media (max-width: 1023px) {
+  .rr-map-panel {
+    transition: transform var(--dur-smooth) var(--ease-smooth);
+  }
+  .rr-map-panel.is-collapsed {
+    transform: translateY(calc(100% - 3.75rem - env(safe-area-inset-bottom, 0px)));
+  }
+  .rr-map-body {
+    transition: opacity var(--dur-fade) ease;
+  }
+  .rr-map-panel.is-collapsed .rr-map-body {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rr-sheet-in {
+    animation: rr-sheet-in var(--dur-smooth) var(--ease-smooth) backwards;
+  }
+}
+@keyframes rr-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* Ride pills in the sheet header: when they don't fit, the row fades out over its last 24 px
+   (inside its own lane, so the fade never reaches the buttons). */
+.rr-pill-lane[data-fit="fade"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+.rr-pill-lane[data-fit="none"] > * {
+  visibility: hidden;
+}

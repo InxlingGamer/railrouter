@@ -1,0 +1,4954 @@
+{
+  "documents": [
+    {
+      "id": "guide:R0070",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0070-NorthEastCorridor-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:04:56.785Z",
+      "sha256": "7e7eb78de2aaadd370b044031f32c750d0fe839779714b319ce51aaf9fe85b64",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": null,
+      "airportAccessFee": 8.5
+    },
+    {
+      "id": "guide:R0080",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0080-NJCoastLine-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:05:08.890Z",
+      "sha256": "853b59f13d3bad03ef86459e7daf08e3ed17cd8849c1488842ec166372131e8a",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": null,
+      "airportAccessFee": 8.5
+    },
+    {
+      "id": "guide:R0030",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0030-MontclairBoonton-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:04:39.962Z",
+      "sha256": "a01b0e069586c503d98d76229f805ab0ca554d0ef568aef47d2f0dcd91c9bab6",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": "Newark column is Newark Broad Street; that endpoint is blank in Morris & Essex row.",
+      "airportAccessFee": null
+    },
+    {
+      "id": "guide:R0040",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0040-MorrisEssex-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:04:49.070Z",
+      "sha256": "96b9847b94b4f1149a92bebdf8e97c209d7e283e60c06815540666a313b68ff4",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": "Newark column is Newark Broad Street; that endpoint is blank in Morris & Essex row.",
+      "airportAccessFee": null
+    },
+    {
+      "id": "guide:R0060",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0060-Raritan%20Valley-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:05:25.129Z",
+      "sha256": "627a3526a8f5574a9dcbc92dbb253f945787a72c8dc72e71eac2625e74cb2552",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": null,
+      "airportAccessFee": null
+    },
+    {
+      "id": "guide:R0010",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0010-Pascack%20Valley-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:05:16.989Z",
+      "sha256": "95e36632d992bf51069606d28a2ade03902aed4f3dd3b67c9fd769eff22d9067",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": null,
+      "airportAccessFee": null
+    },
+    {
+      "id": "guide:R0020",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0020-MainBergen-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:04:31.803Z",
+      "sha256": "4fd89bb6f8cccd67b9697011334701d01caf217940300e0b5e8dbb56b07cb458",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": null,
+      "airportAccessFee": null
+    },
+    {
+      "id": "guide:R0090",
+      "url": "https://content.njtransit.com/sites/default/files/marketing/website/pdf/RiderGuides/R0090-Atlantic%20City-Rider%20Guide.pdf",
+      "page": 2,
+      "effectiveFrom": "2026-07-01",
+      "dateText": "Fares Effective July 1, 2026.",
+      "retrievedAt": "2026-10-12T06:04:20.808Z",
+      "sha256": "9698e80fa57195cf72101f26ea76851031e98b784c9f610363e95257c2a92a9d",
+      "direction": "listed station to column terminal only; no reverse inferred",
+      "terminalNote": null,
+      "airportAccessFee": null
+    }
+  ],
+  "quotes": [
+    {
+      "from": "njt-rail:109",
+      "to": "njt-rail:112",
+      "cents": 630,
+      "source": "guide:R0070",
+      "label": "New York Penn Station",
+      "row": 1,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:109",
+      "to": "njt-rail:63",
+      "cents": 630,
+      "source": "guide:R0070",
+      "label": "New York Penn Station",
+      "row": 1,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:109",
+      "to": "njt-rail:110",
+      "cents": 1750,
+      "source": "guide:R0070",
+      "label": "New York Penn Station",
+      "row": 1,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:145",
+      "to": "njt-rail:109",
+      "cents": 505,
+      "source": "guide:R0070",
+      "label": "Secaucus",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:145",
+      "to": "njt-rail:112",
+      "cents": 505,
+      "source": "guide:R0070",
+      "label": "Secaucus",
+      "row": 2,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:145",
+      "to": "njt-rail:63",
+      "cents": 505,
+      "source": "guide:R0070",
+      "label": "Secaucus",
+      "row": 2,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:145",
+      "to": "njt-rail:110",
+      "cents": 1750,
+      "source": "guide:R0070",
+      "label": "Secaucus",
+      "row": 2,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:112",
+      "to": "njt-rail:109",
+      "cents": 630,
+      "source": "guide:R0070",
+      "label": "Newark Penn Station",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:112",
+      "to": "njt-rail:63",
+      "cents": 420,
+      "source": "guide:R0070",
+      "label": "Newark Penn Station",
+      "row": 3,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:112",
+      "to": "njt-rail:110",
+      "cents": 1240,
+      "source": "guide:R0070",
+      "label": "Newark Penn Station",
+      "row": 3,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:110",
+      "to": "njt-rail:109",
+      "cents": 1750,
+      "source": "guide:R0070",
+      "label": "Newark Int'l Airport",
+      "row": 4,
+      "column": "NY",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:110",
+      "to": "njt-rail:112",
+      "cents": 1240,
+      "source": "guide:R0070",
+      "label": "Newark Int'l Airport",
+      "row": 4,
+      "column": "NP/HB",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:110",
+      "to": "njt-rail:63",
+      "cents": 1240,
+      "source": "guide:R0070",
+      "label": "Newark Int'l Airport",
+      "row": 4,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice). Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:114",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0070",
+      "label": "North Elizabeth",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:114",
+      "to": "njt-rail:112",
+      "cents": 365,
+      "source": "guide:R0070",
+      "label": "North Elizabeth",
+      "row": 5,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:114",
+      "to": "njt-rail:63",
+      "cents": 365,
+      "source": "guide:R0070",
+      "label": "North Elizabeth",
+      "row": 5,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:114",
+      "to": "njt-rail:110",
+      "cents": 1240,
+      "source": "guide:R0070",
+      "label": "North Elizabeth",
+      "row": 5,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:40",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0070",
+      "label": "Elizabeth",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:40",
+      "to": "njt-rail:112",
+      "cents": 365,
+      "source": "guide:R0070",
+      "label": "Elizabeth",
+      "row": 5,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:40",
+      "to": "njt-rail:63",
+      "cents": 365,
+      "source": "guide:R0070",
+      "label": "Elizabeth",
+      "row": 5,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:40",
+      "to": "njt-rail:110",
+      "cents": 1240,
+      "source": "guide:R0070",
+      "label": "Elizabeth",
+      "row": 5,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:70",
+      "to": "njt-rail:109",
+      "cents": 1030,
+      "source": "guide:R0070",
+      "label": "Linden",
+      "row": 6,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:70",
+      "to": "njt-rail:112",
+      "cents": 505,
+      "source": "guide:R0070",
+      "label": "Linden",
+      "row": 6,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:70",
+      "to": "njt-rail:63",
+      "cents": 505,
+      "source": "guide:R0070",
+      "label": "Linden",
+      "row": 6,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:70",
+      "to": "njt-rail:110",
+      "cents": 1380,
+      "source": "guide:R0070",
+      "label": "Linden",
+      "row": 6,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:134",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0070",
+      "label": "Rahway",
+      "row": 7,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:134",
+      "to": "njt-rail:112",
+      "cents": 605,
+      "source": "guide:R0070",
+      "label": "Rahway",
+      "row": 7,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:134",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0070",
+      "label": "Rahway",
+      "row": 7,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:134",
+      "to": "njt-rail:110",
+      "cents": 1480,
+      "source": "guide:R0070",
+      "label": "Rahway",
+      "row": 7,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:82",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0070",
+      "label": "Metropark",
+      "row": 8,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:82",
+      "to": "njt-rail:112",
+      "cents": 785,
+      "source": "guide:R0070",
+      "label": "Metropark",
+      "row": 8,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:82",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0070",
+      "label": "Metropark",
+      "row": 8,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:82",
+      "to": "njt-rail:110",
+      "cents": 1660,
+      "source": "guide:R0070",
+      "label": "Metropark",
+      "row": 8,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:83",
+      "to": "njt-rail:109",
+      "cents": 1430,
+      "source": "guide:R0070",
+      "label": "Metuchen",
+      "row": 9,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:83",
+      "to": "njt-rail:112",
+      "cents": 910,
+      "source": "guide:R0070",
+      "label": "Metuchen",
+      "row": 9,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:83",
+      "to": "njt-rail:63",
+      "cents": 910,
+      "source": "guide:R0070",
+      "label": "Metuchen",
+      "row": 9,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:83",
+      "to": "njt-rail:110",
+      "cents": 1785,
+      "source": "guide:R0070",
+      "label": "Metuchen",
+      "row": 9,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:37",
+      "to": "njt-rail:109",
+      "cents": 1610,
+      "source": "guide:R0070",
+      "label": "Edison",
+      "row": 10,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:37",
+      "to": "njt-rail:112",
+      "cents": 1095,
+      "source": "guide:R0070",
+      "label": "Edison",
+      "row": 10,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:37",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0070",
+      "label": "Edison",
+      "row": 10,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:37",
+      "to": "njt-rail:110",
+      "cents": 1970,
+      "source": "guide:R0070",
+      "label": "Edison",
+      "row": 10,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:106",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0070",
+      "label": "New Brunswick",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:106",
+      "to": "njt-rail:112",
+      "cents": 1180,
+      "source": "guide:R0070",
+      "label": "New Brunswick",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:106",
+      "to": "njt-rail:63",
+      "cents": 1180,
+      "source": "guide:R0070",
+      "label": "New Brunswick",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:106",
+      "to": "njt-rail:110",
+      "cents": 2055,
+      "source": "guide:R0070",
+      "label": "New Brunswick",
+      "row": 11,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:65",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0070",
+      "label": "Jersey Ave",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:65",
+      "to": "njt-rail:112",
+      "cents": 1180,
+      "source": "guide:R0070",
+      "label": "Jersey Ave",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:65",
+      "to": "njt-rail:63",
+      "cents": 1180,
+      "source": "guide:R0070",
+      "label": "Jersey Ave",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:65",
+      "to": "njt-rail:110",
+      "cents": 2055,
+      "source": "guide:R0070",
+      "label": "Jersey Ave",
+      "row": 11,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:132",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0070",
+      "label": "Princeton Junction",
+      "row": 12,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:132",
+      "to": "njt-rail:112",
+      "cents": 1430,
+      "source": "guide:R0070",
+      "label": "Princeton Junction",
+      "row": 12,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:132",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0070",
+      "label": "Princeton Junction",
+      "row": 12,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:132",
+      "to": "njt-rail:110",
+      "cents": 2305,
+      "source": "guide:R0070",
+      "label": "Princeton Junction",
+      "row": 12,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:131",
+      "to": "njt-rail:109",
+      "cents": 2160,
+      "source": "guide:R0070",
+      "label": "Princeton",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:131",
+      "to": "njt-rail:112",
+      "cents": 1640,
+      "source": "guide:R0070",
+      "label": "Princeton",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:131",
+      "to": "njt-rail:63",
+      "cents": 1640,
+      "source": "guide:R0070",
+      "label": "Princeton",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:131",
+      "to": "njt-rail:110",
+      "cents": 2515,
+      "source": "guide:R0070",
+      "label": "Princeton",
+      "row": 13,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:55",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0070",
+      "label": "Hamilton",
+      "row": 14,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:55",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0070",
+      "label": "Hamilton",
+      "row": 14,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:55",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0070",
+      "label": "Hamilton",
+      "row": 14,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:55",
+      "to": "njt-rail:110",
+      "cents": 2335,
+      "source": "guide:R0070",
+      "label": "Hamilton",
+      "row": 14,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:158",
+      "to": "njt-rail:109",
+      "cents": 2035,
+      "source": "guide:R0070",
+      "label": "Trenton",
+      "row": 15,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:158",
+      "to": "njt-rail:112",
+      "cents": 1515,
+      "source": "guide:R0070",
+      "label": "Trenton",
+      "row": 15,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:158",
+      "to": "njt-rail:63",
+      "cents": 1515,
+      "source": "guide:R0070",
+      "label": "Trenton",
+      "row": 15,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:158",
+      "to": "njt-rail:110",
+      "cents": 2390,
+      "source": "guide:R0070",
+      "label": "Trenton",
+      "row": 15,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:10",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0080",
+      "label": "Avenel",
+      "row": 1,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:10",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0080",
+      "label": "Avenel",
+      "row": 1,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:10",
+      "to": "njt-rail:112",
+      "cents": 660,
+      "source": "guide:R0080",
+      "label": "Avenel",
+      "row": 1,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:10",
+      "to": "njt-rail:110",
+      "cents": 1535,
+      "source": "guide:R0080",
+      "label": "Avenel",
+      "row": 1,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:174",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0080",
+      "label": "Woodbridge",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:174",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0080",
+      "label": "Woodbridge",
+      "row": 2,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:174",
+      "to": "njt-rail:112",
+      "cents": 785,
+      "source": "guide:R0080",
+      "label": "Woodbridge",
+      "row": 2,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:174",
+      "to": "njt-rail:110",
+      "cents": 1660,
+      "source": "guide:R0080",
+      "label": "Woodbridge",
+      "row": 2,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:125",
+      "to": "njt-rail:109",
+      "cents": 1485,
+      "source": "guide:R0080",
+      "label": "Perth Amboy",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:125",
+      "to": "njt-rail:63",
+      "cents": 970,
+      "source": "guide:R0080",
+      "label": "Perth Amboy",
+      "row": 3,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:125",
+      "to": "njt-rail:112",
+      "cents": 970,
+      "source": "guide:R0080",
+      "label": "Perth Amboy",
+      "row": 3,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:125",
+      "to": "njt-rail:110",
+      "cents": 1845,
+      "source": "guide:R0080",
+      "label": "Perth Amboy",
+      "row": 3,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:149",
+      "to": "njt-rail:109",
+      "cents": 1610,
+      "source": "guide:R0080",
+      "label": "South Amboy",
+      "row": 4,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:149",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0080",
+      "label": "South Amboy",
+      "row": 4,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:149",
+      "to": "njt-rail:112",
+      "cents": 1095,
+      "source": "guide:R0080",
+      "label": "South Amboy",
+      "row": 4,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:149",
+      "to": "njt-rail:110",
+      "cents": 1970,
+      "source": "guide:R0080",
+      "label": "South Amboy",
+      "row": 4,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:1",
+      "to": "njt-rail:109",
+      "cents": 1795,
+      "source": "guide:R0080",
+      "label": "Aberdeen-Matawan",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:1",
+      "to": "njt-rail:63",
+      "cents": 1275,
+      "source": "guide:R0080",
+      "label": "Aberdeen-Matawan",
+      "row": 5,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:1",
+      "to": "njt-rail:112",
+      "cents": 1275,
+      "source": "guide:R0080",
+      "label": "Aberdeen-Matawan",
+      "row": 5,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:1",
+      "to": "njt-rail:110",
+      "cents": 2150,
+      "source": "guide:R0080",
+      "label": "Aberdeen-Matawan",
+      "row": 5,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:59",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0080",
+      "label": "Hazlet",
+      "row": 6,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:59",
+      "to": "njt-rail:63",
+      "cents": 1305,
+      "source": "guide:R0080",
+      "label": "Hazlet",
+      "row": 6,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:59",
+      "to": "njt-rail:112",
+      "cents": 1305,
+      "source": "guide:R0080",
+      "label": "Hazlet",
+      "row": 6,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:59",
+      "to": "njt-rail:110",
+      "cents": 2180,
+      "source": "guide:R0080",
+      "label": "Hazlet",
+      "row": 6,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:84",
+      "to": "njt-rail:109",
+      "cents": 1850,
+      "source": "guide:R0080",
+      "label": "Middletown",
+      "row": 7,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:84",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0080",
+      "label": "Middletown",
+      "row": 7,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:84",
+      "to": "njt-rail:112",
+      "cents": 1335,
+      "source": "guide:R0080",
+      "label": "Middletown",
+      "row": 7,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:84",
+      "to": "njt-rail:110",
+      "cents": 2210,
+      "source": "guide:R0080",
+      "label": "Middletown",
+      "row": 7,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:138",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0080",
+      "label": "Red Bank",
+      "row": 8,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:138",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0080",
+      "label": "Red Bank",
+      "row": 8,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:138",
+      "to": "njt-rail:112",
+      "cents": 1430,
+      "source": "guide:R0080",
+      "label": "Red Bank",
+      "row": 8,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:138",
+      "to": "njt-rail:110",
+      "cents": 2305,
+      "source": "guide:R0080",
+      "label": "Red Bank",
+      "row": 8,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:73",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0080",
+      "label": "Little Silver",
+      "row": 9,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:73",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0080",
+      "label": "Little Silver",
+      "row": 9,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:73",
+      "to": "njt-rail:112",
+      "cents": 1430,
+      "source": "guide:R0080",
+      "label": "Little Silver",
+      "row": 9,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:73",
+      "to": "njt-rail:110",
+      "cents": 2305,
+      "source": "guide:R0080",
+      "label": "Little Silver",
+      "row": 9,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:74",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0080",
+      "label": "Long Branch",
+      "row": 10,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:74",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Long Branch",
+      "row": 10,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:74",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Long Branch",
+      "row": 10,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:74",
+      "to": "njt-rail:110",
+      "cents": 2335,
+      "source": "guide:R0080",
+      "label": "Long Branch",
+      "row": 10,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:39",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0080",
+      "label": "Elberon",
+      "row": 10,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:39",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Elberon",
+      "row": 10,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:39",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Elberon",
+      "row": 10,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:39",
+      "to": "njt-rail:110",
+      "cents": 2335,
+      "source": "guide:R0080",
+      "label": "Elberon",
+      "row": 10,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:4",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0080",
+      "label": "Allenhurst",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:4",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Allenhurst",
+      "row": 11,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:4",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Allenhurst",
+      "row": 11,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:4",
+      "to": "njt-rail:110",
+      "cents": 2335,
+      "source": "guide:R0080",
+      "label": "Allenhurst",
+      "row": 11,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:7",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0080",
+      "label": "Asbury Park",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:7",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Asbury Park",
+      "row": 11,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:7",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Asbury Park",
+      "row": 11,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:7",
+      "to": "njt-rail:110",
+      "cents": 2335,
+      "source": "guide:R0080",
+      "label": "Asbury Park",
+      "row": 11,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:22",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0080",
+      "label": "Bradley Beach",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:22",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Bradley Beach",
+      "row": 11,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:22",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0080",
+      "label": "Bradley Beach",
+      "row": 11,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:22",
+      "to": "njt-rail:110",
+      "cents": 2335,
+      "source": "guide:R0080",
+      "label": "Bradley Beach",
+      "row": 11,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:16",
+      "to": "njt-rail:109",
+      "cents": 2035,
+      "source": "guide:R0080",
+      "label": "Belmar",
+      "row": 12,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:16",
+      "to": "njt-rail:63",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Belmar",
+      "row": 12,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:16",
+      "to": "njt-rail:112",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Belmar",
+      "row": 12,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:16",
+      "to": "njt-rail:110",
+      "cents": 2390,
+      "source": "guide:R0080",
+      "label": "Belmar",
+      "row": 12,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:151",
+      "to": "njt-rail:109",
+      "cents": 2035,
+      "source": "guide:R0080",
+      "label": "Spring Lake",
+      "row": 12,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:151",
+      "to": "njt-rail:63",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Spring Lake",
+      "row": 12,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:151",
+      "to": "njt-rail:112",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Spring Lake",
+      "row": 12,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:151",
+      "to": "njt-rail:110",
+      "cents": 2390,
+      "source": "guide:R0080",
+      "label": "Spring Lake",
+      "row": 12,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:79",
+      "to": "njt-rail:109",
+      "cents": 2035,
+      "source": "guide:R0080",
+      "label": "Manasquan",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:79",
+      "to": "njt-rail:63",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Manasquan",
+      "row": 13,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:79",
+      "to": "njt-rail:112",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Manasquan",
+      "row": 13,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:79",
+      "to": "njt-rail:110",
+      "cents": 2390,
+      "source": "guide:R0080",
+      "label": "Manasquan",
+      "row": 13,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:129",
+      "to": "njt-rail:109",
+      "cents": 2035,
+      "source": "guide:R0080",
+      "label": "Point Pleasant",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:129",
+      "to": "njt-rail:63",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Point Pleasant",
+      "row": 13,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:129",
+      "to": "njt-rail:112",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Point Pleasant",
+      "row": 13,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:129",
+      "to": "njt-rail:110",
+      "cents": 2390,
+      "source": "guide:R0080",
+      "label": "Point Pleasant",
+      "row": 13,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:14",
+      "to": "njt-rail:109",
+      "cents": 2035,
+      "source": "guide:R0080",
+      "label": "Bay Head",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:14",
+      "to": "njt-rail:63",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Bay Head",
+      "row": 13,
+      "column": "HB/NP",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:14",
+      "to": "njt-rail:112",
+      "cents": 1515,
+      "source": "guide:R0080",
+      "label": "Bay Head",
+      "row": 13,
+      "column": "HB/NP",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:14",
+      "to": "njt-rail:110",
+      "cents": 2390,
+      "source": "guide:R0080",
+      "label": "Bay Head",
+      "row": 13,
+      "column": "NA",
+      "condition": "Airport fare includes the printed $8.50 station access fee; do not add that fee again."
+    },
+    {
+      "from": "njt-rail:166",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0030",
+      "label": "Watsessing",
+      "row": 1,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:166",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0030",
+      "label": "Watsessing",
+      "row": 1,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:166",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Watsessing",
+      "row": 1,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:19",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0030",
+      "label": "Bloomfield",
+      "row": 1,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:19",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0030",
+      "label": "Bloomfield",
+      "row": 1,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:19",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Bloomfield",
+      "row": 1,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:50",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0030",
+      "label": "Glen Ridge",
+      "row": 1,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:50",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0030",
+      "label": "Glen Ridge",
+      "row": 1,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:50",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Glen Ridge",
+      "row": 1,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:15",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0030",
+      "label": "Bay Street",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:15",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0030",
+      "label": "Bay Street",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:15",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Bay Street",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:163",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0030",
+      "label": "Walnut Street",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:163",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0030",
+      "label": "Walnut Street",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:163",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Walnut Street",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:165",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0030",
+      "label": "Watchung Ave",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:165",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0030",
+      "label": "Watchung Ave",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:165",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Watchung Ave",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:161",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0030",
+      "label": "Upper Montclair",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:161",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0030",
+      "label": "Upper Montclair",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:161",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0030",
+      "label": "Upper Montclair",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:97",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0030",
+      "label": "Mountain Ave",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:97",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0030",
+      "label": "Mountain Ave",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:97",
+      "to": "njt-rail:111",
+      "cents": 365,
+      "source": "guide:R0030",
+      "label": "Mountain Ave",
+      "row": 3,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:89",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0030",
+      "label": "Montclair Heights",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:89",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0030",
+      "label": "Montclair Heights",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:89",
+      "to": "njt-rail:111",
+      "cents": 365,
+      "source": "guide:R0030",
+      "label": "Montclair Heights",
+      "row": 3,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:90",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0030",
+      "label": "Montclair State Univ",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:90",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0030",
+      "label": "Montclair State Univ",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:90",
+      "to": "njt-rail:111",
+      "cents": 365,
+      "source": "guide:R0030",
+      "label": "Montclair State Univ",
+      "row": 3,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:72",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0030",
+      "label": "Little Falls",
+      "row": 4,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:72",
+      "to": "njt-rail:63",
+      "cents": 970,
+      "source": "guide:R0030",
+      "label": "Little Falls",
+      "row": 4,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:72",
+      "to": "njt-rail:111",
+      "cents": 505,
+      "source": "guide:R0030",
+      "label": "Little Falls",
+      "row": 4,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:167",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Wayne Rt 23",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:167",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0030",
+      "label": "Wayne Rt 23",
+      "row": 5,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:167",
+      "to": "njt-rail:111",
+      "cents": 605,
+      "source": "guide:R0030",
+      "label": "Wayne Rt 23",
+      "row": 5,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:100",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Mountain View",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:100",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0030",
+      "label": "Mountain View",
+      "row": 5,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:100",
+      "to": "njt-rail:111",
+      "cents": 605,
+      "source": "guide:R0030",
+      "label": "Mountain View",
+      "row": 5,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:69",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0030",
+      "label": "Lincoln Park",
+      "row": 6,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:69",
+      "to": "njt-rail:63",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Lincoln Park",
+      "row": 6,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:69",
+      "to": "njt-rail:111",
+      "cents": 660,
+      "source": "guide:R0030",
+      "label": "Lincoln Park",
+      "row": 6,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:157",
+      "to": "njt-rail:109",
+      "cents": 1430,
+      "source": "guide:R0030",
+      "label": "Towaco",
+      "row": 7,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:157",
+      "to": "njt-rail:63",
+      "cents": 1275,
+      "source": "guide:R0030",
+      "label": "Towaco",
+      "row": 7,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:157",
+      "to": "njt-rail:111",
+      "cents": 815,
+      "source": "guide:R0030",
+      "label": "Towaco",
+      "row": 7,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:20",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0030",
+      "label": "Boonton",
+      "row": 8,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:20",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0030",
+      "label": "Boonton",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:20",
+      "to": "njt-rail:111",
+      "cents": 1095,
+      "source": "guide:R0030",
+      "label": "Boonton",
+      "row": 8,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:98",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0030",
+      "label": "Mountain Lakes",
+      "row": 8,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:98",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0030",
+      "label": "Mountain Lakes",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:98",
+      "to": "njt-rail:111",
+      "cents": 1095,
+      "source": "guide:R0030",
+      "label": "Mountain Lakes",
+      "row": 8,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:33",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0030",
+      "label": "Denville",
+      "row": 9,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:33",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0030",
+      "label": "Denville",
+      "row": 9,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:33",
+      "to": "njt-rail:111",
+      "cents": 1120,
+      "source": "guide:R0030",
+      "label": "Denville",
+      "row": 9,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:34",
+      "to": "njt-rail:109",
+      "cents": 1850,
+      "source": "guide:R0030",
+      "label": "Dover",
+      "row": 10,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:34",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0030",
+      "label": "Dover",
+      "row": 10,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:34",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Dover",
+      "row": 10,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:94",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0030",
+      "label": "Mount Arlington",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:94",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0030",
+      "label": "Mount Arlington",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:94",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Mount Arlington",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:67",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0030",
+      "label": "Lake Hopatcong",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:67",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0030",
+      "label": "Lake Hopatcong",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:67",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Lake Hopatcong",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:103",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0030",
+      "label": "Netcong",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:103",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0030",
+      "label": "Netcong",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:103",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Netcong",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:95",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0030",
+      "label": "Mount Olive",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:95",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0030",
+      "label": "Mount Olive",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:95",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Mount Olive",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:54",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0030",
+      "label": "Hackettstown",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:54",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0030",
+      "label": "Hackettstown",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:54",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0030",
+      "label": "Hackettstown",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:111",
+      "to": "njt-rail:109",
+      "cents": 630,
+      "source": "guide:R0040",
+      "label": "Newark Broad St",
+      "row": 1,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:111",
+      "to": "njt-rail:63",
+      "cents": 420,
+      "source": "guide:R0040",
+      "label": "Newark Broad St",
+      "row": 1,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:36",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0040",
+      "label": "East Orange",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:36",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0040",
+      "label": "East Orange",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:36",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0040",
+      "label": "East Orange",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:23",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0040",
+      "label": "Brick Church",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:23",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0040",
+      "label": "Brick Church",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:23",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0040",
+      "label": "Brick Church",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:117",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0040",
+      "label": "Orange",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:117",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0040",
+      "label": "Orange",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:117",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0040",
+      "label": "Orange",
+      "row": 2,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:61",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0040",
+      "label": "Highland Avenue",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:61",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0040",
+      "label": "Highland Avenue",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:61",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0040",
+      "label": "Highland Avenue",
+      "row": 3,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:99",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0040",
+      "label": "Mountain Station",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:99",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0040",
+      "label": "Mountain Station",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:99",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0040",
+      "label": "Mountain Station",
+      "row": 3,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:150",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0040",
+      "label": "South Orange",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:150",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0040",
+      "label": "South Orange",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:150",
+      "to": "njt-rail:111",
+      "cents": 265,
+      "source": "guide:R0040",
+      "label": "South Orange",
+      "row": 3,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:80",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0040",
+      "label": "Maplewood",
+      "row": 4,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:80",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0040",
+      "label": "Maplewood",
+      "row": 4,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:80",
+      "to": "njt-rail:111",
+      "cents": 365,
+      "source": "guide:R0040",
+      "label": "Maplewood",
+      "row": 4,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:86",
+      "to": "njt-rail:109",
+      "cents": 1030,
+      "source": "guide:R0040",
+      "label": "Millburn",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:86",
+      "to": "njt-rail:63",
+      "cents": 910,
+      "source": "guide:R0040",
+      "label": "Millburn",
+      "row": 5,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:86",
+      "to": "njt-rail:111",
+      "cents": 450,
+      "source": "guide:R0040",
+      "label": "Millburn",
+      "row": 5,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:146",
+      "to": "njt-rail:109",
+      "cents": 1030,
+      "source": "guide:R0040",
+      "label": "Short Hills",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:146",
+      "to": "njt-rail:63",
+      "cents": 910,
+      "source": "guide:R0040",
+      "label": "Short Hills",
+      "row": 5,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:146",
+      "to": "njt-rail:111",
+      "cents": 450,
+      "source": "guide:R0040",
+      "label": "Short Hills",
+      "row": 5,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:155",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Summit",
+      "row": 6,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:155",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0040",
+      "label": "Summit",
+      "row": 6,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:155",
+      "to": "njt-rail:111",
+      "cents": 605,
+      "source": "guide:R0040",
+      "label": "Summit",
+      "row": 6,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:27",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0040",
+      "label": "Chatham",
+      "row": 7,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:27",
+      "to": "njt-rail:63",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Chatham",
+      "row": 7,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:27",
+      "to": "njt-rail:111",
+      "cents": 660,
+      "source": "guide:R0040",
+      "label": "Chatham",
+      "row": 7,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:77",
+      "to": "njt-rail:109",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Madison",
+      "row": 8,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:77",
+      "to": "njt-rail:63",
+      "cents": 1275,
+      "source": "guide:R0040",
+      "label": "Madison",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:77",
+      "to": "njt-rail:111",
+      "cents": 815,
+      "source": "guide:R0040",
+      "label": "Madison",
+      "row": 8,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:30",
+      "to": "njt-rail:109",
+      "cents": 1485,
+      "source": "guide:R0040",
+      "label": "Convent Station",
+      "row": 9,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:30",
+      "to": "njt-rail:63",
+      "cents": 1305,
+      "source": "guide:R0040",
+      "label": "Convent Station",
+      "row": 9,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:30",
+      "to": "njt-rail:111",
+      "cents": 910,
+      "source": "guide:R0040",
+      "label": "Convent Station",
+      "row": 9,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:93",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0040",
+      "label": "Morristown",
+      "row": 10,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:93",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0040",
+      "label": "Morristown",
+      "row": 10,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:93",
+      "to": "njt-rail:111",
+      "cents": 1095,
+      "source": "guide:R0040",
+      "label": "Morristown",
+      "row": 10,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:92",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0040",
+      "label": "Morris Plains",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:92",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Morris Plains",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:92",
+      "to": "njt-rail:111",
+      "cents": 1120,
+      "source": "guide:R0040",
+      "label": "Morris Plains",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:96",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0040",
+      "label": "Mount Tabor",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:96",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Mount Tabor",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:96",
+      "to": "njt-rail:111",
+      "cents": 1120,
+      "source": "guide:R0040",
+      "label": "Mount Tabor",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:33",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0040",
+      "label": "Denville",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:33",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Denville",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:33",
+      "to": "njt-rail:111",
+      "cents": 1120,
+      "source": "guide:R0040",
+      "label": "Denville",
+      "row": 11,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:34",
+      "to": "njt-rail:109",
+      "cents": 1850,
+      "source": "guide:R0040",
+      "label": "Dover",
+      "row": 12,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:34",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Dover",
+      "row": 12,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:34",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Dover",
+      "row": 12,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:94",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Mount Arlington",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:94",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Mount Arlington",
+      "row": 13,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:94",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Mount Arlington",
+      "row": 13,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:67",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Lake Hopatcong",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:67",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Lake Hopatcong",
+      "row": 13,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:67",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Lake Hopatcong",
+      "row": 13,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:103",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Netcong",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:103",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Netcong",
+      "row": 13,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:103",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Netcong",
+      "row": 13,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:95",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Mount Olive",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:95",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Mount Olive",
+      "row": 13,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:95",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Mount Olive",
+      "row": 13,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:54",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Hackettstown",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:54",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Hackettstown",
+      "row": 13,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:54",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Hackettstown",
+      "row": 13,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:108",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "New Providence",
+      "row": 14,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:108",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0040",
+      "label": "New Providence",
+      "row": 14,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:108",
+      "to": "njt-rail:111",
+      "cents": 605,
+      "source": "guide:R0040",
+      "label": "New Providence",
+      "row": 14,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:101",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0040",
+      "label": "Murray Hill",
+      "row": 15,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:101",
+      "to": "njt-rail:63",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Murray Hill",
+      "row": 15,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:101",
+      "to": "njt-rail:111",
+      "cents": 660,
+      "source": "guide:R0040",
+      "label": "Murray Hill",
+      "row": 15,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:17",
+      "to": "njt-rail:109",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Berkeley Heights",
+      "row": 16,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:17",
+      "to": "njt-rail:63",
+      "cents": 1275,
+      "source": "guide:R0040",
+      "label": "Berkeley Heights",
+      "row": 16,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:17",
+      "to": "njt-rail:111",
+      "cents": 815,
+      "source": "guide:R0040",
+      "label": "Berkeley Heights",
+      "row": 16,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:48",
+      "to": "njt-rail:109",
+      "cents": 1485,
+      "source": "guide:R0040",
+      "label": "Gillette",
+      "row": 17,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:48",
+      "to": "njt-rail:63",
+      "cents": 1305,
+      "source": "guide:R0040",
+      "label": "Gillette",
+      "row": 17,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:48",
+      "to": "njt-rail:111",
+      "cents": 910,
+      "source": "guide:R0040",
+      "label": "Gillette",
+      "row": 17,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:153",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0040",
+      "label": "Stirling",
+      "row": 18,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:153",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0040",
+      "label": "Stirling",
+      "row": 18,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:153",
+      "to": "njt-rail:111",
+      "cents": 1095,
+      "source": "guide:R0040",
+      "label": "Stirling",
+      "row": 18,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:87",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0040",
+      "label": "Millington",
+      "row": 18,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:87",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0040",
+      "label": "Millington",
+      "row": 18,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:87",
+      "to": "njt-rail:111",
+      "cents": 1095,
+      "source": "guide:R0040",
+      "label": "Millington",
+      "row": 18,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:76",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0040",
+      "label": "Lyons",
+      "row": 18,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:76",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0040",
+      "label": "Lyons",
+      "row": 18,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:76",
+      "to": "njt-rail:111",
+      "cents": 1095,
+      "source": "guide:R0040",
+      "label": "Lyons",
+      "row": 18,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:13",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0040",
+      "label": "Basking Ridge",
+      "row": 19,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:13",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Basking Ridge",
+      "row": 19,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:13",
+      "to": "njt-rail:111",
+      "cents": 1120,
+      "source": "guide:R0040",
+      "label": "Basking Ridge",
+      "row": 19,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:18",
+      "to": "njt-rail:109",
+      "cents": 1825,
+      "source": "guide:R0040",
+      "label": "Bernardsville",
+      "row": 19,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:18",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Bernardsville",
+      "row": 19,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:18",
+      "to": "njt-rail:111",
+      "cents": 1120,
+      "source": "guide:R0040",
+      "label": "Bernardsville",
+      "row": 19,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:44",
+      "to": "njt-rail:109",
+      "cents": 1850,
+      "source": "guide:R0040",
+      "label": "Far Hills",
+      "row": 20,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:44",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0040",
+      "label": "Far Hills",
+      "row": 20,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:44",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Far Hills",
+      "row": 20,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:122",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Peapack",
+      "row": 21,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:122",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Peapack",
+      "row": 21,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:122",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Peapack",
+      "row": 21,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:49",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0040",
+      "label": "Gladstone",
+      "row": 21,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:49",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0040",
+      "label": "Gladstone",
+      "row": 21,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:49",
+      "to": "njt-rail:111",
+      "cents": 1180,
+      "source": "guide:R0040",
+      "label": "Gladstone",
+      "row": 21,
+      "column": "ND",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:160",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0060",
+      "label": "Union Station",
+      "row": 1,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:160",
+      "to": "njt-rail:112",
+      "cents": 365,
+      "source": "guide:R0060",
+      "label": "Union Station",
+      "row": 1,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:160",
+      "to": "njt-rail:63",
+      "cents": 365,
+      "source": "guide:R0060",
+      "label": "Union Station",
+      "row": 1,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:141",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0060",
+      "label": "Roselle Park",
+      "row": 2,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:141",
+      "to": "njt-rail:112",
+      "cents": 420,
+      "source": "guide:R0060",
+      "label": "Roselle Park",
+      "row": 2,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:141",
+      "to": "njt-rail:63",
+      "cents": 420,
+      "source": "guide:R0060",
+      "label": "Roselle Park",
+      "row": 2,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:31",
+      "to": "njt-rail:109",
+      "cents": 1030,
+      "source": "guide:R0060",
+      "label": "Cranford",
+      "row": 3,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:31",
+      "to": "njt-rail:112",
+      "cents": 505,
+      "source": "guide:R0060",
+      "label": "Cranford",
+      "row": 3,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:31",
+      "to": "njt-rail:63",
+      "cents": 505,
+      "source": "guide:R0060",
+      "label": "Cranford",
+      "row": 3,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:47",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0060",
+      "label": "Garwood",
+      "row": 4,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:47",
+      "to": "njt-rail:112",
+      "cents": 605,
+      "source": "guide:R0060",
+      "label": "Garwood",
+      "row": 4,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:47",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0060",
+      "label": "Garwood",
+      "row": 4,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:169",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0060",
+      "label": "Westfield",
+      "row": 4,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:169",
+      "to": "njt-rail:112",
+      "cents": 605,
+      "source": "guide:R0060",
+      "label": "Westfield",
+      "row": 4,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:169",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0060",
+      "label": "Westfield",
+      "row": 4,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:43",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0060",
+      "label": "Fanwood",
+      "row": 5,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:43",
+      "to": "njt-rail:112",
+      "cents": 660,
+      "source": "guide:R0060",
+      "label": "Fanwood",
+      "row": 5,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:43",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0060",
+      "label": "Fanwood",
+      "row": 5,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:104",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0060",
+      "label": "Netherwood",
+      "row": 6,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:104",
+      "to": "njt-rail:112",
+      "cents": 785,
+      "source": "guide:R0060",
+      "label": "Netherwood",
+      "row": 6,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:104",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0060",
+      "label": "Netherwood",
+      "row": 6,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:127",
+      "to": "njt-rail:109",
+      "cents": 1430,
+      "source": "guide:R0060",
+      "label": "Plainfield",
+      "row": 7,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:127",
+      "to": "njt-rail:112",
+      "cents": 910,
+      "source": "guide:R0060",
+      "label": "Plainfield",
+      "row": 7,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:127",
+      "to": "njt-rail:63",
+      "cents": 910,
+      "source": "guide:R0060",
+      "label": "Plainfield",
+      "row": 7,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:35",
+      "to": "njt-rail:109",
+      "cents": 1485,
+      "source": "guide:R0060",
+      "label": "Dunellen",
+      "row": 8,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:35",
+      "to": "njt-rail:112",
+      "cents": 970,
+      "source": "guide:R0060",
+      "label": "Dunellen",
+      "row": 8,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:35",
+      "to": "njt-rail:63",
+      "cents": 970,
+      "source": "guide:R0060",
+      "label": "Dunellen",
+      "row": 8,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:21",
+      "to": "njt-rail:109",
+      "cents": 1700,
+      "source": "guide:R0060",
+      "label": "Bound Brook",
+      "row": 9,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:21",
+      "to": "njt-rail:112",
+      "cents": 1180,
+      "source": "guide:R0060",
+      "label": "Bound Brook",
+      "row": 9,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:21",
+      "to": "njt-rail:63",
+      "cents": 1180,
+      "source": "guide:R0060",
+      "label": "Bound Brook",
+      "row": 9,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:24",
+      "to": "njt-rail:109",
+      "cents": 1795,
+      "source": "guide:R0060",
+      "label": "Bridgewater",
+      "row": 10,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:24",
+      "to": "njt-rail:112",
+      "cents": 1275,
+      "source": "guide:R0060",
+      "label": "Bridgewater",
+      "row": 10,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:24",
+      "to": "njt-rail:63",
+      "cents": 1275,
+      "source": "guide:R0060",
+      "label": "Bridgewater",
+      "row": 10,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:148",
+      "to": "njt-rail:109",
+      "cents": 1850,
+      "source": "guide:R0060",
+      "label": "Somerville",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:148",
+      "to": "njt-rail:112",
+      "cents": 1335,
+      "source": "guide:R0060",
+      "label": "Somerville",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:148",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0060",
+      "label": "Somerville",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:137",
+      "to": "njt-rail:109",
+      "cents": 1850,
+      "source": "guide:R0060",
+      "label": "Raritan",
+      "row": 11,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:137",
+      "to": "njt-rail:112",
+      "cents": 1335,
+      "source": "guide:R0060",
+      "label": "Raritan",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:137",
+      "to": "njt-rail:63",
+      "cents": 1335,
+      "source": "guide:R0060",
+      "label": "Raritan",
+      "row": 11,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:113",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0060",
+      "label": "North Branch",
+      "row": 12,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:113",
+      "to": "njt-rail:112",
+      "cents": 1430,
+      "source": "guide:R0060",
+      "label": "North Branch",
+      "row": 12,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:113",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0060",
+      "label": "North Branch",
+      "row": 12,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:171",
+      "to": "njt-rail:109",
+      "cents": 1950,
+      "source": "guide:R0060",
+      "label": "White House",
+      "row": 12,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:171",
+      "to": "njt-rail:112",
+      "cents": 1430,
+      "source": "guide:R0060",
+      "label": "White House",
+      "row": 12,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:171",
+      "to": "njt-rail:63",
+      "cents": 1430,
+      "source": "guide:R0060",
+      "label": "White House",
+      "row": 12,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:68",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0060",
+      "label": "Lebanon",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:68",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0060",
+      "label": "Lebanon",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:68",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0060",
+      "label": "Lebanon",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:6",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0060",
+      "label": "Annandale",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:6",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0060",
+      "label": "Annandale",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:6",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0060",
+      "label": "Annandale",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:60",
+      "to": "njt-rail:109",
+      "cents": 1975,
+      "source": "guide:R0060",
+      "label": "High Bridge",
+      "row": 13,
+      "column": "NY",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:60",
+      "to": "njt-rail:112",
+      "cents": 1460,
+      "source": "guide:R0060",
+      "label": "High Bridge",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:60",
+      "to": "njt-rail:63",
+      "cents": 1460,
+      "source": "guide:R0060",
+      "label": "High Bridge",
+      "row": 13,
+      "column": "NP/HB",
+      "condition": "Travel to Hoboken via Secaucus; present the Hoboken ticket/pass to the faregate attendant (guide: until further notice)."
+    },
+    {
+      "from": "njt-rail:176",
+      "to": "njt-rail:109",
+      "cents": 660,
+      "source": "guide:R0010",
+      "label": "Wood-Ridge",
+      "row": 1,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:176",
+      "to": "njt-rail:63",
+      "cents": 505,
+      "source": "guide:R0010",
+      "label": "Wood-Ridge",
+      "row": 1,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:156",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0010",
+      "label": "Teterboro",
+      "row": 2,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:156",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0010",
+      "label": "Teterboro",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:42",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0010",
+      "label": "Essex St",
+      "row": 3,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:42",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0010",
+      "label": "Essex St",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:5",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0010",
+      "label": "Anderson St",
+      "row": 3,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:5",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0010",
+      "label": "Anderson St",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:105",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0010",
+      "label": "New Bridge Landing",
+      "row": 4,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:105",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0010",
+      "label": "New Bridge Landing",
+      "row": 4,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:140",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0010",
+      "label": "River Edge",
+      "row": 4,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:140",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0010",
+      "label": "River Edge",
+      "row": 4,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:116",
+      "to": "njt-rail:109",
+      "cents": 1030,
+      "source": "guide:R0010",
+      "label": "Oradell",
+      "row": 5,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:116",
+      "to": "njt-rail:63",
+      "cents": 910,
+      "source": "guide:R0010",
+      "label": "Oradell",
+      "row": 5,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:41",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0010",
+      "label": "Emerson",
+      "row": 6,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:41",
+      "to": "njt-rail:63",
+      "cents": 970,
+      "source": "guide:R0010",
+      "label": "Emerson",
+      "row": 6,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:170",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Westwood",
+      "row": 7,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:170",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Westwood",
+      "row": 7,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:62",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Hillsdale",
+      "row": 7,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:62",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Hillsdale",
+      "row": 7,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:175",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Woodcliff Lake",
+      "row": 8,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:175",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Woodcliff Lake",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:119",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Park Ridge",
+      "row": 8,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:119",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Park Ridge",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:91",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Montvale",
+      "row": 8,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:91",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Montvale",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:123",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Pearl River",
+      "row": 9,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:123",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Pearl River",
+      "row": 9,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:102",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Nanuet",
+      "row": 9,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:102",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Nanuet",
+      "row": 9,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:152",
+      "to": "njt-rail:109",
+      "cents": 1155,
+      "source": "guide:R0010",
+      "label": "Spring Valley",
+      "row": 9,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:152",
+      "to": "njt-rail:63",
+      "cents": 975,
+      "source": "guide:R0010",
+      "label": "Spring Valley",
+      "row": 9,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:142",
+      "to": "njt-rail:109",
+      "cents": 660,
+      "source": "guide:R0020",
+      "label": "Rutherford",
+      "row": 1,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:142",
+      "to": "njt-rail:63",
+      "cents": 505,
+      "source": "guide:R0020",
+      "label": "Rutherford",
+      "row": 1,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:168",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0020",
+      "label": "Wesmont",
+      "row": 2,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:168",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0020",
+      "label": "Wesmont",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:46",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0020",
+      "label": "Garfield",
+      "row": 2,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:46",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0020",
+      "label": "Garfield",
+      "row": 2,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:128",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0020",
+      "label": "Plauderville",
+      "row": 3,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:128",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0020",
+      "label": "Plauderville",
+      "row": 3,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:25",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0020",
+      "label": "Broadway",
+      "row": 4,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:25",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0020",
+      "label": "Broadway",
+      "row": 4,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:133",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0020",
+      "label": "Radburn",
+      "row": 4,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:133",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0020",
+      "label": "Radburn",
+      "row": 4,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:51",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0020",
+      "label": "Glen Rock (Boro Hall)",
+      "row": 5,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:51",
+      "to": "njt-rail:63",
+      "cents": 970,
+      "source": "guide:R0020",
+      "label": "Glen Rock (Boro Hall)",
+      "row": 5,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:144",
+      "to": "njt-rail:109",
+      "cents": 505,
+      "source": "guide:R0020",
+      "label": "Secaucus",
+      "row": 6,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:144",
+      "to": "njt-rail:63",
+      "cents": 365,
+      "source": "guide:R0020",
+      "label": "Secaucus",
+      "row": 6,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:75",
+      "to": "njt-rail:109",
+      "cents": 630,
+      "source": "guide:R0020",
+      "label": "Lyndhurst",
+      "row": 7,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:75",
+      "to": "njt-rail:63",
+      "cents": 420,
+      "source": "guide:R0020",
+      "label": "Lyndhurst",
+      "row": 7,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:32",
+      "to": "njt-rail:109",
+      "cents": 660,
+      "source": "guide:R0020",
+      "label": "Delawanna",
+      "row": 8,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:32",
+      "to": "njt-rail:63",
+      "cents": 505,
+      "source": "guide:R0020",
+      "label": "Delawanna",
+      "row": 8,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:120",
+      "to": "njt-rail:109",
+      "cents": 815,
+      "source": "guide:R0020",
+      "label": "Passaic",
+      "row": 9,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:120",
+      "to": "njt-rail:63",
+      "cents": 605,
+      "source": "guide:R0020",
+      "label": "Passaic",
+      "row": 9,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:29",
+      "to": "njt-rail:109",
+      "cents": 875,
+      "source": "guide:R0020",
+      "label": "Clifton",
+      "row": 10,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:29",
+      "to": "njt-rail:63",
+      "cents": 660,
+      "source": "guide:R0020",
+      "label": "Clifton",
+      "row": 10,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:121",
+      "to": "njt-rail:109",
+      "cents": 940,
+      "source": "guide:R0020",
+      "label": "Paterson",
+      "row": 11,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:121",
+      "to": "njt-rail:63",
+      "cents": 785,
+      "source": "guide:R0020",
+      "label": "Paterson",
+      "row": 11,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:58",
+      "to": "njt-rail:109",
+      "cents": 1030,
+      "source": "guide:R0020",
+      "label": "Hawthorne",
+      "row": 12,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:58",
+      "to": "njt-rail:63",
+      "cents": 910,
+      "source": "guide:R0020",
+      "label": "Hawthorne",
+      "row": 12,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:52",
+      "to": "njt-rail:109",
+      "cents": 1120,
+      "source": "guide:R0020",
+      "label": "Glen Rock (Main Line)",
+      "row": 13,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:52",
+      "to": "njt-rail:63",
+      "cents": 970,
+      "source": "guide:R0020",
+      "label": "Glen Rock (Main Line)",
+      "row": 13,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:139",
+      "to": "njt-rail:109",
+      "cents": 1180,
+      "source": "guide:R0020",
+      "label": "Ridgewood",
+      "row": 14,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:139",
+      "to": "njt-rail:63",
+      "cents": 1095,
+      "source": "guide:R0020",
+      "label": "Ridgewood",
+      "row": 14,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:64",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0020",
+      "label": "Ho-Ho-Kus",
+      "row": 15,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:64",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Ho-Ho-Kus",
+      "row": 15,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:162",
+      "to": "njt-rail:109",
+      "cents": 1305,
+      "source": "guide:R0020",
+      "label": "Waldwick",
+      "row": 15,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:162",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Waldwick",
+      "row": 15,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:3",
+      "to": "njt-rail:109",
+      "cents": 1430,
+      "source": "guide:R0020",
+      "label": "Allendale",
+      "row": 16,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:3",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Allendale",
+      "row": 16,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:135",
+      "to": "njt-rail:109",
+      "cents": 1480,
+      "source": "guide:R0020",
+      "label": "Ramsey",
+      "row": 17,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:135",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Ramsey",
+      "row": 17,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:136",
+      "to": "njt-rail:109",
+      "cents": 1480,
+      "source": "guide:R0020",
+      "label": "Ramsey Route 17",
+      "row": 17,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:136",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Ramsey Route 17",
+      "row": 17,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:78",
+      "to": "njt-rail:109",
+      "cents": 1480,
+      "source": "guide:R0020",
+      "label": "Mahwah",
+      "row": 18,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:78",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Mahwah",
+      "row": 18,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:154",
+      "to": "njt-rail:109",
+      "cents": 1480,
+      "source": "guide:R0020",
+      "label": "Suffern",
+      "row": 18,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:154",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Suffern",
+      "row": 18,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:147",
+      "to": "njt-rail:109",
+      "cents": 1480,
+      "source": "guide:R0020",
+      "label": "Sloatsburg",
+      "row": 19,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:147",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Sloatsburg",
+      "row": 19,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:159",
+      "to": "njt-rail:109",
+      "cents": 1480,
+      "source": "guide:R0020",
+      "label": "Tuxedo",
+      "row": 19,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:159",
+      "to": "njt-rail:63",
+      "cents": 1100,
+      "source": "guide:R0020",
+      "label": "Tuxedo",
+      "row": 19,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:57",
+      "to": "njt-rail:109",
+      "cents": 1630,
+      "source": "guide:R0020",
+      "label": "Harriman",
+      "row": 20,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:57",
+      "to": "njt-rail:63",
+      "cents": 1250,
+      "source": "guide:R0020",
+      "label": "Harriman",
+      "row": 20,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:143",
+      "to": "njt-rail:109",
+      "cents": 1780,
+      "source": "guide:R0020",
+      "label": "Salisbury Mills",
+      "row": 21,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:143",
+      "to": "njt-rail:63",
+      "cents": 1400,
+      "source": "guide:R0020",
+      "label": "Salisbury Mills",
+      "row": 21,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:26",
+      "to": "njt-rail:109",
+      "cents": 1930,
+      "source": "guide:R0020",
+      "label": "Campbell Hall",
+      "row": 22,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:26",
+      "to": "njt-rail:63",
+      "cents": 1550,
+      "source": "guide:R0020",
+      "label": "Campbell Hall",
+      "row": 22,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:85",
+      "to": "njt-rail:109",
+      "cents": 2030,
+      "source": "guide:R0020",
+      "label": "Middletown, NY",
+      "row": 23,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:85",
+      "to": "njt-rail:63",
+      "cents": 1650,
+      "source": "guide:R0020",
+      "label": "Middletown, NY",
+      "row": 23,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:118",
+      "to": "njt-rail:109",
+      "cents": 2180,
+      "source": "guide:R0020",
+      "label": "Otisville",
+      "row": 24,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:118",
+      "to": "njt-rail:63",
+      "cents": 1800,
+      "source": "guide:R0020",
+      "label": "Otisville",
+      "row": 24,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:130",
+      "to": "njt-rail:109",
+      "cents": 2405,
+      "source": "guide:R0020",
+      "label": "Port Jervis",
+      "row": 25,
+      "column": "NY",
+      "condition": "Travel to New York Penn via Secaucus, changing from the lower to the upper level."
+    },
+    {
+      "from": "njt-rail:130",
+      "to": "njt-rail:63",
+      "cents": 2025,
+      "source": "guide:R0020",
+      "label": "Port Jervis",
+      "row": 25,
+      "column": "HB",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:9",
+      "to": "njt-rail:126",
+      "cents": 1305,
+      "source": "guide:R0090",
+      "label": "Atlantic City",
+      "row": 1,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:2",
+      "to": "njt-rail:9",
+      "cents": 180,
+      "source": "guide:R0090",
+      "label": "Absecon",
+      "row": 2,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:2",
+      "to": "njt-rail:126",
+      "cents": 1245,
+      "source": "guide:R0090",
+      "label": "Absecon",
+      "row": 2,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:38",
+      "to": "njt-rail:9",
+      "cents": 420,
+      "source": "guide:R0090",
+      "label": "Egg Harbor City",
+      "row": 3,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:38",
+      "to": "njt-rail:126",
+      "cents": 1245,
+      "source": "guide:R0090",
+      "label": "Egg Harbor City",
+      "row": 3,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:56",
+      "to": "njt-rail:9",
+      "cents": 605,
+      "source": "guide:R0090",
+      "label": "Hammonton",
+      "row": 4,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:56",
+      "to": "njt-rail:126",
+      "cents": 970,
+      "source": "guide:R0090",
+      "label": "Hammonton",
+      "row": 4,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:8",
+      "to": "njt-rail:9",
+      "cents": 605,
+      "source": "guide:R0090",
+      "label": "Atco",
+      "row": 5,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:8",
+      "to": "njt-rail:126",
+      "cents": 845,
+      "source": "guide:R0090",
+      "label": "Atco",
+      "row": 5,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:71",
+      "to": "njt-rail:9",
+      "cents": 630,
+      "source": "guide:R0090",
+      "label": "Lindenwold",
+      "row": 6,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:71",
+      "to": "njt-rail:126",
+      "cents": 630,
+      "source": "guide:R0090",
+      "label": "Lindenwold",
+      "row": 6,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:28",
+      "to": "njt-rail:9",
+      "cents": 845,
+      "source": "guide:R0090",
+      "label": "Cherry Hill",
+      "row": 7,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:28",
+      "to": "njt-rail:126",
+      "cents": 505,
+      "source": "guide:R0090",
+      "label": "Cherry Hill",
+      "row": 7,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:124",
+      "to": "njt-rail:9",
+      "cents": 845,
+      "source": "guide:R0090",
+      "label": "Pennsauken",
+      "row": 7,
+      "column": "AC",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:124",
+      "to": "njt-rail:126",
+      "cents": 505,
+      "source": "guide:R0090",
+      "label": "Pennsauken",
+      "row": 7,
+      "column": "PH",
+      "condition": null
+    },
+    {
+      "from": "njt-rail:126",
+      "to": "njt-rail:9",
+      "cents": 1305,
+      "source": "guide:R0090",
+      "label": "Philadelphia",
+      "row": 8,
+      "column": "AC",
+      "condition": null
+    }
+  ],
+  "unmatched": [
+    {
+      "source": "guide:R0080",
+      "label": "Monmouth Park",
+      "reason": "Not in compiled station mapping; no ID invented"
+    },
+    {
+      "source": "guide:R0020",
+      "label": "Kingsland",
+      "reason": "Not in compiled station mapping; no ID invented"
+    }
+  ]
+}
