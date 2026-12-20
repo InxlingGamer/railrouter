@@ -1,72 +1,102 @@
 # RailRouter
 
-A rail-only journey planner for New Jersey and New York: **NJ Transit Rail, Hudson-Bergen Light Rail (HBLR), PATH, LIRR and the NYC Subway**. Live at **https://railrouter.app**.
+**https://railrouter.app**
 
-Routing runs in the browser (a Web Worker) over compact timetable bundles compiled from the agencies' official GTFS feeds. Live delays and cancellations come through a small Cloudflare Worker relay. There are no accounts: settings, pins and the journey you're following stay on your device.
+RailRouter plans train trips across New Jersey and New York using only rail: NJ Transit trains, the Hudson-Bergen Light Rail, PATH, the Long Island Rail Road and the NYC Subway.
 
-Not affiliated with any transit agency. Always check the agency's own information before you travel.
+These five systems are run by three agencies (NJ Transit, the Port Authority and the MTA), and their apps don't plan trips across each other. A trip like Hoboken to Long Island means checking two or three apps and guessing whether a connection will work. RailRouter puts all five timetables in one search and only shows connections you can actually make.
 
-- Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- Data sources and licences: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
-- Operations: [docs/RUNBOOK.md](docs/RUNBOOK.md)
-- Decisions: [docs/decisions/](docs/decisions/)
+It's a website that installs like an app on your phone. There's no account. Your settings, saved trips and the trip you're following stay on your device.
 
-## Hard rules
-These are constraints the engine and an independent validator enforce, not ranking hints.
+RailRouter isn't affiliated with any of the transit agencies. Check the agency's own information before you travel.
 
-1. **No buses, ever.** Only rail route types (0 light rail, 1 subway, 2 rail, and NJT's extended rail type 113) on allow-listed routes (`config/agencies.json`). Bus substitutions listed on rail routes (headsign "(Bus)", etc.) are dropped at load and rejected by the validator. This applies to static data, realtime-added trips and every itinerary.
-2. **Minimum transfer time (ADR-008):** a change at the **same stop** needs **300 s**; a change that means **walking** between stops needs **walk + the rider's extra time** (a trip setting of 0–15 min, default 120 s). Agency-published minimums still apply. Only staying seated on the same vehicle (block continuation) is exempt.
-3. **PATH 33rd St ↔ NY Penn complex needs at least walk + 300 s** (or walk + the rider's extra time, if larger). Required time at the same stop: `max(300, ruleMin, feedMin, userBuffer)`; between different stops: `max(walkSec + walkExtra, walkSec + pairWalkPlus, ruleMin, feedMin, userBuffer)`. The UI shows the time to connect and a Comfortable/OK/Tight label, never rule names or reserved minutes.
-4. **Never fabricate times.** Every time shown comes from agency timetable or realtime data, tagged `scheduled` or `live` with its fetch time. Mock and fixture data live only under `**/test/fixtures/` and are never imported by production code.
-5. **Every itinerary returned to the UI is re-checked** by the independent validator (`packages/verify/src/validate.ts`). Failing itineraries are dropped and logged as bugs.
-6. **All service-day and clock math is in `America/New_York`**, using the GTFS "noon minus 12 h" rule (DST-safe). GTFS times may exceed 24:00:00.
+## What it does
 
-## Layout
-| Path | Responsibility |
-|---|---|
-| `apps/web` | Next.js static-export PWA (UI only; no server code) |
-| `apps/edge` | Cloudflare Worker: realtime relay and NJT token handling (pass-through, no heavy CPU) |
-| `packages/core` | Shared data model, time/service-day helpers, config schemas |
-| `packages/pipeline` | Feed fetch, inventory, normalisation, station complexes, bundle compiler (Node only) |
-| `packages/engine` | RAPTOR, transfer rules, arrive-by, ranking, realtime overlay (pure TypeScript, browser and Node) |
-| `packages/realtime` | GTFS-RT decoding, per-agency providers, trip matching, overlay |
-| `packages/fares` | Fare model and lookups |
-| `packages/verify` | Independent validator and brute-force reference solver (shares no code with `engine`) |
-| `config/` | Curated station complexes and walks, transfer rules, route allow-lists, fares |
-| `tools/` | OpenTripPlanner cross-check, engine benchmark, NJT fare tooling (never deployed) |
+- Finds rail-only routes between any two stations on the five systems. Buses never appear, including bus substitutions that an agency lists on a rail line.
+- Gives every connection enough time. Changing at the same stop takes at least 5 minutes. Walking between stations takes the walk plus extra time you choose (2 minutes by default). PATH 33rd St to Penn Station gets at least the walk plus 5 minutes.
+- Shows each leg with train numbers, times, tracks where the agency publishes them, and how much time you have to connect.
+- Adds live delays and cancellations where the agency provides them, and labels every time as scheduled or live.
+- Lets you follow a trip as you ride it and find another way if a connection breaks.
+- Estimates the fare from each agency's published fares, and says so when a fare isn't known.
+- Keeps working offline with the timetables it has already downloaded.
 
-## Getting started
-Requires Node 22+. pnpm is used through corepack (no global install).
+## How it works
+
+A GitHub Actions workflow downloads each agency's official GTFS timetables, checks them, and compiles them into small per-day timetable files. It does this every four hours and on every push. The site is a static Next.js export hosted on Cloudflare Pages, and route searches run in your browser in a Web Worker. A small Cloudflare Worker passes live data from the agencies to the site. It holds the NJ Transit API login so the browser never sees it.
+
+Every route the planner returns is checked again by a separate validator that shares no code with the planner. A route that fails the check is dropped.
+
+More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Data sources are listed in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md), how the site is run is in [docs/RUNBOOK.md](docs/RUNBOOK.md), and design decisions are in [docs/decisions/](docs/decisions/).
+
+## Rules the code must follow
+
+Other docs refer to these by number.
+
+1. **No buses.** Only rail route types are loaded (light rail, subway, rail, and NJ Transit's rail type 113), and only routes on the allow-list in `config/agencies.json`. Bus trips listed on rail routes are dropped when the data loads, and the validator rejects any that get through.
+2. **Transfer time.** A change at the same stop needs 300 seconds. A change that means walking to another stop needs the walk plus the rider's extra time (0–15 minutes, default 2), with no 300-second floor. Agency-published minimums still apply. Only staying on the same train is exempt. See ADR-008.
+3. **PATH 33rd St ↔ Penn Station** needs at least the walk plus 300 seconds, or the walk plus the rider's extra time if that's longer. The app shows the time to connect and a Comfortable/OK/Tight label, never the rule itself.
+4. **No made-up times.** Every time comes from an agency timetable or live feed and is marked scheduled or live, with when it was fetched. Test data lives only in `test/fixtures/` folders and is never used by the site.
+5. **Every route is validated** by `packages/verify/src/validate.ts` before the site shows it.
+6. **All dates and times use New York time**, with the GTFS "noon minus 12 hours" rule so daylight saving changes work. GTFS times can go past 24:00:00.
+
+## Running it locally
+
+You need Node 22 or later. pnpm runs through corepack, so there's nothing else to install.
 
 ```sh
 corepack pnpm install
 corepack pnpm typecheck
-corepack pnpm test                     # Vitest, all packages
-corepack pnpm feeds:fetch              # download agency feeds into data/raw/ (gitignored)
-corepack pnpm data:build               # compile timetable bundles into data/build/
-corepack pnpm data:gate                # pre-deploy data checks
-corepack pnpm --filter @railrouter/web build
-corepack pnpm --filter @railrouter/web exec playwright install chromium   # once
-corepack pnpm e2e                      # Playwright against the built site
-corepack pnpm plan "<from>" "<to>" --at "YYYY-MM-DD HH:MM" [--arrive-by]
+corepack pnpm test
 ```
 
-NJ TRANSIT's developer APIs need an account; put its credentials in `.env.local` (see `.env.example`). Other agencies' feeds are public. `corepack pnpm js-budget` and `corepack pnpm bench` check the first-load JavaScript budget and engine speed.
+To build timetables and the site:
 
-## Conventions
-- TypeScript strict, ESM, no default exports in packages. Pure functions in `engine` and `core` (no I/O, no globals, no `Date.now()`: time is passed in).
-- Times inside the engine are integer **seconds relative to the search's service-day midnight** (negative for the day before, over 86,400 for the next day).
-- IDs are namespaced by agency: `lirr:237`, `path:26734`, `njt-rail:105`, `njt-hblr:…`, `subway:A27N`.
-- Tests sit next to the code as `*.test.ts`; fixtures live in `test/fixtures/` with a README saying whether they are synthetic or recorded agency data. Production code never imports them.
-- Never commit `data/raw/`, `.env*` (except `.env.example`) or credentials.
+```sh
+corepack pnpm feeds:fetch                   # download agency feeds into data/raw/
+corepack pnpm data:build                    # compile timetables into data/build/
+corepack pnpm data:gate                     # the checks CI runs before a deploy
+corepack pnpm --filter @railrouter/web build
+```
 
-## Design system (ADR-010)
-- Two surface materials, defined in `apps/web/src/styles/globals.css`: the **frosted rim** (`.rr-rim`, a 3 px frosted band around a solid inner surface, painted opaque with no `backdrop-filter`) for cards, and **solid frost** (`.rr-sfrost`, opaque and grained) for buttons and chips. No blur anywhere; text always sits on a solid surface.
-- Motion uses the spring tokens (`--ease-snappy` 480 ms, `--ease-smooth` 647 ms) and animates only transform, opacity and grid rows. `prefers-reduced-motion` makes every change instant. Check motion changes with `apps/web/e2e/motion-perf.mjs`.
-- Nothing is sticky or fixed at the top edge, so iOS shows the page behind the status bar. Interactive elements pad by `env(safe-area-inset-*)`.
+NJ Transit's feeds need a free developer account. Put its username and password in `.env.local` (see `.env.example`). The other agencies' feeds are public.
 
-## Active journey (ADR-009)
-One journey is saved as a full copy in `localStorage` and validated on every read. `trackItinerary` (`packages/engine/src/track.ts`) only re-times the saved rides: it never reroutes, reorders or drops a leg. Wording follows the timetable; only the rider's "I'm on this train" may say "On board". "Find another way" is an ordinary validated search, never automatic.
+Browser tests run against the built site. Install Chromium once, then run them:
+
+```sh
+corepack pnpm --filter @railrouter/web exec playwright install chromium
+corepack pnpm e2e
+```
+
+You can also plan a trip from the command line:
+
+```sh
+corepack pnpm plan "Hoboken" "Jamaica" --at "2026-12-21 08:00"
+```
+
+## Project layout
+
+| Path | What's there |
+|---|---|
+| `apps/web` | The website (Next.js static export, installable PWA) |
+| `apps/edge` | Cloudflare Worker that relays live data |
+| `packages/core` | Data model, time and service-day helpers |
+| `packages/pipeline` | Feed download, cleanup and timetable compiler |
+| `packages/engine` | Route planner (RAPTOR), transfer rules, live updates |
+| `packages/realtime` | Live feed decoding and matching to scheduled trips |
+| `packages/fares` | Fare lookups |
+| `packages/verify` | The independent validator and a brute-force reference planner |
+| `config/` | Stations, walking transfers, transfer rules, route allow-lists, fares |
+| `tools/` | Cross-checks against OpenTripPlanner, benchmarks, fare tooling |
+
+## Code conventions
+
+- TypeScript in strict mode, ES modules, no default exports in packages.
+- `engine` and `core` are pure: no I/O and no `Date.now()`. The current time is passed in.
+- Inside the engine, times are whole seconds from the search day's midnight. They can be negative or over 86,400.
+- IDs carry their agency, for example `lirr:237`, `path:26734`, `njt-rail:105` or `subway:A27N`.
+- Tests sit next to the code as `*.test.ts`. Each fixture folder has a README saying whether its data is synthetic or recorded from an agency.
+- Never commit `data/raw/`, `.env` files (other than `.env.example`) or credentials.
 
 ## Licence
-[MIT](LICENSE). Agency timetable data is subject to each agency's own terms; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
+The code is under the [MIT licence](LICENSE). Timetable and live data belong to the agencies and fall under their own terms; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
