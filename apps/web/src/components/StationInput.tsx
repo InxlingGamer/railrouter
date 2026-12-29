@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { LinePill } from "./LinePill";
 import { LocateIcon, StarIcon } from "./icons";
 import type { Station, StationIndex } from "@/lib/stations";
+import { milesAway } from "@/lib/format";
 
 interface Props {
   label: string;
@@ -36,7 +37,7 @@ export function StationInput({ label, value, onChange, index, favorites, recentI
   const results: { s: Station; note?: string }[] = useMemo(() => {
     if (!index) return [];
     if (query.trim()) return index.search(query, boost).map((s) => ({ s }));
-    if (nearby) return nearby.map(({ s, km }) => ({ s, note: `${km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`} away` }));
+    if (nearby) return nearby.map(({ s, km }) => ({ s, note: milesAway(km) }));
     const ids = [...new Set([...favorites, ...recentIds])];
     return ids.map((i) => index.byId.get(i)).filter((s): s is Station => !!s).slice(0, 8).map((s) => ({ s, note: favorites.includes(s.id) ? "Favorite" : "Recent" }));
     // eslint-disable-next-line react-hooks/exhaustive-deps

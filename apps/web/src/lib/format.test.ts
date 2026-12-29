@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { contrastText } from "./format.ts";
+import { contrastText, milesAway } from "./format.ts";
 
 const rgb = (hex: string) => hex.replace(/^#/, "").match(/../g)!.map((v) => parseInt(v, 16));
 const luminance = (color: number[]) => color.reduce((sum, c, i) => {
@@ -12,6 +12,20 @@ const over = (rgba: string, bg: number[]) => {
   const [r, g, b, alpha] = rgba.match(/[\d.]+/g)!.map(Number);
   return [r!, g!, b!].map((v, i) => v * alpha! + bg[i]! * (1 - alpha!));
 };
+
+describe("near-me distance", () => {
+  it.each([
+    [0, "under 0.1 mi away"],
+    [0.16, "under 0.1 mi away"],
+    [0.161, "0.1 mi away"],
+    [0.35, "0.2 mi away"],
+    [1.609344, "1.0 mi away"],
+    [2, "1.2 mi away"],
+    [30, "18.6 mi away"],
+  ])("shows %s km in miles", (km, text) => {
+    expect(milesAway(km)).toBe(text);
+  });
+});
 
 describe("route pill contrast", () => {
   it.each([

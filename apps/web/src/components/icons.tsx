@@ -18,12 +18,6 @@ export const WalkIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="m9.5 21 2-6.5 2.6 2.5V21M11.5 14.5 12.5 9l-3 1.5-1 3M12.5 9l2.5 2.5 2.5 1" />
   </svg>
 );
-export const ClockIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <circle cx="12" cy="12" r="8.5" />
-    <path d="M12 7.5V12l3 2" />
-  </svg>
-);
 export const ChevronIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
     <path d="m6 9 6 6 6-6" />

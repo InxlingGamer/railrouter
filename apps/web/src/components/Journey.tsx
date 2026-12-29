@@ -117,7 +117,7 @@ function feedMatches(feed: string, agency: AgencyId): boolean {
   return feed.startsWith("hblr-board-");
 }
 
-/** One honest line about where a time comes from and how old it is (AGENTS rule 4). */
+/** One honest line about where a time comes from and how old it is (README rule 4). */
 function provenance(t: TimeValue, agency: AgencyId, shown: Shown, nowMs: number, online: boolean): { text: string; live: boolean } {
   if (t.source === "scheduled") {
     if (!online) return { text: "Offline · timetable time", live: false };
@@ -222,7 +222,6 @@ function NowCard({ journey, shown, p, nowMs, online, onBoarded, onMissed, onDone
   const next = it.legs[t + 1]?.kind === "transfer" ? (t + 1) : undefined;
   const nextStep = next !== undefined ? p.steps[next] : undefined;
   const nextLeg = next !== undefined ? (it.legs[next] as TransferLeg) : undefined;
-  // Disruptions on this step, its ride and the coming change (ADR-009 #9), most severe first.
   // Disruptions on this step, its ride and the coming change, plus any cancellation or likely-missed
   // change further on (ADR-009 #9): most severe first; later ones say so.
   const near = [...new Set([step, target, ...(nextStep ? [nextStep] : [])])];
@@ -503,14 +502,3 @@ export function JourneyBar({ journey, track, nowMs, online, onOpen }: { journey:
     </button>
   );
 }
-
-/** "Your journey to X has ended." and friends: one line, dismissible. */
-export function JourneyNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
-  return (
-    <div role="status" className="rr-sfrost mb-3 flex items-center gap-2 rounded-xl p-3 text-[13px] text-ink-2">
-      <span className="flex-1">{text}</span>
-      <button type="button" onClick={onDismiss} className="min-h-8 shrink-0 rounded-lg px-2 text-[12px] font-medium text-ink-2 hover:text-ink">OK</button>
-    </div>
-  );
-}
-

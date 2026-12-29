@@ -278,7 +278,7 @@ export const ItineraryCard = memo(function ItineraryCard({ it, nowMs, defaultOpe
               <span>{it.transfers === 0 ? "Direct" : `${it.transfers} transfer${it.transfers > 1 ? "s" : ""}`}</span>
               {it.walkSec > 0 && <span className="tabular">{Math.round(it.walkSec / 60)} min walking</span>}
               {it.transfers > 0 && <span className={`font-medium ${risk.cls}`}>{risk.label} connection</span>}
-              {/* Provenance on every option (AGENTS rule 4); the timeline tags each ride. */}
+              {/* Provenance on every option (README rule 4); the timeline tags each ride. */}
               {it.legs.some((l) => l.kind === "transit" && (l.board.time.source !== "scheduled" || l.alight.time.source !== "scheduled")) ? (
                 <span className="font-medium text-live">Live times</span>
               ) : (

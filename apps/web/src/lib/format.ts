@@ -18,6 +18,12 @@ export function duration(sec: number): string {
   return m % 60 ? `${h} h ${m % 60} min` : `${h} h`;
 }
 
+/** "Near me" distance in miles, from a straight-line distance in km. */
+export function milesAway(km: number): string {
+  const mi = km / 1.609344;
+  return mi < 0.1 ? "under 0.1 mi away" : `${mi.toFixed(1)} mi away`;
+}
+
 export function countdown(targetMs: number, nowMs: number): string {
   const diff = Math.floor((targetMs - nowMs) / 60000);
   if (diff < -1) return "departed";

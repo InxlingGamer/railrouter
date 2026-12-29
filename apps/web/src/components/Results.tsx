@@ -1,5 +1,5 @@
 "use client";
-import type { AgencyId, Itinerary } from "@railrouter/core";
+import type { AgencyId } from "@railrouter/core";
 import { useRef } from "react";
 import { ItineraryList } from "./ItineraryCard";
 import { AlertIcon, PinIcon, RefreshIcon } from "./icons";
@@ -67,7 +67,7 @@ export function Results({ response, nowMs, dates, offlineDates, feedTimes, busy,
       </div>
 
       <CoverageNotice missing={result.missingTimetables} regular={response.regularScheduleOnly} unsaved={notSaved ? [] : response.unsaved} dates={dates ?? []} />
-      <LiveStatus feeds={response.live} nowMs={nowMs} agencies={agenciesIn(result.itineraries)} />
+      <LiveStatus feeds={response.live} nowMs={nowMs} />
       {response.pathBoard && <PathLiveBoard board={response.pathBoard} nowMs={nowMs} />}
 
       {hasResults ? (
@@ -100,10 +100,6 @@ export function Results({ response, nowMs, dates, offlineDates, feedTimes, busy,
   );
 }
 
-function agenciesIn(its: Itinerary[]): Set<AgencyId> {
-  return new Set(its.flatMap((it) => it.legs.flatMap((l) => (l.kind === "transit" ? [l.agency] : []))));
-}
-
 /** Matches the worker's STALE_MS (planner.worker.ts): older observations are shown as "N min old". */
 const LIVE_FRESH_MS = 90_000;
 /**
@@ -115,7 +111,7 @@ const LIVE_USED_MS = 300_000;
 const FEED_LABEL: Record<string, string> = { lirr: "LIRR", path: "PATH", "njt-rail": "NJ Transit", "subway-1234567": "1–7", "subway-ace": "A C E", "subway-bdfm": "B D F M", "subway-g": "G", "subway-jz": "J Z", "subway-nqrw": "N Q R W", "subway-l": "L", "subway-si": "SIR" };
 
 /** Per-feed freshness chips; station boards are summarised into one chip per agency. */
-function LiveStatus({ feeds, nowMs }: { feeds: FeedStatus[]; nowMs: number; agencies: Set<AgencyId> }) {
+function LiveStatus({ feeds, nowMs }: { feeds: FeedStatus[]; nowMs: number }) {
   const boards = feeds.filter((f) => f.feed.startsWith("njt-board-") || f.feed.startsWith("hblr-board-"));
   const main = feeds.filter((f) => !boards.includes(f));
   const hblr = boards.filter((f) => f.feed.startsWith("hblr-board-"));
@@ -148,9 +144,10 @@ function LiveStatus({ feeds, nowMs }: { feeds: FeedStatus[]; nowMs: number; agen
 }
 
 /**
- * PATH's own live departures on a date it has no timetable for (holidays; ADR-014 #5). Countdowns
- * only: PATH publishes no arrival times at a line's last stop, so RailRouter can't plan trips from
- * them, and the board says so. Ages out like every live label (LIVE_USED_MS).
+ * PATH's own live departures on a date it has no timetable for (e.g. a holiday it hasn't posted a
+ * timetable for; ADR-014 #5). Countdowns only: PATH publishes no arrival times at a line's last
+ * stop, so RailRouter can't plan trips from them, and the board says so. Ages out like every live
+ * label (LIVE_USED_MS).
  */
 function PathLiveBoard({ board, nowMs }: { board: PathBoard; nowMs: number }) {
   const age = board.observedAtMs !== undefined ? Math.max(0, Math.round((nowMs - board.observedAtMs) / 1000)) : undefined;
