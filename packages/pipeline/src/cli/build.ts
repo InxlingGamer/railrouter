@@ -13,6 +13,7 @@ import { compileServiceDay } from "../compile/timetable.ts";
 import { compileFares, readFareConfigs, serializeFareTables } from "../compile/fares.ts";
 import { loadFeed, tripsOn, type FeedData, type FeedRules } from "../load-feed.ts";
 import { buildGeometry, GeometryCollector } from "../geometry/build.ts";
+import { parseCuratedShapes } from "../geometry/shapes.ts";
 import { rebaseFeed } from "../rebase-feed.ts";
 import { codeIndex, conflictingRouteIds, conflictingStopIds, resolveCodeRefs } from "../compile/code-refs.ts";
 import { pathWebNoService, pathWebSourceFor, publicSourcesFor } from "../predecessor.ts";
@@ -54,6 +55,8 @@ const agencyCfg = await readJson<{ feeds: Record<string, FeedRules> }>("config/a
 const rawRules = await readJson<RulesConfig>("config/rules.json");
 const rawCurated = await readJson<ComplexesConfig>("config/complexes.json");
 const hblrBoard = await readJson<{ codes: Record<string, string> }>("config/hblr-board-codes.json");
+// PATH's file has no shapes.txt; these draw its lines on the map (a feed's own shapes win).
+const pathShapes = parseCuratedShapes("config/path-shapes.json", await readFile(join(root, "config/path-shapes.json"), "utf8"));
 
 /** feed id → id namespace and rules key */
 const SOURCES: { feedId: string; ns: string; optional?: boolean; rules?: string }[] = [
@@ -194,9 +197,9 @@ if (fatal.length) {
 }
 // Fare revisions get a new generation, preserving the atomic manifest switch for existing tabs.
 // Generation files are served as immutable and the service worker keeps them by URL, so anything
-// else that changes their bytes must change the generation too: the rules and the compiler itself
-// (C19 S5). Raw feed changes are already covered by the per-feed sha256 inside the network.
-const content = JSON.stringify({ ...network, version: "", builtAt: "" }) + faresJson + JSON.stringify(rules) + await compilerDigest();
+// else that changes their bytes must change the generation too: the rules, the curated shapes and the
+// compiler itself (C19 S5). Raw feed changes are already covered by the per-feed sha256 inside the network.
+const content = JSON.stringify({ ...network, version: "", builtAt: "" }) + faresJson + JSON.stringify(rules) + JSON.stringify([...pathShapes]) + await compilerDigest();
 network.version = createHash("sha256").update(content).digest("hex").slice(0, 12);
 network.builtAt = new Date().toISOString();
 const generation = network.version;
@@ -232,7 +235,7 @@ const manifest = {
   days: {} as Record<string, Record<string, { file: string; bytes: number; sha256: string; feedId: string; coverage: string }>>,
 };
 // The API HBLR file is rebased onto the public stops and carries no shapes; the public file draws HBLR.
-const geometryCollectors = new Map(loaded.filter((l) => l.feedId !== "njt-hblr-api").map((l) => [l.feedId, new GeometryCollector(l.ns, l.feed, network)]));
+const geometryCollectors = new Map(loaded.filter((l) => l.feedId !== "njt-hblr-api").map((l) => [l.feedId, new GeometryCollector(l.ns, l.feed, network, l.ns === "path" ? pathShapes : undefined)]));
 let total = 0;
 /** complex index → route indices serving it (any day), for autocomplete line badges. */
 const complexRoutes = new Map<number, Set<number>>();

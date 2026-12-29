@@ -2,7 +2,7 @@ import { encodePolyline, segmentKey, type GeometryFile, type LatLon, type Networ
 import { gzipSync } from "node:zlib";
 import type { FeedData, FeedTrip } from "../load-feed.ts";
 import { distance, simplify, validPoint } from "./math.ts";
-import { loadShapes, projectTrip, sliceShape, type Projection, type Shape } from "./shapes.ts";
+import { CURATED_MAX_OFFSET_M, loadShapes, MAX_OFFSET_M, projectTrip, sliceShape, type Projection, type Shape } from "./shapes.ts";
 
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 export type MissingReason = "no-shape" | "missing-or-invalid-shape" | "invalid-stop" | "off-shape" | "too-long";
@@ -13,7 +13,8 @@ export class GeometryCollector {
   readonly pairs = new Set<string>();
   readonly candidates = new Map<string, Candidate>();
   private readonly trips: Map<string, FeedTrip>;
-  constructor(readonly ns: string, readonly feed: FeedData, private readonly network: Pick<Network, "stops">) {
+  /** `curated`: shapes by the feed's route_id, for trips the feed gives no shape of their own. */
+  constructor(readonly ns: string, readonly feed: FeedData, private readonly network: Pick<Network, "stops">, readonly curated: ReadonlyMap<string, Shape> = new Map()) {
     this.trips = new Map(feed.trips.map((t) => [`${ns}:${t.tripId}`, t]));
   }
   add(timetable: ServiceDayTimetable): void {
@@ -23,9 +24,10 @@ export class GeometryCollector {
       const representatives = new Map<string, FeedTrip>();
       for (const idx of pattern.trips) {
         const trip = this.trips.get(timetable.trips[idx]!.id);
-        if (!trip?.shapeId) continue;
-        const prev = representatives.get(trip.shapeId);
-        if (!prev || compare(trip.tripId, prev.tripId) < 0) representatives.set(trip.shapeId, trip);
+        if (!trip || (!trip.shapeId && !this.curated.has(trip.routeId))) continue;
+        const shapeId = trip.shapeId ?? "";
+        const prev = representatives.get(shapeId);
+        if (!prev || compare(trip.tripId, prev.tripId) < 0) representatives.set(shapeId, trip);
       }
       for (const [shapeId, trip] of representatives) {
         const key = JSON.stringify([pattern.route, stops, sequences, Array.from(pattern.flags), shapeId]);
@@ -46,9 +48,14 @@ export interface GeometryResult {
   missing: { key: string; reason: MissingReason }[];
   reasons: Partial<Record<MissingReason, number>>;
 }
-interface Choice { count: number; shapeId: string; feedId: string; tripId: string; encoded?: string; reason?: MissingReason }
-function better(a: Choice, b: Choice): boolean {
-  return a.count > b.count || (a.count === b.count && (compare(a.shapeId, b.shapeId) || compare(a.feedId, b.feedId) || compare(a.tripId, b.tripId)) < 0);
+interface Choice { curated: boolean; count: number; shapeId: string; feedId: string; tripId: string; encoded?: string; reason?: MissingReason }
+/** A rejected candidate never hides a drawable one, and a curated shape never hides a feed's own. */
+function replaces(next: Choice, previous: Choice | undefined): boolean {
+  if (!previous) return true;
+  const drawn = next.encoded !== undefined;
+  if (drawn !== (previous.encoded !== undefined)) return drawn;
+  if (next.curated !== previous.curated) return !next.curated;
+  return next.count > previous.count || (next.count === previous.count && (compare(next.shapeId, previous.shapeId) || compare(next.feedId, previous.feedId) || compare(next.tripId, previous.tripId)) < 0);
 }
 
 /** Separated from I/O for fixture tests. The supplied Map belongs to one source feed. */
@@ -56,14 +63,17 @@ export function evaluateSource(collector: GeometryCollector, shapes: ReadonlyMap
   const selected = new Map<string, Choice>();
   const cache = new Map<FeedTrip, { shape: Shape | undefined; projections: Projection[] | undefined; occurrences: Map<number, number> }>();
   for (const c of collector.candidates.values()) {
-    const originalShape = shapes.get(c.trip.shapeId!);
+    const own = c.trip.shapeId ? shapes.get(c.trip.shapeId) : undefined;
+    const originalShape = own ?? collector.curated.get(c.trip.routeId);
+    const curated = !own && !!originalShape;
+    const maxOffset = curated ? CURATED_MAX_OFFSET_M : MAX_OFFSET_M;
     let view = cache.get(c.trip);
     if (!view) {
       const stops: LatLon[] = Array.from(c.trip.stops, (idx) => {
         const row = collector.feed.stops.get(collector.feed.stopIds[idx]!)!;
         return [row?.stop_lat ? Number(row.stop_lat) : NaN, row?.stop_lon ? Number(row.stop_lon) : NaN];
       });
-      const projected = originalShape && stops.every(validPoint) ? projectTrip(originalShape, stops, c.trip.shapeDistances) : undefined;
+      const projected = originalShape && stops.every(validPoint) ? projectTrip(originalShape, stops, c.trip.shapeDistances, maxOffset) : undefined;
       view = {
         shape: projected?.shape ?? originalShape,
         projections: projected?.projections,
@@ -75,12 +85,12 @@ export function evaluateSource(collector: GeometryCollector, shapes: ReadonlyMap
     for (let i = 1; i < c.stops.length; i++) {
       const a = network.stops[c.stops[i - 1]!]!, b = network.stops[c.stops[i]!]!;
       const key = segmentKey(a.id, b.id);
-      const choice: Choice = { count: c.count, shapeId: c.trip.shapeId!, feedId: collector.feed.feedId, tripId: c.trip.tripId };
+      const choice: Choice = { curated, count: c.count, shapeId: c.trip.shapeId ?? "", feedId: collector.feed.feedId, tripId: c.trip.tripId };
       const ai = view.occurrences.get(c.sequences[i - 1]!), bi = view.occurrences.get(c.sequences[i]!);
       const pa = ai === undefined ? undefined : view.projections?.[ai], pb = bi === undefined ? undefined : view.projections?.[bi];
       if (!shape) choice.reason = "missing-or-invalid-shape";
       else if (!pa || !pb || !validPoint([a.lat, a.lon]) || !validPoint([b.lat, b.lon])) choice.reason = "invalid-stop";
-      else if (distance([a.lat, a.lon], pa.point) > 100 || distance([b.lat, b.lon], pb.point) > 100) choice.reason = "off-shape";
+      else if (distance([a.lat, a.lon], pa.point) > maxOffset || distance([b.lat, b.lon], pb.point) > maxOffset) choice.reason = "off-shape";
       else {
         const points = sliceShape(shape, pa, pb);
         let length = 0;
@@ -91,9 +101,7 @@ export function evaluateSource(collector: GeometryCollector, shapes: ReadonlyMap
           choice.encoded = encodePolyline(a.id < b.id ? simplified : simplified.reverse());
         }
       }
-      const previous = selected.get(key);
-      // A rejected candidate never hides a valid alternative shape.
-      if (!previous || (choice.encoded !== undefined && previous.encoded === undefined) || ((choice.encoded !== undefined) === (previous.encoded !== undefined) && better(choice, previous))) selected.set(key, choice);
+      if (replaces(choice, selected.get(key))) selected.set(key, choice);
     }
   }
   return selected;
@@ -127,8 +135,7 @@ export async function buildGeometry(ns: string, generation: string, sources: rea
     const wanted = new Set(collector.feed.trips.flatMap((t) => t.shapeId ? [t.shapeId] : []));
     const shapes = await loadShapes(zipPath, wanted);
     for (const [key, choice] of evaluateSource(collector, shapes, network)) {
-      const previous = choices.get(key);
-      if (!previous || (choice.encoded !== undefined && previous.encoded === undefined) || ((choice.encoded !== undefined) === (previous.encoded !== undefined) && better(choice, previous))) choices.set(key, choice);
+      if (replaces(choice, choices.get(key))) choices.set(key, choice);
     }
   }
   return finishGeometry(ns, generation, pairs, choices);

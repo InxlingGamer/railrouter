@@ -51,7 +51,7 @@ describe("feed health", () => {
     assert.equal(issueTitle(h), "Timetable running out: PATH (service through 2026-11-14)");
     const body = issueBody(h, "e1f5affdd189", "https://example.invalid/run");
     assert.ok(body.startsWith("<!-- feed-health-signature: path:soon:20261114 -->"));
-    assert.ok(body.includes("rapid.nationalrtap.org"));
+    assert.ok(body.includes("www.panynj.gov/content/dam/path/gtfs/PATH_GTFS.zip"));
     assert.ok(!body.includes("rrgtfsfeeds"), "only alerting feeds are listed as sources");
   });
   it("rehearses two days after the soonest required feed ends, never in the past", () => {

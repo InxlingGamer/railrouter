@@ -117,7 +117,7 @@ if (only.length === 0 || only.includes("njt-hblr-api")) {
 }
 /**
  * PATH's timetable from its schedule pages on panynj.gov (ADR-014), converted against the official
- * GTFS in path.zip for stop ids, lines and shapes. Used by the build only on dates the official
+ * GTFS in path.zip for stop ids, lines and any shapes. Used by the build only on dates the official
  * file doesn't cover. Optional: on any failure the last good copy is kept, and feed-health reports
  * it once its coverage runs low. Like the downloaded feeds, a copy that only starts after today
  * leaves the outgoing one as path-web-prev.

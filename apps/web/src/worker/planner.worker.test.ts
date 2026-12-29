@@ -17,7 +17,7 @@ const date = "20261013";
 const tripId = "njt-rail:2147722";
 const at = (h: number, m: number) => core.wallClockToMs(date, h, m);
 const network: core.Network = {
-  version: "test", builtAt: "", agencies: [], feeds: [], floorSec: 300, transfers: [],
+  version: "test", builtAt: "", agencies: [], feeds: ["njt-rail-api", "njt-rail"].map((id, i) => ({ id, fetchedAt: `2026-10-13T0${i}:00:00Z`, sha256: "", firstDate: "", lastDate: "" })), floorSec: 300, transfers: [],
   complexes: ["union-nj", "ny-penn"].map((id, i) => ({ id, name: id, locality: "", aliases: [], agencies: ["njt-rail"], lat: 0, lon: 0, stops: [i] })),
   stops: ["105", "0"].map((id, i) => ({ id: `njt-rail:${id}`, agency: "njt-rail", name: id, lat: 0, lon: 0, complex: i })),
   routes: [{ id: "njt-rail:1", agency: "njt-rail", mode: "rail", shortName: "rail", longName: "", color: "000000", textColor: "FFFFFF" }],
@@ -28,7 +28,7 @@ const timetable: core.ServiceDayTimetable = {
 };
 const manifest = {
   generation: "test", builtAt: "", network: "network.gz", rules: "rules.json", fares: "fares.json", coverage: {},
-  days: Object.fromEntries(["20261011", "20261012", date, "20261014", "20261015"].map((d) => [d, { "njt-rail": { file: `${d}.gz`, coverage: "full" } }])),
+  days: Object.fromEntries(["20261011", "20261012", date, "20261014", "20261015"].map((d) => [d, { "njt-rail": { file: `${d}.gz`, coverage: "full", feedId: "njt-rail-api" } }])),
 };
 const query = (ms = at(23, 40)): core.PlanQuery => ({ originStops: [network.stops[0]!.id], destinationStops: [network.stops[1]!.id], departAfterMs: ms, bufferSec: 0, maxTransfers: 0, windowSec: 7200 });
 
@@ -107,6 +107,13 @@ function gtfs(control: "cancel" | "skip" | "running", observed: number) {
     entity: [{ id: "test", tripUpdate: { trip: { tripId: tripId.slice(9), startDate: date, scheduleRelationship: control === "cancel" ? 3 : 0 }, stopTimeUpdate: control === "skip" ? [{ stopId: "105", stopSequence: 1, scheduleRelationship: 1 }] : [] } }],
   } }]);
 }
+
+describe("worker start", () => {
+  it("lists fetch times only for feeds that supply a loaded day", async () => {
+    const info = await worker().api.init("/data/", "");
+    assert.deepEqual(info.feeds, [{ id: "njt-rail-api", fetchedAt: "2026-10-13T00:00:00Z" }]);
+  });
+});
 
 describe("worker recovery", () => {
   it.each(["cancel", "skip"] as const)("retains %s across midnight date changes and a relay outage", async (control) => {

@@ -35,6 +35,32 @@ export async function loadShapes(path: string, wanted: ReadonlySet<string>): Pro
   finally { zip.close(); }
 }
 
+/**
+ * Committed shapes for a feed that publishes none (config/path-shapes.json): route_id → [lat, lon]
+ * points. Anything malformed throws, so a bad edit stops the build instead of dropping map lines.
+ */
+export function parseCuratedShapes(file: string, text: string): Map<string, Shape> {
+  const fail = (why: string): never => { throw new Error(`${file}: ${why}`); };
+  let lines: unknown;
+  try { lines = (JSON.parse(text) as { lines?: unknown } | null)?.lines; }
+  catch (error) { fail(`not valid JSON (${(error as Error).message})`); }
+  if (!lines || typeof lines !== "object" || Array.isArray(lines) || !Object.keys(lines).length) fail('needs a non-empty "lines" object');
+  return new Map(Object.entries(lines as Record<string, unknown>).map(([route, points]) => {
+    if (!Array.isArray(points) || points.length < 2) fail(`line ${route} needs at least two points`);
+    const bad = (points as unknown[]).findIndex((p) => !Array.isArray(p) || p.length !== 2 || !p.every((n) => typeof n === "number") || !validPoint(p as LatLon));
+    if (bad >= 0) fail(`line ${route} point ${bad + 1} is not [latitude, longitude]`);
+    return [route, { points: points as LatLon[] }];
+  }));
+}
+
+/** Furthest a stop may sit from the feed's own track, in metres. */
+export const MAX_OFFSET_M = 100;
+/**
+ * The same for a curated shape, which was drawn for an earlier file's station points: PATH's file on
+ * panynj.gov puts Journal Square 109 m from the track that the shapes follow.
+ */
+export const CURATED_MAX_OFFSET_M = 150;
+
 export interface Projection { position: number; point: LatLon; offset: number }
 function at(shape: Shape, position: number, stop: LatLon): Projection {
   const i = Math.min(Math.floor(position), shape.points.length - 2);
@@ -43,7 +69,7 @@ function at(shape: Shape, position: number, stop: LatLon): Projection {
 }
 
 /** Use agency distance units only when both arrays are complete and consistent. */
-export function projectStops(shape: Shape, stops: readonly LatLon[], stopDistances?: ArrayLike<number>): Projection[] {
+export function projectStops(shape: Shape, stops: readonly LatLon[], stopDistances?: ArrayLike<number>, maxOffset = MAX_OFFSET_M): Projection[] {
   const ds = shape.distances;
   if (ds && stopDistances?.length === stops.length) {
     const values = Array.from(stopDistances);
@@ -55,7 +81,7 @@ export function projectStops(shape: Shape, stops: readonly LatLon[], stopDistanc
         return at(shape, edge + (span > 0 ? (d - ds[edge]!) / span : 0), stops[i]!);
       });
       // Geographically inconsistent hints fall back to forward nearest projection.
-      if (hinted.every((p) => p.offset <= 100)) return hinted;
+      if (hinted.every((p) => p.offset <= maxOffset)) return hinted;
     }
   }
   let previous = 0;
@@ -84,12 +110,12 @@ export function sliceShape(shape: Shape, a: Projection, b: Projection): LatLon[]
  * reversed trip projects within the hard offset limit and forward projection fails.
  * Each projection still searches monotonically forward along the oriented track.
  */
-export function projectTrip(shape: Shape, stops: readonly LatLon[], stopDistances?: ArrayLike<number>): { shape: Shape; projections: Projection[] } {
-  const projections = projectStops(shape, stops, stopDistances);
-  if (projections.some((p) => p.offset > 100)) {
+export function projectTrip(shape: Shape, stops: readonly LatLon[], stopDistances?: ArrayLike<number>, maxOffset = MAX_OFFSET_M): { shape: Shape; projections: Projection[] } {
+  const projections = projectStops(shape, stops, stopDistances, maxOffset);
+  if (projections.some((p) => p.offset > maxOffset)) {
     const reversed: Shape = { points: [...shape.points].reverse() };
-    const reverseProjections = projectStops(reversed, stops);
-    if (reverseProjections.every((p) => p.offset <= 100)) return { shape: reversed, projections: reverseProjections };
+    const reverseProjections = projectStops(reversed, stops, undefined, maxOffset);
+    if (reverseProjections.every((p) => p.offset <= maxOffset)) return { shape: reversed, projections: reverseProjections };
   }
   return { shape, projections };
 }

@@ -5,6 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildPathGtfs, isDatedPathService, keepForHolidayTimetables, parseCell, parseDatedTitle, parsePathHolidayPages, parsePathSchedule, pathHolidays, stationName, unwrapRow, type OfficialPathGtfs } from "./path-web.ts";
 import { loadFeed, tripsOn, type FeedRules } from "./load-feed.ts";
+import { lookupSegment, type LatLon, type Network } from "@railrouter/core";
+import { compileServiceDay } from "./compile/timetable.ts";
+import { buildGeometry, GeometryCollector } from "./geometry/build.ts";
 import { zipBytes } from "./zip-write.ts";
 
 // Everything below is synthetic: page structure mirrors panynj.gov's page model, but the stations'
@@ -135,6 +138,34 @@ describe("PATH GTFS from the schedule pages", () => {
       assert.deepEqual([...west.stops].map((i) => feed.stopIds[i]), ["s6", "s4", "s2"]);
       assert.equal(west.headsign, "Newark");
       assert.equal(west.shapeId, "W");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("has map lines from the curated shapes, or from the official file's own when it has them", async () => {
+    const network: Pick<Network, "stops"> = { stops: official.stops.map((s) => ({ id: `path:${s.stop_id}`, agency: "path" as const, name: s.stop_name!, lat: Number(s.stop_lat), lon: Number(s.stop_lon), complex: 0 })) };
+    const curated = new Map([["RED", { points: [[40.7, -74.1], [40.75, -74.1]] as LatLon[] }]]);
+    const bend: LatLon = [40.71, -74.1005];
+    const rows = (shapeId: string, points: LatLon[]) => points.map(([lat, lon], i) => ({ shape_id: shapeId, shape_pt_lat: String(lat), shape_pt_lon: String(lon), shape_pt_sequence: String(i + 1) }));
+    const own = [...rows("E", [[40.7, -74.1], bend, [40.72, -74.1], [40.74, -74.1]]), ...rows("W", [[40.75, -74.1], [40.71, -74.1]])];
+    const dir = await mkdtemp(join(tmpdir(), "path-web-"));
+    try {
+      for (const shapes of [[], own]) {
+        // A file without shapes.txt also leaves trips.shape_id empty.
+        const source = { ...official, shapes, trips: shapes.length ? official.trips : official.trips.map((t) => ({ ...t, shape_id: "" })) };
+        const result = buildPathGtfs(parsePathSchedule(weekdayPage, weekendPage), source, "20270105", NO_FLOORS);
+        assert.equal("shapes.txt" in result.files, shapes.length > 0);
+        const zipPath = join(dir, "path-web.zip");
+        await writeFile(zipPath, zipBytes(result.files));
+        const feed = await loadFeed("path-web", zipPath, RULES, ["20261203"]);
+        const collector = new GeometryCollector("path", feed, network, curated);
+        collector.add(compileServiceDay("path", feed, tripsOn(feed, "20261203"), "20261203", "g", new Map(network.stops.map((s, i) => [s.id, i])), new Map([["path:RED", 0]])).timetable);
+        const geometry = await buildGeometry("path", "g", [{ collector, zipPath }], network);
+        assert.deepEqual(geometry.missing, []);
+        assert.ok(Object.keys(geometry.file.segments).length >= 4);
+        assert.equal(lookupSegment(geometry.file, "path:s1", "path:s3")!.some(([lat, lon]) => lat === bend[0] && lon === bend[1]), shapes.length > 0);
+      }
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

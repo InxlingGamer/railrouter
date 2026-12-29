@@ -23,7 +23,7 @@ interface Manifest {
   /** Fare tables of this generation (absent in builds before fares). */
   fares?: string;
   coverage: Record<string, { first?: string; last?: string }>;
-  days: Record<string, Record<string, { file: string; coverage: string }>>;
+  days: Record<string, Record<string, { file: string; coverage: string; feedId?: string }>>;
 }
 
 /** Timetable files per namespace and the agencies they contain. */
@@ -446,7 +446,9 @@ const api = {
     stopById = undefined;
     rules = r as TransferRules;
     inSystem = undefined;
-    return { generation: manifest.generation, builtAt: manifest.builtAt, coverage: manifest.coverage, dates: Object.keys(manifest.days).sort(), feeds: network.feeds.map((f) => ({ id: f.id, fetchedAt: f.fetchedAt })), live: !!rtBase, ms: performance.now() - t0 };
+    // Only feeds that supply a day: a standby's fetch time (e.g. path-web) isn't the timetable's.
+    const supplying = new Set(Object.values(manifest.days).flatMap((day) => Object.values(day).map((e) => e.feedId)));
+    return { generation: manifest.generation, builtAt: manifest.builtAt, coverage: manifest.coverage, dates: Object.keys(manifest.days).sort(), feeds: network.feeds.filter((f) => supplying.has(f.id)).map((f) => ({ id: f.id, fetchedAt: f.fetchedAt })), live: !!rtBase, ms: performance.now() - t0 };
   },
 
   /** Warm the cache for the days around an instant (called while the user types). */

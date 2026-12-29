@@ -7,7 +7,7 @@ import { compileServiceDay } from "../compile/timetable.ts";
 import { loadFeed, type FeedData, type FeedTrip } from "../load-feed.ts";
 import { buildGeometry, evaluateSource, finishGeometry, GeometryCollector } from "./build.ts";
 import { localPoint, pointSegmentDistance, simplify } from "./math.ts";
-import { loadShapes, projectStops, readShapes, sliceShape, type Shape } from "./shapes.ts";
+import { loadShapes, parseCuratedShapes, projectStops, readShapes, sliceShape, type Shape } from "./shapes.ts";
 
 const fixture = new URL("../../test/fixtures/geometry/", import.meta.url);
 const shapes = JSON.parse(readFileSync(new URL("shapes.json", fixture), "utf8").replace(/^\uFEFF/, "")) as Record<string, LatLon[]> & { distanceHints: number[] };
@@ -141,6 +141,58 @@ describe("geometry selection and output", () => {
     expect(result(s).json).toBe(result(reversed).json);
     expect(result(s).gzip.equals(result(reversed).gzip)).toBe(true);
     expect(gunzipSync(result(s).gzip).toString()).toBe(result(s).json);
+  });
+});
+
+describe("curated shapes for a feed without its own", () => {
+  const curated = new Map([["r", curved]]);
+  const ends = [straight.points[0]!, straight.points[2]!];
+  function run(s: ReturnType<typeof setup>, lines: ReadonlyMap<string, Shape>, own = new Map<string, Shape>(), trips = [[s.trip]]) {
+    const collector = new GeometryCollector("path", s.feed, s.network, lines);
+    for (const group of trips) collector.add(timetable(group));
+    return finishGeometry("path", "g", collector.pairs, evaluateSource(collector, own, s.network));
+  }
+  it("draws a trip without a shape from its line's curated one", () => {
+    const output = run(setup(ends, ""), curated);
+    expect(lookupSegment(output.file, "path:0", "path:1")).toEqual(curved.points);
+    expect(output.missing).toEqual([]);
+  });
+  it("allows a curated shape a wider station offset than a feed's own, in both directions", () => {
+    // About 110 m north of the track, like Journal Square in PATH's current file.
+    const north: LatLon = [straight.points[0]![0] + 0.001, straight.points[1]![1]];
+    const stops = [straight.points[0]!, north, straight.points[2]!];
+    for (const points of [stops, [...stops].reverse()]) {
+      const output = run(setup(points, ""), new Map([["r", straight]]));
+      expect(output.missing).toEqual([]);
+      expect(Object.keys(output.file.segments)).toHaveLength(2);
+      expect(run(setup(points, "s"), new Map(), new Map([["s", straight]])).reasons).toMatchObject({ "off-shape": expect.any(Number) });
+    }
+  });
+  it("also covers a shape the feed names but doesn't carry", () => {
+    expect(lookupSegment(run(setup(ends, "absent"), curated).file, "path:0", "path:1")).toEqual(curved.points);
+  });
+  it("lets the feed's own shape win, even over a busier curated pattern", () => {
+    const s = setup(ends, "s");
+    const bare = [{ ...s.trip, tripId: "a", shapeId: undefined }, { ...s.trip, tripId: "b", shapeId: undefined }];
+    s.feed.trips.push(...bare);
+    const output = run(s, curated, new Map([["s", straight]]), [bare, [s.trip]]);
+    expect(lookupSegment(output.file, "path:0", "path:1")).toEqual(ends);
+  });
+  it("reports a line it has no curated shape for, or one that misses the stops, as missing", () => {
+    expect(run(setup(ends, ""), new Map([["other", curved]])).reasons).toEqual({ "no-shape": 1 });
+    expect(run(setup([[40.002, -74], ends[1]!], ""), curated).reasons).toEqual({ "off-shape": 1 });
+  });
+  it("reads the curated file, and refuses a malformed one", () => {
+    expect(parseCuratedShapes("f.json", JSON.stringify({ lines: { r: ends } }))).toEqual(new Map([["r", { points: ends }]]));
+    for (const [text, why] of [["{", /f\.json: not valid JSON/], ["null", /non-empty "lines"/], ['{"lines":[]}', /non-empty "lines"/], ['{"lines":{}}', /non-empty "lines"/],
+      ['{"lines":{"r":[[40,-74]]}}', /line r needs at least two points/], ['{"lines":{"r":[[40,-74],[91,-74]]}}', /line r point 2/], ['{"lines":{"r":[[40,-74],["40",-74]]}}', /line r point 2/]] as const) {
+      expect(() => parseCuratedShapes("f.json", text)).toThrow(why);
+    }
+  });
+  it("has a committed shape for every PATH line", () => {
+    const read = (name: string) => readFileSync(new URL(`../../../../config/${name}`, import.meta.url), "utf8");
+    const { feeds } = JSON.parse(read("agencies.json")) as { feeds: { path: { allowRoutes: string[] } } };
+    expect([...parseCuratedShapes("path-shapes.json", read("path-shapes.json")).keys()].sort()).toEqual([...feeds.path.allowRoutes].sort());
   });
 });
 

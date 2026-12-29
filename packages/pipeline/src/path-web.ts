@@ -1,13 +1,13 @@
 /**
  * PATH's timetable from its own schedule pages (ADR-014).
  *
- * PATH publishes GTFS only now and then (RTAP, PATHGTFS.zip), and its 26B file ended 2026-11-14
- * while the Nov 16 schedule appeared only on panynj.gov. The website's weekday and weekend pages
- * carry the full timetable, train by train and station by station, as tables inside the page
+ * A fallback for dates PATH's official GTFS doesn't cover (it was written when the copy we read
+ * ended 2026-11-14 and the Nov 16 schedule was on the website). The website's weekday and weekend
+ * pages carry the full timetable, train by train and station by station, as tables inside the page
  * model (`<page>.model.json`). This module turns those tables into a GTFS feed (`path-web`).
  *
  * Nothing is invented: every time is a cell from PATH's tables. Stations, lines, directions and
- * map shapes come from the official GTFS: each table must stop at exactly the same stations, in
+ * any map shapes come from the official GTFS (the build's curated shapes cover a file with none): each table must stop at exactly the same stations, in
  * the same order, as trips of one line in that file, or the conversion fails. The tables are
  * PATH's regular schedule, which the build labels "regular schedule only".
  *

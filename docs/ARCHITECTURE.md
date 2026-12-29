@@ -29,7 +29,7 @@ Reference trips used for validation: **Example A**, 9th Street–Congress Street
 
 ## 2. Transit data availability matrix (verified 2026-10-09)
 
-This table is the 2026-10-09 record; current source status is in [DATA_SOURCES.md](DATA_SOURCES.md).
+This table is the 2026-10-09 record; current source status is in [DATA_SOURCES.md](DATA_SOURCES.md). Since 2026-12-29 PATH's static file is read from `panynj.gov/content/dam/path/gtfs/PATH_GTFS.zip`, not the RTAP copy named below, which stopped being updated.
 
 | | Static timetable | Live data | Key? | Train # / headsign / track / cancellations | Update cadence & weekend accuracy | Terms |
 |---|---|---|---|---|---|---|
@@ -75,7 +75,7 @@ This table is the 2026-10-09 record; current source status is in [DATA_SOURCES.m
 | Styling | **Tailwind v4**; CSS transitions and animations with spring easing tokens (ADR-010); no component or animation library | Small amount of JS |
 | Engine | Plain TypeScript in its own package, run in a **Web Worker via Comlink** | The same code runs in the browser, in Node tests and CLIs, and on a paid server later if ever needed |
 | Live feed decoding | Small hand-written protobuf reader with schemas for GTFS-RT + MTA extensions (`packages/realtime/src/decode.ts`) | Much smaller than full protobufjs |
-| Map | **MapLibre GL JS**, loaded only when the map is opened; free OpenFreeMap tiles; route lines from `shapes.txt`, simplified in the pipeline | $0, nothing loads until you open the map |
+| Map | **MapLibre GL JS**, loaded only when the map is opened; free OpenFreeMap tiles; route lines from `shapes.txt` (PATH's file has none: `config/path-shapes.json`, copied from its earlier file), simplified in the pipeline | $0, nothing loads until you open the map |
 | Storage | localStorage (settings, pins) + Cache Storage via the service worker (timetables, app shell) | Device-only |
 | Pipeline | Node 22 + TypeScript; streaming CSV parsing; custom compact binary bundle (delta-encoded varints), gzipped | Fast downloads, fast parsing |
 | Monorepo | pnpm workspaces (via corepack) | Clear package boundaries |
@@ -365,7 +365,7 @@ Phases are reordered because live data is required in the first release: live-da
 |---|---|
 | HBLR boards rarely report a vehicle (BUSDV2) | Countdowns are used only with a vehicle assigned; otherwise HBLR shows as Scheduled |
 | PATH live source is undocumented (ridepath.json) | Isolated adapter + defensive parsing + automatic fallback to Scheduled |
-| PATH publishes its GTFS late; weekend closures may be missing | When it runs out, PATH's schedule pages (including dated holiday pages) supply the timetable (ADR-014); feed-health warns 14 days before PATH coverage ends |
+| PATH publishes its GTFS late, or moves it; weekend closures may be missing | When it runs out, PATH's schedule pages (including dated holiday pages) supply the timetable (ADR-014); feed-health warns 14 days before the official file ends: look for a new address then, not only a new file |
 | Phone download/memory for timetable data | Per-agency split, compact binary format, early go/no-go measurement; fallback to a $5 server using the same engine |
 | Subway RT trip matching quirks | Known NYCT rules; tests on recorded feed snapshots |
 | NJT credentials leaking | Stored only as Worker and Actions secrets and in a gitignored `.env.local`; never committed |

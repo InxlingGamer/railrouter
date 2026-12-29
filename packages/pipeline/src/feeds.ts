@@ -20,8 +20,9 @@ export const FEEDS: readonly FeedSource[] = [
   {
     id: "path",
     label: "PATH",
-    // The former Trillium mirror was plain HTTP and last updated June 2025 (C19 S1): no mirror.
-    urls: ["https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14843/PATHGTFS.zip"],
+    // PATH publishes on panynj.gov; the RTAP copy used before stopped being updated (last file ended
+    // 2026-11-14). No mirror: mirrors are tried in order, so an outage here would swap in an expired file.
+    urls: ["https://www.panynj.gov/content/dam/path/gtfs/PATH_GTFS.zip"],
     agencies: ["path"],
   },
   {
