@@ -49,3 +49,31 @@ export function publicSourcesFor(date: string, sources: readonly CoveredSource[]
   }
   return out;
 }
+
+/**
+ * PATH's converted schedule pages (ADR-014) follow the same handover: the current file on the dates
+ * it covers, the outgoing one only before its first date.
+ */
+function pathWebFile(date: string, sources: readonly CoveredSource[]): CoveredSource | undefined {
+  const current = sources.find((s) => s.feedId === "path-web");
+  return current && sourceForDate(date, current, sources.find((s) => s.feedId === "path-web-prev"));
+}
+
+/**
+ * The converted file that supplies PATH on a date, if any. The official GTFS (or its predecessor)
+ * wins wherever it has the date; a date without trips (a holiday left out) stays without PATH.
+ */
+export function pathWebSourceFor(date: string, sources: readonly CoveredSource[], hasTrips: (feedId: string) => boolean): string | undefined {
+  if (publicSourcesFor(date, sources).some((id) => id === "path" || id === "path-prev")) return undefined;
+  const id = pathWebFile(date, sources)?.feedId;
+  return id && hasTrips(id) ? id : undefined;
+}
+
+/**
+ * Dates inside a converted file's coverage that it deliberately supplies nothing on: no trips
+ * (holidays), or, for the outgoing file, dates the current one has taken over. For the data gate.
+ */
+export function pathWebNoService(dates: readonly string[], feedId: string, sources: readonly CoveredSource[], hasTrips: (date: string) => boolean): string[] {
+  const { first, last } = sources.find((s) => s.feedId === feedId)?.coverage ?? {};
+  return dates.filter((d) => !!first && !!last && first <= d && d <= last && (pathWebFile(d, sources)?.feedId !== feedId || !hasTrips(d)));
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDays, localDateOf } from "@railrouter/core";
-import { keepPredecessor, publicSourcesFor, sourceForDate, stalePredecessor, type CoveredSource } from "./predecessor.ts";
+import { keepPredecessor, pathWebNoService, pathWebSourceFor, publicSourcesFor, sourceForDate, stalePredecessor, type CoveredSource } from "./predecessor.ts";
 import { serviceDateRange } from "./service-calendar.ts";
 
 // Synthetic coverage and trip identities, never imported by production code.
@@ -134,5 +134,43 @@ describe("per-date public source choice", () => {
       expect(selected.filter((id) => id.startsWith("path"))).toHaveLength(1);
       expect(selected.filter((id) => id.startsWith("lirr"))).toHaveLength(1);
     }
+  });
+});
+
+describe("converted PATH pages handover", () => {
+  // The outgoing conversion runs 30 days past its own fetch, well beyond the switch on Jan 24.
+  const web = [source("path", "20260720", "20261114"), source("path-web-prev", "20261116", "20270207"), source("path-web", "20270124", "20270223")];
+  const holidays = new Set(["20270118"]);
+  const hasTrips = (date: string) => () => !holidays.has(date);
+  const chosen = (date: string, sources = web) => pathWebSourceFor(date, sources, hasTrips(date));
+
+  it("uses the outgoing file up to the switch and the current one from it, also where they overlap", () => {
+    expect(chosen("20261228")).toBe("path-web-prev");
+    expect(chosen("20270123")).toBe("path-web-prev");
+    expect(chosen("20270124")).toBe("path-web");
+    expect(chosen("20270207")).toBe("path-web");
+    expect(chosen("20270208")).toBe("path-web");
+    expect(chosen("20270224")).toBe(undefined);
+    expect(chosen("20261115")).toBe(undefined);
+  });
+
+  it("keeps a holiday without trips empty, and yields to the official feed", () => {
+    expect(chosen("20270118")).toBe(undefined);
+    const official = [...web.filter((s) => s.feedId !== "path"), source("path", "20270101", "20270131")];
+    expect(chosen("20270120", official)).toBe(undefined);
+    expect(chosen("20261231", official)).toBe("path-web-prev");
+    expect(chosen("20270201", official)).toBe("path-web");
+  });
+
+  it("supplies nothing from the outgoing file without a current one", () => {
+    expect(chosen("20261228", web.filter((s) => s.feedId !== "path-web"))).toBe(undefined);
+  });
+
+  it("lists as deliberate gaps exactly the covered dates a file can never supply", () => {
+    const dates = ["20261115", "20270118", "20270123", "20270124", "20270207", "20270208"];
+    const noService = (id: string) => pathWebNoService(dates, id, web, (date) => !holidays.has(date));
+    expect(noService("path-web-prev")).toEqual(["20270118", "20270124", "20270207"]);
+    expect(noService("path-web")).toEqual([]);
+    expect(pathWebNoService(dates, "path-web", [source("path-web", "20261116", "20270207")], (date) => !holidays.has(date))).toEqual(["20270118"]);
   });
 });

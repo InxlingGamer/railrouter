@@ -135,7 +135,7 @@ export interface LoadOptions {
    * Those trips only keep the agency's stations, lines and transfers in the network after its
    * timetable runs out (PATH 2026-11-14: otherwise every curated PATH complex fails to resolve and
    * nothing deploys). Day timetables still come only from dates inside `coverage`, so riders get
-   * "timetable unavailable" for the rest; no times are extended (AGENTS rule 4).
+   * "timetable unavailable" for the rest; no times are extended (README rule 4).
    */
   keepLastWeek?: boolean;
 }

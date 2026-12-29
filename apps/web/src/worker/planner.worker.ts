@@ -565,8 +565,8 @@ const PATH_BOARD_HORIZON_MS = 60 * 60_000;
 
 /**
  * Live departures at the search's PATH station (origin first, else destination), for a date PATH has
- * no timetable for (holidays, ADR-014). PATH's feed has no arrival times at a line's last stop, so
- * these stay a board and never become itineraries (rule 4).
+ * no timetable for (e.g. a holiday it hasn't posted a timetable for, ADR-014). PATH's feed has no
+ * arrival times at a line's last stop, so these stay a board and never become itineraries (rule 4).
  */
 async function pathBoardFor(query: PlanQuery, nowMs: number): Promise<PathBoard | undefined> {
   if (!network || !rtBase) return undefined;
@@ -608,13 +608,11 @@ async function planOnce(query: PlanQuery, opts: PlanOptions): Promise<PlanRespon
   const loaded = await Promise.all(dates.map(loadDay));
   const days = new Map<string, ServiceDayTimetable>();
   const missing: { agency: AgencyId; date: string }[] = [];
-  const regular = new Set<AgencyId>();
   const unsaved: string[] = [];
   loaded.forEach((l, i) => {
     if (l.tt) days.set(dates[i]!, l.tt);
     missing.push(...l.missing);
     if (l.unsaved) unsaved.push(dates[i]!);
-    if (i >= 1 && i <= 2) l.regularOnly.forEach((a) => regular.add(a));
   });
   const t1 = performance.now();
   const net = network;
@@ -659,6 +657,12 @@ async function planOnce(query: PlanQuery, opts: PlanOptions): Promise<PlanRespon
   let pathBoard: PathBoard | undefined;
   if (opts.live && rtBase && navigator.onLine && Math.abs(pivot - nowMs) < PATH_BOARD_HORIZON_MS && missing.some((m) => m.agency === "path" && m.date === anchor)) {
     pathBoard = await waited(() => pathBoardFor(query, nowMs));
+  }
+  // "Regular schedule only": the searched date's, plus that of any shown ride's own service day
+  // (an overnight train from the day before, or one on the next day).
+  const regular = new Set(loaded[dates.indexOf(anchor)]!.regularOnly);
+  for (const leg of result.itineraries.flatMap((it) => it.legs)) {
+    if (leg.kind === "transit" && loaded[dates.indexOf(leg.serviceDate)]?.regularOnly.includes(leg.agency)) regular.add(leg.agency);
   }
   return { result, live, regularScheduleOnly: [...regular], unsaved, timings: { loadMs: t1 - t0, planMs, liveMs }, generation: manifest.generation, builtAt: manifest.builtAt, fares: faresFor(result.itineraries), ...(pathBoard ? { pathBoard } : {}) };
 }

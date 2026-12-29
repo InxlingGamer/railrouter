@@ -15,7 +15,8 @@ import { loadFeed, tripsOn, type FeedData, type FeedRules } from "../load-feed.t
 import { buildGeometry, GeometryCollector } from "../geometry/build.ts";
 import { rebaseFeed } from "../rebase-feed.ts";
 import { codeIndex, conflictingRouteIds, conflictingStopIds, resolveCodeRefs } from "../compile/code-refs.ts";
-import { publicSourcesFor } from "../predecessor.ts";
+import { pathWebNoService, pathWebSourceFor, publicSourcesFor } from "../predecessor.ts";
+import { isDatedPathService } from "../path-web.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
 const arg = (name: string) => {
@@ -66,6 +67,7 @@ const SOURCES: { feedId: string; ns: string; optional?: boolean; rules?: string 
   { feedId: "path-prev", ns: "path", optional: true },
   // PATH's regular schedule converted from panynj.gov (ADR-014); only where the official GTFS has no date.
   { feedId: "path-web", ns: "path", optional: true },
+  { feedId: "path-web-prev", ns: "path", optional: true },
   { feedId: "lirr", ns: "lirr" },
   { feedId: "lirr-prev", ns: "lirr", optional: true },
   { feedId: "subway", ns: "subway" },
@@ -124,6 +126,7 @@ const rules = resolveCodeRefs(rawRules, refIndex, refErrors);
 const curated = resolveCodeRefs(rawCurated, refIndex, refErrors);
 
 const publicCoverage = loaded.map((l) => ({ feedId: l.feedId, coverage: l.feed.coverage }));
+const hasTrips = (feedId: string, date: string) => tripsOn(loaded.find((l) => l.feedId === feedId)!.feed, date).length > 0;
 /** Which loaded feeds supply each namespace on a date (ADR-003 #7). */
 function sourcesFor(date: string) {
   const out: { ns: string; feedId: string; feed: FeedData; coverage: "full" | "regular-schedule" }[] = [];
@@ -148,11 +151,12 @@ function sourcesFor(date: string) {
       if ((l.feedId === "njt-hblr-api") !== useApi) continue;
       if (!useApi && !publicIds.includes(l.feedId)) continue;
       out.push({ ns: l.ns, feedId: l.feedId, feed: l.feed, coverage: "full" });
-    } else if (l.feedId === "path-web") {
-      // The official GTFS (or its predecessor) wins wherever it has the date. PATH's holidays have
-      // no trips here: those dates stay "timetable unavailable" rather than showing regular times.
-      if (publicIds.some((id) => id === "path" || id === "path-prev") || !tripsOn(l.feed, date).length) continue;
-      out.push({ ns: l.ns, feedId: l.feedId, feed: l.feed, coverage: "regular-schedule" });
+    } else if (l.feedId === "path-web" || l.feedId === "path-web-prev") {
+      // The official GTFS (or its predecessor) wins wherever it has the date. A holiday without a
+      // timetable of its own has no trips: it stays "timetable unavailable", never regular times.
+      if (pathWebSourceFor(date, publicCoverage, (id) => hasTrips(id, date)) !== l.feedId) continue;
+      const dated = tripsOn(l.feed, date).every((t) => isDatedPathService(t.serviceId));
+      out.push({ ns: l.ns, feedId: l.feedId, feed: l.feed, coverage: dated ? "full" : "regular-schedule" });
     } else if (publicIds.includes(l.feedId)) out.push({ ns: l.ns, feedId: l.feedId, feed: l.feed, coverage: l.feedId.startsWith("subway-base") ? "regular-schedule" : "full" });
   }
   return out;
@@ -221,8 +225,9 @@ const manifest = {
   rules: `${generation}/rules.json`,
   fares: `${generation}/fares.json`,
   coverage: Object.fromEntries(loaded.map((l) => [l.feedId, l.feed.coverage])),
-  // Dates inside path-web's coverage with no PATH timetable on purpose (holidays), for the data gate.
-  noService: Object.fromEntries(loaded.filter((l) => l.feedId === "path-web").map((l) => [l.feedId, dates.filter((d) => l.feed.coverage.first! <= d && d <= l.feed.coverage.last! && !tripsOn(l.feed, d).length)])),
+  // Dates inside a converted PATH file's coverage that it supplies nothing on by design (holidays;
+  // for path-web-prev also dates path-web has taken over), for the data gate.
+  noService: Object.fromEntries(loaded.filter((l) => l.feedId === "path-web" || l.feedId === "path-web-prev").map((l) => [l.feedId, pathWebNoService(dates, l.feedId, publicCoverage, (date) => hasTrips(l.feedId, date))])),
   geometry: {} as Record<string, { file: string; bytes: number; segments: number; missing: number }>,
   days: {} as Record<string, Record<string, { file: string; bytes: number; sha256: string; feedId: string; coverage: string }>>,
 };

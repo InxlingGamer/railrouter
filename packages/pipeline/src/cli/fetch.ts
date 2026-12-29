@@ -3,10 +3,10 @@ import { copyFile, readFile, stat, writeFile } from "node:fs/promises";
 import { addDays, localDateOf } from "@railrouter/core";
 import { join, resolve } from "node:path";
 import { FEEDS } from "../feeds.ts";
-import { fetchFeed, readFeedBody } from "../fetch.ts";
+import { download, fetchFeed, installFeed, prunePredecessor, readFeedBody } from "../fetch.ts";
 import { NjtClient, readEnvFile } from "../njt-client.ts";
 import { GtfsZip } from "../gtfs-zip.ts";
-import { buildPathGtfs, parsePathSchedule, PATH_SCHEDULE_PAGES } from "../path-web.ts";
+import { buildPathGtfs, keepForHolidayTimetables, parsePathHolidayPages, parsePathSchedule, PATH_SCHEDULE_PAGES, PATH_SCHEDULES_INDEX } from "../path-web.ts";
 import { zipBytes } from "../zip-write.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
@@ -31,10 +31,16 @@ async function njtStatic(api: "railgtfs" | "busgtfs", relayName: string): Promis
 for (const feed of FEEDS.filter((f) => only.length === 0 || only.includes(f.id))) {
   const started = performance.now();
   try {
-    const { meta, predecessorActions } = await fetchFeed(feed, rawDir, new Date());
+    const { meta, predecessorActions, keptAfter } = await fetchFeed(feed, rawDir, new Date());
     const ms = Math.round(performance.now() - started);
-    const status = meta.notModified ? "not modified" : `${(meta.bytes / 1e6).toFixed(1)} MB`;
-    console.log(`✔ ${feed.id.padEnd(12)} ${status.padEnd(14)} ${ms} ms  ${meta.url}`);
+    if (keptAfter) {
+      const message = `${feed.id}: download failed, keeping the copy last confirmed ${meta.checkedAt ?? meta.fetchedAt} (${keptAfter.join("; ")})`;
+      console.warn(`⚠ ${message}`);
+      if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Feed download failed::${message.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);
+    } else {
+      const status = meta.notModified ? "not modified" : `${(meta.bytes / 1e6).toFixed(1)} MB`;
+      console.log(`✔ ${feed.id.padEnd(12)} ${status.padEnd(14)} ${ms} ms  ${meta.url}`);
+    }
     for (const action of predecessorActions) console.log(`  ${action}`);
   } catch (err) {
     failed = true;
@@ -113,15 +119,20 @@ if (only.length === 0 || only.includes("njt-hblr-api")) {
  * PATH's timetable from its schedule pages on panynj.gov (ADR-014), converted against the official
  * GTFS in path.zip for stop ids, lines and shapes. Used by the build only on dates the official
  * file doesn't cover. Optional: on any failure the last good copy is kept, and feed-health reports
- * it once its coverage runs low.
+ * it once its coverage runs low. Like the downloaded feeds, a copy that only starts after today
+ * leaves the outgoing one as path-web-prev.
  */
 const PATH_WEB_DAYS = 30;
 if (only.length === 0 || only.includes("path-web")) {
+  const predecessorActions: string[] = [];
   try {
+    const today = localDateOf(Date.now());
+    const prevCoverage = await prunePredecessor("path-web", rawDir, today, predecessorActions);
     const page = async (url: string) => {
-      const res = await fetch(url, { headers: { accept: "application/json", "user-agent": "RailRouter timetable build (+https://railrouter.app)" }, signal: AbortSignal.timeout(60_000) });
-      if (res.status !== 200) throw new Error(`HTTP ${res.status} for ${url}`);
-      return JSON.parse(new TextDecoder().decode(await readFeedBody(res, 32 * 1024 * 1024))) as unknown;
+      const got = await download(url, { headers: { accept: "application/json", "user-agent": "RailRouter timetable build (+https://railrouter.app)" }, timeoutMs: 60_000, maxBytes: 32 * 1024 * 1024 });
+      if ("error" in got) throw new Error(`${got.error} for ${url}`);
+      if (got.res.status !== 200 || !got.body) throw new Error(`HTTP ${got.res.status} for ${url}`);
+      return JSON.parse(new TextDecoder().decode(got.body)) as unknown;
     };
     const schedule = parsePathSchedule(await page(PATH_SCHEDULE_PAGES.weekday), await page(PATH_SCHEDULE_PAGES.weekend));
     const zip = await GtfsZip.open(join(rawDir, "path.zip"), { feed: true });
@@ -131,18 +142,27 @@ if (only.length === 0 || only.includes("path-web")) {
     } finally {
       zip.close();
     }
-    const result = buildPathGtfs(schedule, official, addDays(localDateOf(Date.now()), PATH_WEB_DAYS));
+    // Holiday pages are extra: a problem with them costs only the dates concerned. If none can be
+    // read at all, a copy that still has upcoming holiday timetables is kept rather than replaced.
+    const holidayPages = await page(PATH_SCHEDULES_INDEX)
+      .then((index) => parsePathHolidayPages(index, schedule))
+      .catch((err: Error) => ({ specials: [], pages: 0, notes: [`holiday pages not used: ${err.message}`] }));
+    for (const note of holidayPages.notes) console.warn(`  path-web: ${note}`);
+    const current = await readFile(join(rawDir, "path-web.zip")).then(() => readFile(join(rawDir, "path-web.meta.json"), "utf8")).then((t) => JSON.parse(t) as unknown).catch(() => undefined);
+    if (keepForHolidayTimetables(holidayPages.pages, current, today)) throw new Error(`${holidayPages.notes.join("; ")}, and the current copy has upcoming holiday timetables`);
+    const result = buildPathGtfs({ ...schedule, specials: holidayPages.specials }, official, addDays(today, PATH_WEB_DAYS));
     const body = zipBytes(result.files);
-    await writeFile(join(rawDir, "path-web.zip"), body);
     const meta = {
       id: "path-web", url: PATH_SCHEDULE_PAGES.weekday, sha256: createHash("sha256").update(body).digest("hex"), bytes: body.length, fetchedAt: new Date().toISOString(),
-      effective: schedule.weekday.effective, pagesModified: [schedule.weekday.modified, schedule.weekend.modified], trains: result.tripsByDay, holidays: result.holidays,
+      effective: schedule.weekday.effective, pagesModified: [schedule.weekday.modified, schedule.weekend.modified], trains: result.tripsByDay, holidays: result.holidays, specials: result.specials,
     };
-    await writeFile(join(rawDir, "path-web.meta.json"), JSON.stringify(meta, null, 2));
-    console.log(`✔ path-web     effective ${schedule.weekday.effective} · ${result.tripsByDay.weekday}/${result.tripsByDay.saturday}/${result.tripsByDay.sunday} trains (wkd/sat/sun) · ${result.coverage.first}→${result.coverage.last}  panynj.gov schedule pages`);
+    await installFeed("path-web", rawDir, body, meta, today, prevCoverage, predecessorActions);
+    const specials = result.specials.map((s) => `${s.date} (${s.trains} trains, ${s.page}, modified ${s.modified ?? "?"})`).join(", ");
+    console.log(`✔ path-web     effective ${schedule.weekday.effective} · ${result.tripsByDay.weekday}/${result.tripsByDay.saturday}/${result.tripsByDay.sunday} trains (wkd/sat/sun) · ${result.coverage.first}→${result.coverage.last}  panynj.gov schedule pages${specials ? ` · dated timetables: ${specials}` : ""}`);
   } catch (err) {
     const kept = await stat(join(rawDir, "path-web.zip")).then(() => true, () => false);
     console.error(`✘ path-web: ${(err as Error).message}${kept ? " — keeping the existing copy" : ""}`);
   }
+  for (const action of predecessorActions) console.log(`  ${action}`);
 }
 process.exitCode = failed ? 1 : 0;

@@ -91,7 +91,8 @@ export default function About() {
             Timetables and live data: NJ TRANSIT, MTA (LIRR, NYC Subway), Port Authority of NY &amp; NJ (PATH). Map: ©
             OpenStreetMap contributors, OpenMapTiles, OpenFreeMap. Fares: the agencies’ published fares (see each fare’s
             basis line). When PATH’s timetable file runs out before its next one is published, PATH times come from
-            the timetables on PATH’s website (its regular schedule, without holidays or planned work).
+            the timetables on PATH’s website (its regular schedule plus the holiday timetables it posts; planned work
+            isn’t included).
           </p>
         </Section>
       </main>

@@ -60,4 +60,15 @@ describe("feed health", () => {
     assert.equal(rehearsalDate(coverage, today), "20261116");
     assert.equal(rehearsalDate({ path: { last: "20261101" } }, today), "20261111");
   });
+  it("rehearses PATH's run-out from whichever of its GTFS and schedule pages lasts longer", () => {
+    const path = (official: string, web: string) => ({ path: { last: official }, "path-web": { last: web }, "path-web-prev": { last: "20261111" }, lirr: ok });
+    assert.equal(rehearsalDate(path("20261014", "20261210"), today), "20261212", "lapsed GTFS: the pages' end");
+    assert.equal(rehearsalDate(path("20270101", "20261210"), today), "20270103", "a new GTFS outlasting the pages");
+    assert.equal(rehearsalDate(path("20261120", "20261210"), today), "20261212", "the GTFS ending first is not a run-out");
+  });
+  it("skips feeds that have already ended, and falls back to tomorrow when all have", () => {
+    assert.equal(rehearsalDate({ lirr: { last: "20261101" }, subway: { last: "20261120" } }, today), "20261122");
+    assert.equal(rehearsalDate({ lirr: { last: today }, subway: ok }, today), "20261112", "its last day is still running");
+    assert.equal(rehearsalDate({ path: { last: "20261014" }, "path-web": { last: "20261101" }, lirr: { last: "20261109" } }, today), "20261111");
+  });
 });

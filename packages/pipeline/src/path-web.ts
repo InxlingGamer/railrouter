@@ -9,9 +9,12 @@
  * Nothing is invented: every time is a cell from PATH's tables. Stations, lines, directions and
  * map shapes come from the official GTFS: each table must stop at exactly the same stations, in
  * the same order, as trips of one line in that file, or the conversion fails. The tables are
- * PATH's regular schedule; holidays run special timetables that are not on these pages, so those
- * dates are left out (riders see "timetable unavailable" rather than wrong times), and the build
- * labels every day from this feed "regular schedule only".
+ * PATH's regular schedule, which the build labels "regular schedule only".
+ *
+ * Holidays run special timetables. PATH posts them as separate pages with one list of tables per
+ * date ("Friday, January 1, 2027"). A date whose list is complete and readable gets its own
+ * one-day service from those tables. A holiday without one is left out (riders see "timetable
+ * unavailable" rather than regular times).
  */
 import { addDays } from "@railrouter/core";
 import type { CsvRow } from "./gtfs-zip.ts";
@@ -23,6 +26,9 @@ export const PATH_SCHEDULE_PAGES = {
   weekend: "https://www.panynj.gov/content/path/en/schedules-maps/weekend-schedules.model.json",
 } as const;
 export const PATH_SCHEDULE_PAGE_URL = "https://www.panynj.gov/path/en/schedules-maps.html";
+/** The section's page model embeds every page under it, holiday pages included. */
+export const PATH_SCHEDULES_INDEX = "https://www.panynj.gov/content/path/en/schedules-maps.model.json";
+const HOLIDAY_PAGES = "/path/en/schedules-maps/holidays/";
 
 export type PathDayType = "weekday" | "saturday" | "sunday";
 export const PATH_DAY_TYPES: readonly PathDayType[] = ["weekday", "saturday", "sunday"];
@@ -43,10 +49,21 @@ export interface PathPage {
   effective?: string;
 }
 
+/** PATH's own timetable for one date, from a holiday page. */
+export interface PathSpecialDate {
+  date: string;
+  /** Page name under `schedules-maps/holidays/`. */
+  page: string;
+  /** The page's last-modified timestamp (ISO), if given. */
+  modified?: string;
+  tables: PathTable[];
+}
+
 export interface PathSchedule {
   weekday: PathPage;
   weekend: PathPage;
   tables: PathTable[];
+  specials?: PathSpecialDate[];
 }
 
 /** Website column names → official stop_name. Unknown names fail the conversion. */
@@ -144,6 +161,8 @@ interface ModelNode {
   text?: string;
   accordionLabel?: string;
   date?: string;
+  ":path"?: string;
+  ":children"?: Record<string, ModelNode>;
 }
 
 const children = (n: ModelNode | undefined): ModelNode[] => {
@@ -205,9 +224,105 @@ export function parsePathSchedule(weekdayPage: unknown, weekendPage: unknown): P
   return { weekday: info(wd), weekend: info(we), tables };
 }
 
-// ---- holidays --------------------------------------------------------------------------------
+// ---- holiday pages ---------------------------------------------------------------------------
 
 const ymd = (d: Date) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
+const WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const dayTypeOf = (date: string): PathDayType => { const w = weekdayOf(date); return w === 0 ? "sunday" : w === 6 ? "saturday" : "weekday"; };
+const patternKey = (table: PathTable) => table.stations.join(" → ");
+
+/**
+ * "Friday, January 1, 2027" (a trailing colon is allowed) → 20270101. The year must be written and
+ * the weekday must be that date's: a title is never completed or corrected.
+ */
+export function parseDatedTitle(title: string): string {
+  const m = /^([a-z]+), ([a-z]+) (\d{1,2}), (\d{4}) ?:?$/i.exec(plain(title));
+  const month = m ? MONTHS.indexOf(m[2]!.toLowerCase()) : -1;
+  if (!m || month < 0) throw new Error(`"${title}" is not "<Weekday>, <Month> <D>, <YYYY>"`);
+  const date = `${m[4]}${String(month + 1).padStart(2, "0")}${m[3]!.padStart(2, "0")}`;
+  if (ymd(new Date(Date.UTC(Number(m[4]), month, Number(m[3])))) !== date || WEEKDAY_NAMES[weekdayOf(date)] !== m[1]!.toLowerCase()) throw new Error(`"${title}": the weekday and date don't match`);
+  return date;
+}
+
+/**
+ * The dated timetables of every holiday page in the schedules section's page model. A date is used
+ * only when its list reads completely and has the same lines and directions as the regular weekday
+ * tables, each once, with at least `floor` trains; a list covering only some lines is a partial
+ * change and is never merged. Nothing here throws: what can't be used is described in `notes`.
+ * `pages` counts the holiday pages found, 0 when the index wasn't one we can read.
+ */
+export function parsePathHolidayPages(index: unknown, regular: PathSchedule, floor: number = PATH_WEB_FLOORS.saturday): { specials: PathSpecialDate[]; notes: string[]; pages: number } {
+  const notes: string[] = [];
+  const skip = (what: string, err: unknown) => notes.push(`holiday ${what} not used: ${(err as Error).message}`);
+  const pages: [string, ModelNode][] = [];
+  const walk = (n: ModelNode | undefined) => {
+    for (const [key, child] of Object.entries(n?.[":children"] ?? {})) {
+      const path = child?.[":path"] ?? key;
+      if (child && path.startsWith(HOLIDAY_PAGES)) pages.push([path.slice(HOLIDAY_PAGES.length), child]);
+      walk(child);
+    }
+  };
+  walk(index as ModelNode | undefined);
+  if (!pages.length) skip("pages", new Error(`none found under ${HOLIDAY_PAGES}`));
+
+  const byDate = new Map<string, { page: string; modified: string | undefined; list: ModelNode }[]>();
+  for (const [page, node] of pages) {
+    try {
+      const lists = accordionLists(node);
+      if (!lists.length) throw new Error("no schedule list");
+      for (const list of lists) {
+        try {
+          const date = parseDatedTitle(list.title ?? "");
+          let entries = byDate.get(date);
+          if (!entries) byDate.set(date, (entries = []));
+          entries.push({ page, modified: node.date, list });
+        } catch (err) {
+          skip(`${page} list`, err);
+        }
+      }
+    } catch (err) {
+      skip(page, err);
+    }
+  }
+
+  const wanted = new Set(regular.tables.filter((t) => t.day === "weekday").map(patternKey));
+  const specials: PathSpecialDate[] = [];
+  for (const [date, entries] of [...byDate].sort(([a], [b]) => a.localeCompare(b))) {
+    const where = `${date} (${entries.map((e) => e.page).join(", ")})`;
+    try {
+      const versions = entries.map((e) => children(e.list).map((a) => parseAccordion(dayTypeOf(date), a)));
+      if (new Set(versions.map((v) => JSON.stringify(v.map((t) => JSON.stringify([t.stations, t.rows])).sort()))).size > 1) throw new Error("two lists for this date differ");
+      const tables = versions[0]!;
+      const got = new Set(tables.map(patternKey));
+      if (got.size !== tables.length) throw new Error("a line and direction is listed twice");
+      if (got.size !== wanted.size || [...got].some((k) => !wanted.has(k))) throw new Error(`its ${tables.length} tables are not the regular ${wanted.size} lines and directions (partial or changed list)`);
+      const trains = tables.reduce((n, t) => n + t.rows.length, 0);
+      if (trains < floor) throw new Error(`${trains} trains, below the floor of ${floor}`);
+      const { page, modified } = entries[0]!;
+      specials.push({ date, page, ...(modified ? { modified } : {}), tables });
+    } catch (err) {
+      skip(where, err);
+    }
+  }
+  return { specials, notes, pages: pages.length };
+}
+
+/**
+ * True when the current copy must stand in for a new one: no holiday page could be read at all
+ * (`pages` is 0), and the copy (its meta) has a dated timetable from yesterday on that a new one
+ * would drop. A date that was read and rejected is not covered by this: it is dropped.
+ */
+export function keepForHolidayTimetables(pages: number, meta: unknown, today: string): boolean {
+  const specials = (meta as { specials?: unknown } | null | undefined)?.specials;
+  return pages === 0 && Array.isArray(specials) && specials.some((s: { date?: unknown } | null) => typeof s?.date === "string" && s.date >= addDays(today, -1));
+}
+
+const datedServiceId = (date: string) => `WEB-${date}`;
+/** True for a service built from PATH's timetable for that exact date, not from its regular schedule. */
+export const isDatedPathService = (serviceId: string): boolean => /^WEB-\d{8}$/.test(serviceId);
+
+// ---- holidays --------------------------------------------------------------------------------
+
 /** nth (1-based; -1 = last) weekday (0 = Sunday) of a month. */
 function nthWeekday(year: number, month: number, weekday: number, n: number): string {
   if (n > 0) {
@@ -227,7 +342,8 @@ function withObserved(date: string): string[] {
  * Dates PATH has run special timetables on (its own GTFS named them: "Major Holiday Schedule",
  * New Year's Eve/Day, MLK Jr Day, Presidents Day, July 4th, Labor Day, Day After Thanksgiving),
  * plus Memorial Day (a separate page on panynj.gov) and observed weekdays. Its regular tables
- * don't apply on these days, so this feed has no PATH service then.
+ * don't apply on these days, so this feed has no PATH service then unless a holiday page has a
+ * complete timetable for the date.
  */
 export function pathHolidays(year: number): string[] {
   const dates = [
@@ -261,7 +377,10 @@ export interface PathGtfsResult {
   files: Record<string, string>;
   tripsByDay: Record<PathDayType, number>;
   coverage: { first: string; last: string };
+  /** Holidays left out: no PATH service in this feed. */
   holidays: string[];
+  /** Dates served from a holiday page. */
+  specials: { date: string; page: string; modified?: string; trains: number }[];
 }
 
 /** Minimum trains per day type, about half of the Nov 16 2026 schedule (954 / 519 / 519). */
@@ -308,7 +427,8 @@ function officialPatterns(official: OfficialPathGtfs): Map<string, Pattern[]> {
 
 /**
  * Build the GTFS files. Service runs from each page's effective date (the weekend page has none
- * today, so it takes the weekday page's) through `last`, minus PATH's holidays.
+ * today, so it takes the weekday page's) through `last`, minus PATH's holidays. Each date in
+ * `schedule.specials` within that range runs its own tables instead.
  */
 export function buildPathGtfs(schedule: PathSchedule, official: OfficialPathGtfs, last: string, floors: Record<PathDayType, number> = PATH_WEB_FLOORS): PathGtfsResult {
   const weekdayFrom = schedule.weekday.effective;
@@ -323,22 +443,28 @@ export function buildPathGtfs(schedule: PathSchedule, official: OfficialPathGtfs
   const stopTimes: Record<string, string | number>[] = [];
   const tripsByDay: Record<PathDayType, number> = { weekday: 0, saturday: 0, sunday: 0 };
   const ids = new Set<string>();
-  for (const table of schedule.tables) {
-    const key = table.stations.join(" → ");
+  // Dated tables never widen the coverage: only the regular pages decide where it starts and ends.
+  const specials = (schedule.specials ?? []).filter((s) => s.date >= first && s.date <= last);
+  const services = [
+    ...schedule.tables.map((table) => ({ table, service: serviceId(table.day), label: table.day as string })),
+    ...specials.flatMap((s) => s.tables.map((table) => ({ table, service: datedServiceId(s.date), label: s.date }))),
+  ];
+  for (const { table, service, label } of services) {
+    const key = patternKey(table);
     const pattern = patterns.get(key)?.[0];
     if (!pattern) throw new Error(`PATH ${table.day} "${table.label}": no line in the official PATH GTFS stops at ${key}`);
     for (const row of table.rows) {
       const start = row.find((t) => t !== null)!;
-      const base = `web-${table.day}-${pattern.routeId}-${pattern.directionId}-${gtfsTime(start).slice(0, 5).replace(":", "")}`;
+      const base = `web-${label}-${pattern.routeId}-${pattern.directionId}-${gtfsTime(start).slice(0, 5).replace(":", "")}`;
       let tripId = base;
       for (let n = 2; ids.has(tripId); n++) tripId = `${base}-${n}`;
       ids.add(tripId);
-      trips.push({ route_id: pattern.routeId, service_id: serviceId(table.day), trip_id: tripId, trip_headsign: pattern.headsign, direction_id: pattern.directionId, shape_id: pattern.shapeId });
+      trips.push({ route_id: pattern.routeId, service_id: service, trip_id: tripId, trip_headsign: pattern.headsign, direction_id: pattern.directionId, shape_id: pattern.shapeId });
       row.forEach((t, i) => {
         if (t === null) return;
         stopTimes.push({ trip_id: tripId, arrival_time: gtfsTime(t), departure_time: gtfsTime(t), stop_id: pattern.stopIds[i]!, stop_sequence: i + 1, pickup_type: 0, drop_off_type: 0 });
       });
-      tripsByDay[table.day]++;
+      if (service === serviceId(table.day)) tripsByDay[table.day]++;
     }
   }
   for (const day of PATH_DAY_TYPES) {
@@ -350,8 +476,12 @@ export function buildPathGtfs(schedule: PathSchedule, official: OfficialPathGtfs
   const calendar = PATH_DAY_TYPES.map((day) => ({ service_id: serviceId(day), ...Object.fromEntries(weekdayNames.map((n, i) => [n, flags[day][i]!])), start_date: from[day], end_date: last }));
   const holidays: string[] = [];
   for (let y = Number(first.slice(0, 4)); y <= Number(last.slice(0, 4)); y++) holidays.push(...pathHolidays(y).filter((d) => d >= first && d <= last));
-  const dayTypeOf = (date: string): PathDayType => { const w = weekdayOf(date); return w === 0 ? "sunday" : w === 6 ? "saturday" : "weekday"; };
-  const calendarDates = holidays.filter((d) => d >= from[dayTypeOf(d)]).map((d) => ({ service_id: serviceId(dayTypeOf(d)), date: d, exception_type: 2 }));
+  const dated = new Set(specials.map((s) => s.date));
+  // The regular service stops on holidays and on every dated day; dated days then get their own.
+  const calendarDates = [
+    ...[...new Set([...holidays, ...dated])].sort().filter((d) => d >= from[dayTypeOf(d)]).map((d) => ({ service_id: serviceId(dayTypeOf(d)), date: d, exception_type: 2 })),
+    ...specials.map((s) => ({ service_id: datedServiceId(s.date), date: s.date, exception_type: 1 })),
+  ];
 
   const files: Record<string, string> = {
     "agency.txt": copy(official.agency),
@@ -371,5 +501,8 @@ export function buildPathGtfs(schedule: PathSchedule, official: OfficialPathGtfs
     }]),
   };
   if (official.shapes.length) files["shapes.txt"] = copy(official.shapes);
-  return { files, tripsByDay, coverage: { first, last }, holidays };
+  return {
+    files, tripsByDay, coverage: { first, last }, holidays: holidays.filter((d) => !dated.has(d)),
+    specials: specials.map(({ date, page, modified, tables }) => ({ date, page, ...(modified ? { modified } : {}), trains: tables.reduce((n, t) => n + t.rows.length, 0) })),
+  };
 }

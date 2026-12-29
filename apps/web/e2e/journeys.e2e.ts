@@ -15,8 +15,8 @@ test('depart share link renders a connecting journey, timeline, and map', async 
 });
 
 test('PATH-only search finds PATH trains', async ({ page }) => {
-  // PATH comes from its GTFS or, once that runs out, its website's regular schedule (ADR-014). A
-  // PATH holiday (special timetable, not published as tables) honestly has none: skip, don't fail.
+  // PATH comes from its GTFS or, once that runs out, its website's schedule pages (ADR-014). A holiday
+  // PATH hasn't posted a usable timetable for honestly has none: skip, don't fail.
   test.skip(!timetableOn(nyDate(), 'path'), `no PATH timetable for ${nyDate()} (holiday or feed gap)`);
   await page.goto(searchLink('path-name-journal-square', 'path-33rd', 'depart', '08:00'));
   const card = (await results(page)).first();

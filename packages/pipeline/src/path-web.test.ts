@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildPathGtfs, parseCell, parsePathSchedule, pathHolidays, stationName, unwrapRow, type OfficialPathGtfs } from "./path-web.ts";
+import { buildPathGtfs, isDatedPathService, keepForHolidayTimetables, parseCell, parseDatedTitle, parsePathHolidayPages, parsePathSchedule, pathHolidays, stationName, unwrapRow, type OfficialPathGtfs } from "./path-web.ts";
 import { loadFeed, tripsOn, type FeedRules } from "./load-feed.ts";
 import { zipBytes } from "./zip-write.ts";
 
@@ -147,5 +147,140 @@ describe("PATH GTFS from the schedule pages", () => {
     assert.throws(() => buildPathGtfs(schedule, official, "20270105"), /below the floor/);
     assert.throws(() => buildPathGtfs({ ...schedule, weekday: {} }, official, "20270105", NO_FLOORS), /no "Effective <date>"/);
     assert.throws(() => buildPathGtfs(schedule, official, "20261101", NO_FLOORS), /takes effect 20261116, after 20261101/);
+  });
+});
+
+/** A holiday page as the section's page model embeds it, with one list of tables per date. */
+const holidayPage = (name: string, lists: ReturnType<typeof list>[]) => ({
+  ...page("2026-12-23T17:21:02Z", "<p>Holiday service.</p>", lists),
+  ":path": `/path/en/schedules-maps/holidays/${name}`,
+});
+const index = (...pages: ReturnType<typeof holidayPage>[]) => ({
+  ":path": "/path/en/schedules-maps",
+  ":children": {
+    "/path/en/schedules-maps/weekday-schedules": { ":path": "/path/en/schedules-maps/weekday-schedules", ":items": weekdayPage[":items"] },
+    "/path/en/schedules-maps/holidays": { ":path": "/path/en/schedules-maps/holidays", ":children": Object.fromEntries(pages.map((p) => [p[":path"], p])) },
+  },
+});
+const dated = (title: string, east: string[][] = [["7:00 AM", "7:02 AM", "7:13 AM"]], west: string[][] | null = westRows) =>
+  list(title, [accordion("Newark - Journal Square", EAST, east), ...(west ? [accordion("Journal Square - Newark", WEST, west)] : [])]);
+const regular = () => parsePathSchedule(weekdayPage, weekendPage);
+const read = (...pages: ReturnType<typeof holidayPage>[]) => parsePathHolidayPages(index(...pages), regular(), 2);
+
+describe("PATH holiday pages", () => {
+  it("reads a date only from a title that states it completely and correctly", () => {
+    assert.equal(parseDatedTitle("Friday, January 1, 2027"), "20270101");
+    assert.equal(parseDatedTitle("Monday, May 25, 2026:"), "20260525");
+    assert.throws(() => parseDatedTitle("Thursday, January 1, 2027"), /don't match/);
+    assert.throws(() => parseDatedTitle("Tuesday, February 30, 2027"), /don't match/);
+    assert.throws(() => parseDatedTitle("Friday, January 1"), /is not/);
+    assert.throws(() => parseDatedTitle("Saturday Schedule:"), /is not/);
+  });
+
+  it("takes complete lists from every holiday page under the index", () => {
+    const { specials, notes } = read(
+      holidayPage("new-years-schedule", [dated("Thursday, December 31, 2026"), dated("Friday, January 1, 2027")]),
+      holidayPage("memorial-day", [dated("Monday, May 25, 2026:")]),
+    );
+    assert.deepEqual(notes, []);
+    assert.deepEqual(specials.map((s) => [s.date, s.page, s.modified, s.tables.length]), [
+      ["20260525", "memorial-day", "2026-12-23T17:21:02Z", 2],
+      ["20261231", "new-years-schedule", "2026-12-23T17:21:02Z", 2],
+      ["20270101", "new-years-schedule", "2026-12-23T17:21:02Z", 2],
+    ]);
+  });
+
+  it("drops only the date it can't use, and says why", () => {
+    const { specials, notes } = read(
+      holidayPage("a", [
+        dated("Friday, December 25, 2026"),
+        dated("Tuesday, May 26, 2026:", undefined, null), // only one of the lines: a partial change
+        dated("Thursday, December 31, 2026", [["7:00 AM", "soon", "7:13 AM"]]),
+        dated("Monday, January 1, 2027"),
+        dated("Saturday, January 2"),
+        list("Sunday, January 3, 2027", [accordion("a", EAST, eastRows), accordion("b", EAST, eastRows), accordion("c", WEST, westRows)]),
+        list("Monday, January 4, 2027", [accordion("a", ["Newark Departure", "JSQ Departure"], [["1:00 AM", "1:10 AM"], ["2:00 AM", "2:10 AM"]]), accordion("b", WEST, westRows)]),
+      ]),
+      holidayPage("empty", []),
+    );
+    assert.deepEqual(specials.map((s) => s.date), ["20261225"]);
+    assert.equal(notes.length, 7);
+    for (const [date, reason] of [["20260526", /partial/], ["20261231", /unreadable time/], ["Monday, January 1", /don't match/], ["Saturday, January 2", /is not/], ["20270103", /listed twice/], ["20270104", /partial or changed/], ["empty", /no schedule list/]] as const) {
+      assert.ok(notes.some((n) => n.startsWith("holiday ") && n.includes(date) && reason.test(n)), `${date}: ${notes.join(" | ")}`);
+    }
+    assert.match(parsePathHolidayPages(index(holidayPage("a", [dated("Friday, December 25, 2026")])), regular(), 4).notes[0]!, /below the floor of 4/);
+  });
+
+  it("uses a date given twice only when both lists agree", () => {
+    const same = read(holidayPage("a", [dated("Friday, December 25, 2026")]), holidayPage("b", [dated("Friday, December 25, 2026")]));
+    assert.deepEqual([same.specials.length, same.notes.length], [1, 0]);
+    for (const other of [dated("Friday, December 25, 2026", [["8:00 AM", "8:02 AM", "8:13 AM"]]), dated("Friday, December 25, 2026", undefined, null)]) {
+      const differ = read(holidayPage("a", [dated("Friday, December 25, 2026")]), holidayPage("b", [other]));
+      assert.deepEqual(differ.specials, []);
+      assert.match(differ.notes.join(), /20261225 \(a, b\) not used: two lists for this date differ/);
+    }
+  });
+
+  it("never throws on an index it doesn't recognise", () => {
+    for (const bad of [undefined, null, {}, "<html>"]) {
+      const { specials, notes } = parsePathHolidayPages(bad, regular());
+      assert.deepEqual(specials, []);
+      assert.match(notes.join(), /none found/);
+    }
+  });
+
+  it("keeps a copy with upcoming holiday timetables only when no holiday page can be read", () => {
+    const meta = { specials: [{ date: "20261225" }, { date: "20261231" }, { date: "20270101" }] };
+    for (const bad of [undefined, {}, "<html>", index()]) {
+      const { pages } = parsePathHolidayPages(bad, regular(), 2);
+      assert.equal(pages, 0);
+      assert.equal(keepForHolidayTimetables(pages, meta, "20261229"), true);
+    }
+    // From yesterday on: trains after midnight still belong to it.
+    assert.equal(keepForHolidayTimetables(0, meta, "20270102"), true);
+    assert.equal(keepForHolidayTimetables(0, meta, "20270103"), false, "only past dates left");
+    for (const none of [undefined, null, {}, { specials: [] }, { specials: "20270101" }]) assert.equal(keepForHolidayTimetables(0, none, "20261229"), false);
+    const rejected = read(holidayPage("new-years-schedule", [dated("Friday, January 1, 2027", undefined, null)]));
+    assert.deepEqual([rejected.pages, rejected.specials.length], [1, 0]);
+    assert.equal(keepForHolidayTimetables(rejected.pages, meta, "20261229"), false, "a date that was read and rejected is dropped");
+  });
+
+  it("builds a one-day service per date in place of the regular one, within the regular coverage", async () => {
+    const { specials } = read(holidayPage("h", [
+      dated("Thursday, November 12, 2026"), // before the schedule takes effect
+      dated("Tuesday, December 1, 2026"), // not a holiday: PATH's own page still replaces the regular tables
+      dated("Friday, December 25, 2026"),
+      dated("Friday, January 8, 2027"), // past the last date
+    ]));
+    const result = buildPathGtfs({ ...regular(), specials }, official, "20270105", NO_FLOORS);
+    assert.deepEqual(result.coverage, { first: "20261116", last: "20270105" });
+    assert.deepEqual(result.tripsByDay, { weekday: 3, saturday: 2, sunday: 2 });
+    assert.deepEqual(result.holidays, ["20261126", "20261127", "20261231", "20270101"]);
+    assert.deepEqual(result.specials.map((s) => [s.date, s.page, s.trains]), [["20261201", "h", 2], ["20261225", "h", 2]]);
+    assert.deepEqual(result.files["calendar_dates.txt"]!.trim().split("\n").slice(1), [
+      "WEB-weekday,20261126,2", "WEB-weekday,20261127,2", "WEB-weekday,20261201,2", "WEB-weekday,20261225,2", "WEB-weekday,20261231,2", "WEB-weekday,20270101,2",
+      "WEB-20261201,20261201,1", "WEB-20261225,20261225,1",
+    ]);
+    const dir = await mkdtemp(join(tmpdir(), "path-web-"));
+    try {
+      await writeFile(join(dir, "path-web.zip"), zipBytes(result.files));
+      const feed = await loadFeed("path-web", join(dir, "path-web.zip"), RULES, ["20261201", "20261202", "20261225", "20261231"]);
+      assert.deepEqual(feed.coverage, { first: "20261116", last: "20270105" });
+      for (const date of ["20261201", "20261225"]) {
+        const trips = tripsOn(feed, date);
+        assert.deepEqual(trips.map((t) => t.tripId), [`web-${date}-RED-0-0700`, `web-${date}-RED-1-0600`]);
+        assert.ok(trips.every((t) => isDatedPathService(t.serviceId)));
+      }
+      assert.equal(tripsOn(feed, "20261202").length, 3);
+      assert.ok(tripsOn(feed, "20261202").every((t) => !isDatedPathService(t.serviceId)));
+      assert.equal(tripsOn(feed, "20261231").length, 0, "a holiday without its own list stays empty");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("tells dated services from regular ones", () => {
+    assert.equal(isDatedPathService("WEB-20270101"), true);
+    for (const id of ["WEB-weekday", "WEB-saturday", "20270101", "WEB-2027010"]) assert.equal(isDatedPathService(id), false, id);
   });
 });

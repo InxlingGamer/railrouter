@@ -50,7 +50,7 @@ function frame(parts: { name: string; body: unknown }[]): Uint8Array {
   return bytes;
 }
 
-function worker(board = false) {
+function worker(board = false, regularDates: string[] = []) {
   let now = at(23, 40);
   let reply: Uint8Array | Error = frame([]);
   let api: PlannerApi | undefined;
@@ -71,7 +71,10 @@ function worker(board = false) {
       if (reply instanceof Error) throw reply;
       return new Response(reply.slice());
     }
-    if (input.endsWith("manifest.json")) return Response.json(manifest);
+    if (input.endsWith("manifest.json")) {
+      const days = Object.entries(manifest.days).map(([d, day]) => [d, regularDates.includes(d) ? { "njt-rail": { ...day["njt-rail"]!, coverage: "regular" } } : day]);
+      return Response.json({ ...manifest, days: Object.fromEntries(days) });
+    }
     if (input.endsWith("fares.json")) return new Promise<Response>(() => {});
     if (input.endsWith("rules.json")) return Response.json({ floorSec: 300, pairs: [] });
     if (input.endsWith("network.gz")) return new Response(gzipSync(JSON.stringify(net)));
@@ -184,6 +187,33 @@ describe("worker recovery", () => {
       assert.equal((await w.api.plan(query())).result.itineraries.length, 1);
       for (const file of ["manifest.json", "network.gz", "rules.json", "fares.json"]) assert.ok(w.signals.has(`/data/${file}`), file);
     } finally { clearTimeout(timer); }
+  });
+});
+
+describe("worker regular-schedule-only notice", () => {
+  const notice = async (regularDates: string[], q = query()) => {
+    const w = worker(false, regularDates); await w.api.init("/data/", "");
+    const response = await w.api.plan(q);
+    return { rides: response.result.itineraries.length, regular: response.regularScheduleOnly };
+  };
+  const reversed = (): core.PlanQuery => ({ ...query(), originStops: query().destinationStops, destinationStops: query().originStops });
+
+  it("ignores a regular-only previous day when no shown ride belongs to it", async () => {
+    assert.deepEqual(await notice(["20261012"]), { rides: 1, regular: [] });
+    assert.deepEqual(await notice(["20261012"], reversed()), { rides: 0, regular: [] });
+  });
+
+  it("reports an overnight ride from a regular-only previous day", async () => {
+    assert.deepEqual(await notice([date], query(core.wallClockToMs("20261014", 0, 10))), { rides: 1, regular: ["njt-rail"] });
+  });
+
+  it("reports a ride on a regular-only next day", async () => {
+    assert.deepEqual(await notice([date], query(core.wallClockToMs("20261012", 23, 40))), { rides: 1, regular: ["njt-rail"] });
+  });
+
+  it("reports a regular-only searched day, with or without results", async () => {
+    assert.deepEqual(await notice([date]), { rides: 1, regular: ["njt-rail"] });
+    assert.deepEqual(await notice([date], reversed()), { rides: 0, regular: ["njt-rail"] });
   });
 });
 

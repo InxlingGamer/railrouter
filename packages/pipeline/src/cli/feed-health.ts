@@ -64,19 +64,23 @@ export function assessFeeds(coverage: Record<string, { first?: string; last?: st
 }
 
 /**
- * The date the CI expiry rehearsal pretends it is: two days after the soonest-ending required feed
- * runs out (never before tomorrow), so that feed has no timetable "today" or "tomorrow". Ignores
- * predecessors and the short-horizon HBLR API, and judges the subway by its later file.
+ * The date the CI expiry rehearsal pretends it is: two days after the soonest run-out among the
+ * required feeds still running, so that railway has no timetable "today" or "tomorrow". A feed that
+ * has already ended is past its run-out and doesn't count. The subway's two files, and PATH's GTFS
+ * and schedule pages (path-web), each supply one railway, which runs out at the later of its two.
+ * Ignores predecessors and the short-horizon HBLR API. With every feed ended, tomorrow.
  */
 export function rehearsalDate(coverage: Record<string, { first?: string; last?: string }>, today: string): string {
-  const subwayLast = [coverage.subway?.last, coverage["subway-base"]?.last].filter(Boolean).sort().at(-1);
+  const later = (...ids: string[]) => ids.map((id) => coverage[id]?.last).filter(Boolean).sort().at(-1);
+  const subwayLast = later("subway", "subway-base");
+  const pathLast = later("path", "path-web");
   const lasts = Object.entries(coverage)
     .filter(([feed]) => !feed.endsWith("-prev") && feed !== "njt-hblr-api")
-    .map(([feed, cov]) => (feed.startsWith("subway") ? subwayLast : cov.last))
-    .filter((d): d is string => !!d).sort();
-  const soonest = lasts[0] ?? today;
-  const date = addDays(soonest, 2);
-  return date > today ? date : addDays(today, 1);
+    .map(([feed, cov]) => (feed.startsWith("subway") ? subwayLast : feed.startsWith("path") ? pathLast : cov.last))
+    .filter((d): d is string => !!d);
+  const running = lasts.filter((d) => d >= today).sort();
+  if (lasts.length && !running.length) return addDays(today, 1);
+  return addDays(running[0] ?? today, 2);
 }
 
 export function summaryMarkdown(h: FeedHealth, generation: string): string {
@@ -104,7 +108,7 @@ export function issueBody(h: FeedHealth, generation: string, runUrl: string): st
     "An agency's published timetable is about to run out (or has). CI opened this issue and keeps it up to date; it closes it by itself once every feed has at least 14 days of service again.",
     "",
     summaryMarkdown(h, generation), "",
-    "**What riders see:** past a feed's last date the site says “timetable unavailable” for that railway. Times are never extended or made up (AGENTS rule 4). Every other railway keeps updating; the pre-deploy data gate does not block on a feed that has simply run out.",
+    "**What riders see:** past a feed's last date the site says “timetable unavailable” for that railway. Times are never extended or made up (README rule 4). Every other railway keeps updating; the pre-deploy data gate does not block on a feed that has simply run out.",
     "",
     "**What to do:** usually nothing. The fetcher checks every 4 hours and picks up the agency's next file automatically, even one dated in the future (the outgoing file is kept as `-prev`). If the end date is close and nothing has appeared:",
     "1. Check the source by hand: `corepack pnpm feeds:fetch <feed>`, then look at `calendar.txt` / `calendar_dates.txt`.",
