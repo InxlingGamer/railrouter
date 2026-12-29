@@ -2,6 +2,8 @@
 name = "railrouter-rt"
 main = "src/index.ts"
 compatibility_date = "2026-09-01"
+# Readable stack traces in relay logs (Wrangler stopped uploading source maps by default in 4.17x).
+upload_source_maps = true
 
 # Served at rt.railrouter.app (Worker custom domain on the railrouter.app zone). The workers.dev
 # address stays enabled for older clients; the Cache API (20 s feed cache, per-IP budget) works on
