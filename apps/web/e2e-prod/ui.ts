@@ -23,17 +23,38 @@ export interface Card {
 }
 export interface Timeline {
   text: string;
-  /** The timeline without agency alert notes (<details>), which quote the agency (e.g. "cross-honored on the 126 bus"). */
+  /** The timeline without agency alert text, which may quote the agency (e.g. "cross-honored on the 126 bus"). */
   railText: string;
   times: string[];
   connectionsMin: number[];
+  /** Each change's label (lib/transfer-label.ts) with its "N min to connect"; same order as connectionsMin. */
+  connections: Connection[];
   agencies: string[];
   fare: string | null;
 }
 
+export interface Connection { label: string; minutes: number }
+
+/** The suite searches with default settings (plan.ts sets no `wx`): 2 extra minutes on walks. */
+const DEFAULT_WALK_EXTRA_MIN = 2;
+
+/**
+ * Smallest "N min to connect" README rule 2 (ADR-008) allows for a change, read from its label;
+ * undefined when the label isn't one transferLabel writes. PATH 33rd St <-> Penn Station (walk +
+ * 5 min) is not checked: the label alone doesn't say where the walk starts.
+ */
+export function minimumConnection(label: string): number | undefined {
+  if (label === 'Change trains here') return 5; // Same stop: 300 s.
+  const walk = /^Walk ~(\d+) min to \S/.exec(label);
+  // The walk and the time to connect are rounded to whole minutes separately: allow 1 minute.
+  if (walk) return Number(walk[1]) + DEFAULT_WALK_EXTRA_MIN - 1;
+  if (/^Change to \S/.test(label)) return DEFAULT_WALK_EXTRA_MIN; // Another stop, no walking time.
+  return undefined;
+}
+
 /** Selectors deliberately follow ItineraryCard markup; never access React/worker data. */
 export async function readCard(article: Locator): Promise<Card> {
-  const header = article.locator(':scope > button');
+  const header = article.locator(':scope > div > button'); // Inside the card's rim wrapper.
   const text = await header.innerText();
   const clockRow = header.locator(':scope > div').filter({ hasText: '→' });
   const clockText = await clockRow.locator(':scope > div').first().innerText();
@@ -70,7 +91,7 @@ function departureDate(card: Card, search: Search, nowMs: number): string {
 export function checkCard(card: Card, search: Search, index: number, nowMs: number): Finding[] {
   const findings: Finding[] = [];
   const fail = (invariant: string, detail: string) => findings.push({ invariant, detail, card: index + 1 });
-  if (!card.provenance) fail('provenance', 'Missing Scheduled times / Live times tag (AGENTS rule 4)');
+  if (!card.provenance) fail('provenance', 'Missing Scheduled times / Live times tag (README rule 4)');
   if (!card.pills.length) fail('line-pills', 'No transit line pills rendered');
   // ItineraryCard maps transitLegs; engine/itinerary.ts counts transits.length - 1.
   // Transfer/walk-only legs have no pills, so this identity remains valid for connecting walks.
@@ -78,7 +99,7 @@ export function checkCard(card: Card, search: Search, index: number, nowMs: numb
     fail('transfer-count', `${card.transfers} transfers but ${card.pills.length} transit pills`);
   }
   if (card.transfers !== null && card.transfers > 0 && !card.connection) fail('connection-label', 'Missing Comfortable / OK / Tight connection label');
-  if (/\bbus\b/i.test(card.text) || card.pills.some((p) => /\bbus\b/i.test(p.name))) fail('rail-only', 'Rendered card contains bus (AGENTS rule 1)');
+  if (/\bbus\b/i.test(card.text) || card.pills.some((p) => /\bbus\b/i.test(p.name))) fail('rail-only', 'Rendered card contains bus (README rule 1)');
   const pair = clocks(card.clockText);
   if (pair.length !== 2 || card.durationMin === null) {
     fail('clock-format', `Cannot parse the two clocks or duration: ${card.clockText} / ${card.duration}`);
@@ -103,17 +124,17 @@ export function checkCard(card: Card, search: Search, index: number, nowMs: numb
   return findings;
 }
 
-/** Text of an element without agency alert notes (<details>): the app's own words only. */
+/** Text of an element without the agency's alert text (AlertNote, never expanded here): the app's own words only. */
 export function withoutAlerts(el: Element): string {
   const clone = el.cloneNode(true) as HTMLElement;
-  clone.querySelectorAll('details').forEach((node) => node.remove());
+  clone.querySelectorAll('.rr-alert-clamp').forEach((node) => node.remove());
   return clone.innerText ?? clone.textContent ?? '';
 }
 
 export async function readTimeline(first: Locator): Promise<Timeline> {
-  const toggle = first.locator(':scope > button');
+  const toggle = first.locator(':scope > div > button');
   if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
-  const list = first.locator(':scope > div > ol');
+  const list = first.locator('ol'); // A card's only ordered list: its timeline.
   await list.waitFor({ state: 'visible', timeout: 5_000 });
   const times = await list.locator(':scope > li > div.tabular').evaluateAll((els) => els.map((el) => {
     // LiveClock's struck timetable is not the effective time a rider connects on.
@@ -123,9 +144,15 @@ export async function readTimeline(first: Locator): Promise<Timeline> {
   }));
   const text = await list.innerText();
   const railText = await list.evaluate(withoutAlerts);
-  const fare = first.getByRole('region', { name: 'Fare estimate', exact: true });
+  // TransferStep items are the ones without a clock column.
+  const connections = await list.locator(':scope > li:not(:has(> div.tabular))').evaluateAll((els) => els.flatMap((el) => {
+    const wait = /(\d+) min to connect/.exec(el.textContent ?? '');
+    if (!wait) return [];
+    return [{ label: el.querySelector('span.min-w-0.flex-1')?.textContent?.trim() ?? '', minutes: Number(wait[1]) }];
+  }));
+  const fare = first.getByRole('region', { name: /^Fare estimate/ });
   return {
-    text, railText, times, connectionsMin: [...text.matchAll(/(\d+) min to connect/g)].map((m) => Number(m[1])),
+    text, railText, times, connectionsMin: connections.map((c) => c.minutes), connections,
     agencies: [...new Set(text.split('\n').map((s) => s.trim()).filter((s) => ['NJT', 'HBLR', 'PATH', 'LIRR', 'SUBWAY'].includes(s)))],
     fare: await fare.count() ? await fare.innerText() : null,
   };
@@ -134,8 +161,10 @@ export async function readTimeline(first: Locator): Promise<Timeline> {
 export function checkTimeline(timeline: Timeline, first: Card, search: Search): Finding[] {
   const findings: Finding[] = [];
   const fail = (invariant: string, detail: string) => findings.push({ invariant, detail, card: 1 });
-  for (const minutes of timeline.connectionsMin) {
-    if (minutes < 5) fail('transfer-floor', `${minutes} min to connect; AGENTS rule 2 requires >= 5`);
+  for (const { label, minutes } of timeline.connections) {
+    const minimum = minimumConnection(label);
+    if (minimum === undefined) fail('transfer-label', `Cannot read the change "${label}" (${minutes} min to connect)`);
+    else if (minutes < minimum) fail('transfer-floor', `${minutes} min to connect for "${label}"; README rule 2 requires >= ${minimum}`);
   }
   if (first.transfers !== null && first.transfers > 0 && !timeline.connectionsMin.length) fail('transfer-floor', 'Connecting itinerary has no rendered min to connect values');
   if (timeline.times.length !== first.pills.length * 2) fail('timeline-clock-format', `${timeline.times.length} ride clocks for ${first.pills.length} pills`);

@@ -1,10 +1,10 @@
 // Node 22+ strips these pure TypeScript helpers without launching esbuild or a browser.
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import JourneyReporter from '../reporter.ts';
 import { searches, skipReason } from '../plan.ts';
-import { checkCard, checkTimeline } from '../ui.ts';
+import { checkCard, checkTimeline, minimumConnection } from '../ui.ts';
 import { addDays, clocks, durationMinutes, nextDate, wallCandidates } from '../time.ts';
 
 const base = JSON.parse(readFileSync(new URL('./fixtures/ui.json', import.meta.url), 'utf8'));
@@ -26,6 +26,15 @@ check('120 unique searches and two late-night no-service controls', () => {
   assert.equal(plan.filter((s) => s.expectNoService).length, 2);
   assert.equal(new Set(plan.map((s) => s.slot)).size, 6);
   assert.ok(plan.filter((s) => s.slot.startsWith('dst')).some((s) => s.fold === 2));
+});
+check('fall-back slot is the next first Sunday of November, today included', () => {
+  const slot = (at) => searches(Date.parse(at)).find((s) => s.slot.startsWith('dst'));
+  assert.equal(slot('2026-10-12T16:00:00Z').slot, 'dst-2026-11-01');
+  assert.equal(slot('2026-11-01T16:00:00Z').date, '2026-11-01');
+  const later = slot('2026-12-29T17:00:00Z');
+  assert.equal(later.slot, 'dst-2027-11-07');
+  assert.ok(later.url.includes('at=2027-11-07T01%3A30'));
+  assert.equal(slot('2027-11-07T16:00:00Z').date, '2027-11-07');
 });
 check('calendar date addition through DST and weekend selection', () => {
   assert.equal(addDays('2026-10-31', 1), '2026-11-01');
@@ -64,26 +73,55 @@ check('DST elapsed time uses EDT/EST, not clock subtraction', () => {
   const request = { ...search, date: '2026-11-01', atMs: Date.parse('2026-11-01T05:00:00Z') };
   assert.deepEqual(findings({ dayText: 'Sun, Nov 1', clockText: '1:30 AM EDT → 1:15 AM EST', duration: '45 min', durationMin: 45 }, request), []);
 });
-check('timeline chronology and five-minute floor', () => {
-  const card = { ...structuredClone(base) };
-  checkCard(card, search, 0, now);
-  const timeline = { text: '', times: ['8:00 AM', '8:30 AM'], connectionsMin: [], agencies: [], fare: null };
+const card = { ...structuredClone(base) };
+checkCard(card, search, 0, now);
+const timeline = { text: '', times: ['8:00 AM', '8:30 AM'], connectionsMin: [], connections: [], agencies: [], fare: null };
+const changes = (label, minutes) => checkTimeline({ ...timeline, connectionsMin: [minutes], connections: [{ label, minutes }] }, card, search);
+check('timeline chronology and missing connections', () => {
   assert.deepEqual(checkTimeline(timeline, card, search), []);
   assert.ok(has(checkTimeline({ ...timeline, times: ['8:30 AM', '8:00 AM'] }, card, search), 'timeline-order'));
-  assert.ok(has(checkTimeline({ ...timeline, connectionsMin: [4] }, card, search), 'transfer-floor'));
+  assert.ok(has(checkTimeline(timeline, { ...card, transfers: 1 }, search), 'transfer-floor'));
 });
-check('real copied station ids and coverage skip planning', () => {
-  const root = new URL('../../../../../../', import.meta.url);
-  const manifest = JSON.parse(readFileSync(new URL('data/build/manifest.json', root), 'utf8'));
-  const stations = JSON.parse(readFileSync(new URL(`data/build/${manifest.stations}`, root), 'utf8')).stations;
-  const plan = searches(now);
-  for (const s of plan) {
-    for (const id of [s.journey.from, s.journey.to]) assert.ok(stations.some((station) => station.id === id), id);
+check('same-stop, walking and zero-walk connection minimums', () => {
+  assert.deepEqual(changes('Change trains here', 5), []);
+  assert.ok(has(changes('Change trains here', 4), 'transfer-floor'));
+  // A walk has no five-minute floor: the walk + 2 extra minutes, less 1 for rounding.
+  assert.deepEqual(changes('Walk ~1 min to another platform', 3), []);
+  assert.deepEqual(changes('Walk ~1 min to another platform', 2), []);
+  assert.ok(has(changes('Walk ~1 min to another platform', 1), 'transfer-floor'));
+  assert.deepEqual(changes('Walk ~5 min to Penn Station (LIRR)', 6), []);
+  assert.ok(has(changes('Walk ~5 min to Penn Station (LIRR)', 5), 'transfer-floor'));
+  assert.deepEqual(changes('Change to another platform', 2), []);
+  assert.ok(has(changes('Change to Newark (PATH)', 1), 'transfer-floor'));
+  for (const label of ['', 'Walk to Newark', 'Stay on board']) {
+    assert.equal(minimumConnection(label), undefined);
+    assert.ok(has(changes(label, 30), 'transfer-label'));
   }
-  assert.equal(skipReason(plan[0], manifest, stations), undefined);
-  assert.ok(skipReason(plan.find((s) => s.slot.startsWith('dst')), manifest, stations));
-  assert.equal(skipReason(plan[0], { ...manifest, days: {} }, stations), 'No built timetable for njt-rail on 2026-10-13');
 });
+check('coverage skip planning', () => {
+  const request = searches(now)[0]; // njt-ez (NJ Transit only) to ny-penn (several agencies).
+  const stations = [{ id: request.journey.from, agencies: ['njt-rail'] }, { id: request.journey.to, agencies: ['njt-rail', 'lirr'] }];
+  const manifest = {
+    coverage: { 'njt-rail-api': { first: '20261012', last: '20261031' } },
+    days: { 20261013: { 'njt-rail': { feedId: 'njt-rail-api', coverage: 'full' } } },
+  };
+  assert.equal(skipReason(request, manifest, stations), undefined);
+  assert.equal(skipReason({ ...request, date: '2026-11-01' }, manifest, stations), 'Outside published coverage for njt-rail (njt-rail-api)');
+  assert.equal(skipReason(request, { ...manifest, days: {} }, stations), 'No built timetable for njt-rail on 2026-10-13');
+});
+// The repository root. data/build is gitignored and rebuilt daily, so it may be absent.
+const root = new URL('../../../../', import.meta.url);
+const manifestUrl = new URL('data/build/manifest.json', root);
+if (existsSync(manifestUrl)) {
+  check('journey station ids exist in the local data/build', () => {
+    const manifest = JSON.parse(readFileSync(manifestUrl, 'utf8'));
+    const { stations } = JSON.parse(readFileSync(new URL(`data/build/${manifest.stations}`, root), 'utf8'));
+    const ids = searches(now).flatMap((s) => [s.journey.from, s.journey.to]);
+    assert.deepEqual([...new Set(ids)].filter((id) => !stations.some((station) => station.id === id)), []);
+  });
+} else {
+  console.log('SKIP journey station ids: no local data/build');
+}
 check('incremental reporter reads file attachments and preserves failed/skipped links', () => {
   const output = fileURLToPath(new URL('../out/helper-report-check/', import.meta.url));
   mkdirSync(output, { recursive: true });

@@ -1,5 +1,5 @@
 import journeys from './journeys.json' with { type: 'json' };
-import { nextDate, nyDate, wallCandidates } from './time.ts';
+import { addDays, nextDate, nyDate, wallCandidates } from './time.ts';
 
 export const ORIGIN = 'https://railrouter.app';
 export interface Journey { from: string; to: string; why: string }
@@ -16,17 +16,25 @@ export interface Search {
   expectNoService: boolean;
 }
 
+/** US clocks fall back on the first Sunday of November: the next one on or after `today`. */
+function nextFallBack(today: string): string {
+  const sunday = (year: number) => addDays(`${year}-11-01`, (7 - new Date(`${year}-11-01T12:00:00Z`).getUTCDay()) % 7);
+  const year = Number(today.slice(0, 4));
+  return sunday(year) >= today ? sunday(year) : sunday(year + 1);
+}
+
 export function searches(nowMs: number): Search[] {
   const today = nyDate(nowMs);
   const weekday = nextDate(today, false);
   const weekend = nextDate(today, true);
+  const fallBack = nextFallBack(today);
   const slots = [
     { name: 'weekday-am', date: weekday, time: '08:00', mode: 'depart' },
     { name: 'weekday-midday', date: weekday, time: '12:00', mode: 'depart' },
     { name: 'weekend-afternoon', date: weekend, time: '15:00', mode: 'depart' },
     { name: 'late-night', date: weekday, time: '01:30', mode: 'depart' },
     { name: 'arrive-weekday', date: weekday, time: '09:00', mode: 'arrive' },
-    { name: 'dst-2026-11-01', date: '2026-11-01', time: '01:30', mode: 'depart' },
+    { name: `dst-${fallBack}`, date: fallBack, time: '01:30', mode: 'depart' },
   ] as const;
   return journeys.flatMap((journey, index) => {
     const selected = [index % 6, (index + 2) % 6, (index + 4) % 6];

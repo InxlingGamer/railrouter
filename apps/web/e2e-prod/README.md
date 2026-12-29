@@ -32,7 +32,8 @@ multi-transfer cards and first-card agencies are summarized in the report.
 
 Each pair gets three distinct modes by rotating indices `i`, `i+2`, `i+4` modulo
 six: next weekday 08:00, next weekday 12:00, next weekend 15:00, next weekday
-01:30, next weekday arrive-by 09:00, and 2026-11-01 at 01:30. The DST slot alternates
+01:30, next weekday arrive-by 09:00, and the next clock fall-back date (first Sunday
+of November, today included) at 01:30. The DST slot alternates
 between the first and second occurrence via `fold=2`, as `share-search.ts` defines.
 All calendar dates come from today's New York date; adding days is calendar
 arithmetic, not 24-hour epoch increments. `C27_RUN_AT` snapshots startup time for
@@ -51,8 +52,8 @@ GTFS bundle's feed ID. Always require the requested date in `manifest.days`.
 Multi-agency endpoints do not require every possible agency to have coverage.
 Intermediate services are determined by the UI; unexpected timetable-unavailable
 states are findings. Coverage skips have individual date/reason/share links.
-In the copied generation November 1 is beyond the built range, so DST slots skip;
-they run automatically once production publishes applicable bundles.
+DST slots skip while the fall-back date is beyond the built range; they run
+automatically once production publishes applicable bundles.
 
 ## Checks and source rules
 
@@ -68,16 +69,26 @@ explicit metadata exception. DOM selectors follow `ItineraryCard.tsx` and
 | Day attribution | `lib/day.ts` displays Tomorrow or weekday/month/day for later departures. The requested year anchors calendar labels. |
 | Pills, transfers, walking minutes, connection label, fare text | `ItineraryCard.tsx`, `LinePill.tsx`, `Fare.tsx`. Fare absence is recorded as null; HBLR-only totals can be absent. Fare values are never asserted against invented prices. |
 | Transfer count equals transit pills minus one | `ItineraryCard.tsx` maps `transitLegs`; `packages/engine/src/itinerary.ts` sets `transfers: transits.length - 1`. Connecting walks have no pills and do not break this identity. |
-| Scheduled times / Live times on every card | `ItineraryCard.tsx` provenance branch; AGENTS rule 4. |
-| No bus text in visible page/cards/timeline or line names | AGENTS rule 1. Any hit is reported, including agency alerts, for investigation. No agency-name exemptions are currently needed. |
-| Expanded first card: every displayed connection >= 5 min; ride clocks non-decreasing inside the card's elapsed interval | AGENTS rule 2; `TransferStep` rounds `availableSec / 60`. `RideStep` and `LiveClock` show effective ride clocks; struck scheduled alternatives are excluded. Midnight rollover cannot conceal a reversed timeline. |
+| Scheduled times / Live times on every card | `ItineraryCard.tsx` provenance branch; README rule 4. |
+| No bus text in visible page/cards/timeline or line names | README rule 1. Agency alert text is left out, since it quotes the agency. No other exemptions are currently needed. |
+| Expanded first card: every displayed connection meets the minimum for its label (below); ride clocks non-decreasing inside the card's elapsed interval | README rule 2, ADR-008; `lib/transfer-label.ts`; `TransferStep` rounds `availableSec / 60`. `RideStep` and `LiveClock` show effective ride clocks; struck scheduled alternatives are excluded. Midnight rollover cannot conceal a reversed timeline. |
 | Restored origin/destination/date/time/mode; DST occurrence | `share-search.ts`, `search-input.ts`. Search bounds account for `fold=2`. |
-| Console errors, page exceptions, CSP events/messages, validator rejection, rendered error/unavailable states, 20-second result timeout | AGENTS rule 5; `App.tsx` error/result states. No failures are suppressed for deliberately blocked traffic, because no traffic is blocked. |
+| Console errors, page exceptions, CSP events/messages, validator rejection, rendered error/unavailable states, 20-second result timeout | README rule 5; `App.tsx` error/result states. No failures are suppressed for deliberately blocked traffic, because no traffic is blocked. |
 | Generation metadata and a generation change during navigation | Production `/data/manifest.json`; report the preflight and page-observed IDs. |
 
-The suite checks the displayed five-minute floor; it cannot prove a hidden
-600-second PATH/Penn requirement or unrounded transfer seconds from UI text alone.
-The independent production validator remains responsible for those hard rules.
+Connection minimums, with the default settings the suite searches with:
+
+| Change label | Displayed "N min to connect" |
+| --- | --- |
+| `Change trains here` (same stop) | N >= 5 |
+| `Walk ~M min to …` | N >= M + 1: the walk plus 2 extra minutes, allowing 1 because M and N are rounded separately |
+| `Change to …` (another stop, no walking time) | N >= 2 |
+| Anything else | reported as `transfer-label` |
+
+A walk has no five-minute floor. The suite does not check PATH 33rd St <-> Penn
+Station (walk + 5 min), because the change label alone does not say where the walk
+starts, and it cannot check unrounded transfer seconds from UI text. The
+independent production validator remains responsible for those hard rules.
 
 ## Reports and validation
 
@@ -106,17 +117,15 @@ corepack pnpm exec tsc -p apps/web/e2e-prod/tsconfig.json
 node --experimental-strip-types apps/web/e2e-prod/test/helper-checks.mjs
 ```
 
-The root typecheck currently includes only `apps/web/e2e/**/*.ts` and the local
-Playwright config. The owned standalone tsconfig verifies the production suite
-with the same strict base options. For normal root coverage, add
-`apps/web/e2e-prod/**/*.ts` and `apps/web/playwright.prod.config.ts` to root
-`tsconfig.json`'s include list. This task does not edit that unowned file.
+The root typecheck includes this suite and `playwright.prod.config.ts`; the
+standalone tsconfig checks just these files with the same strict base options.
 
-The 15 helper checks use explicitly synthetic UI and reporter examples under
-`test/fixtures/` and the copied station index. They check date rotation, both DST
-folds, nonexistent spring times, midnight, bounds, rounding, provenance, rail-only
-text, transfer counting/floor, timeline order, station IDs, coverage handling and
-incremental reporting of file/body attachments.
+The 17 helper checks use explicitly synthetic UI, manifest and reporter examples.
+They check date rotation, the fall-back date, both DST folds, nonexistent spring times, midnight,
+bounds, rounding, provenance, rail-only text, transfer counting, connection
+minimums, timeline order, coverage handling and incremental reporting of file/body
+attachments. When a local `data/build` exists, one more check confirms that every
+station id in `journeys.json` is in its station index; otherwise it prints `SKIP`.
 They do not launch a browser or access the network. On the first production run,
 verify selector extraction, all five agencies/direct/multi-transfer
 observations, no-service controls, any skips, and the generated JSON/Markdown.
