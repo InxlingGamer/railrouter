@@ -16,18 +16,20 @@ Reference trips used for validation: **Example A**, 9th Street–Congress Street
 |---|---|
 | Hosting | **$0**: static site with routing in the browser. Cloudflare Pages + a free Cloudflare Worker relay for live feeds + a scheduled GitHub Actions timetable build |
 | Accounts | None. Favorites, recents, pins and settings are stored on each device (localStorage) |
-| Locations | Station autocomplete (names + aliases) + "use my location" (nearest stations, estimated walk) |
+| Locations | Station autocomplete (names + aliases) + "use my location" (nearest stations, with their distance) |
 | Mobile | Responsive site + installable PWA |
 | Live data | **Required in the first release.** Shipped only after timetable-only routing passes its tests; each agency is labeled Live or Scheduled |
 | NJT account | NJ TRANSIT developer API account (RailData, GTFS-Rail, BUSDATA, GTFS-BUS) for NJT rail and HBLR live data and the NJT developer timetables; credentials only as secrets |
 | Transfer minimums | Same stop: 5 min. Walking between stops: walk + the rider's extra time (0–15 min, default 2). PATH 33rd St ↔ NY Penn: at least walk + 5 min. Agency minimums still apply (ADR-008) |
-| Ranking | Earliest arrival first. Fastest / Fewest transfers / Most comfortable labels shown only when they're genuinely different routes |
+| Ranking | Earliest arrival first (arrive-by: latest departure first). Fastest / Fewest transfers / Most comfortable labels; one route can carry more than one |
 | Scope | NJT Rail, HBLR, PATH, LIRR, Subway. No other rail for now (configurable later). **Never buses.** |
 | Routing engine | Our own RAPTOR engine in TypeScript (my decision as architect, explained in §4). OpenTripPlanner (OTP) used only as a local cross-check |
 
 ---
 
 ## 2. Transit data availability matrix (verified 2026-10-09)
+
+This table is the 2026-10-09 record; current source status is in [DATA_SOURCES.md](DATA_SOURCES.md).
 
 | | Static timetable | Live data | Key? | Train # / headsign / track / cancellations | Update cadence & weekend accuracy | Terms |
 |---|---|---|---|---|---|---|
@@ -51,10 +53,10 @@ Reference trips used for validation: **Example A**, 9th Street–Congress Street
  agency feeds → │ pipeline: fetch → validate → normalize → filter (no bus) → station complexes │
                 │ → transfers (curated + computed) → compile per-agency, per-service-day       │
                 │ bundles + stations.json + shapes → manifest.json → deploy to CF Pages        │
-                │ + feed-health check (fails/opens issue when any feed expires in < 14 days)   │
+                │ + feed-health check (opens/updates an issue when a feed ends within 14 days) │
                 └──────────────────────────────────────────────────────────────────────────────┘
  Browser (PWA)
-  ├─ UI thread: Next.js static export (React 19, Tailwind v4, shadcn/ui)
+  ├─ UI thread: Next.js static export (React 19, Tailwind v4)
   ├─ Web Worker: engine (RAPTOR + rules + validator + ranking) + realtime overlay
   ├─ localStorage: favorites, recents, pins, settings
   └─ Service worker (hand-written, ADR-006): app shell + current data generation, offline
@@ -62,7 +64,7 @@ Reference trips used for validation: **Example A**, 9th Street–Congress Street
  Cloudflare Worker (free, rt.railrouter.app): /rt?feeds=a,b,c (allow-listed feeds in one framed
  response; origin check, per-IP budget) and /static/* (NJT static GTFS for CI, shared key)
   - passes raw protobuf/JSON through, edge-cached 20 s (stays within the free 10 ms CPU limit)
-  - stores NJT credentials as secrets and caches the NJT token (24 h); the browser never sees them
+  - stores NJT credentials as secrets and keeps the NJT token until NJT rejects it; the browser never sees them
 ```
 
 ### Tech stack and why
@@ -70,14 +72,14 @@ Reference trips used for validation: **Example A**, 9th Street–Congress Street
 | Layer | Choice | Why |
 |---|---|---|
 | UI | **Next.js (Pages Router since ADR-011, webpack build, `output: 'export'`) + React 19 + TypeScript (strict)** | Static export runs on Cloudflare Pages for free with no server |
-| Styling | **Tailwind v4 + shadcn/ui (Radix)**; CSS transitions + View Transitions; `motion` only where it earns it | Small amount of JS, accessible building blocks |
+| Styling | **Tailwind v4**; CSS transitions and animations with spring easing tokens (ADR-010); no component or animation library | Small amount of JS |
 | Engine | Plain TypeScript in its own package, run in a **Web Worker via Comlink** | The same code runs in the browser, in Node tests and CLIs, and on a paid server later if ever needed |
 | Live feed decoding | Small hand-written protobuf reader with schemas for GTFS-RT + MTA extensions (`packages/realtime/src/decode.ts`) | Much smaller than full protobufjs |
 | Map | **MapLibre GL JS**, loaded only when the map is opened; free OpenFreeMap tiles; route lines from `shapes.txt`, simplified in the pipeline | $0, nothing loads until you open the map |
 | Storage | localStorage (settings, pins) + Cache Storage via the service worker (timetables, app shell) | Device-only |
-| Pipeline | Node 22 + TypeScript; streaming CSV parsing; custom compact binary bundle (typed arrays + string table, brotli) | Fast downloads, fast parsing |
+| Pipeline | Node 22 + TypeScript; streaming CSV parsing; custom compact binary bundle (delta-encoded varints), gzipped | Fast downloads, fast parsing |
 | Monorepo | pnpm workspaces (via corepack) | Clear package boundaries |
-| Tests | Vitest (+ bench), fast-check (property tests), Playwright (+ axe), Lighthouse CI | |
+| Tests | Vitest, fast-check (property tests), Playwright (+ axe); engine benchmark and Lighthouse as report-only CI jobs | |
 
 ### Repository layout
 
@@ -85,36 +87,39 @@ Reference trips used for validation: **Example A**, 9th Street–Congress Street
 railrouter/
   apps/web/          Next.js UI, service worker, worker bootstrap
   apps/edge/         Cloudflare Worker: live-feed relay + NJT token handling
-  packages/core/     shared data model, time/service-day helpers, config schemas (zod)
-  packages/engine/   RAPTOR, transfer rules, arrive-by, ranking, validator
+  packages/core/     shared data model, time/service-day helpers, timetable encoding
+  packages/engine/   RAPTOR, transfer rules, arrive-by, ranking, realtime overlay
   packages/realtime/ GTFS-RT decode, per-agency providers, trip matching, overlay
   packages/pipeline/ fetch/normalize/compile, station complexes, feed-health check
+  packages/fares/    fare estimates
+  packages/verify/   independent validator and brute-force reference solver
   config/            complexes.json, rules.json, agencies.json, hblr-board-codes.json, fares/
   tools/otp-check/   local OpenTripPlanner cross-check harness (never deployed)
+  tools/             also bench/ (benchmarks), dev-relay/ (local relay), njt-fares/ (NJT fare collection)
   docs/              ARCHITECTURE.md, DATA_SOURCES.md, RUNBOOK.md, decisions/ (ADRs)
 ```
 
 ### The nine responsibilities, separated
 
 1. UI → `apps/web`
-2. Station search → `packages/core/stations` + client index
-3. Data acquisition → `pipeline/fetch`, `apps/edge`
-4. Normalization → `pipeline/normalize`
-5. Inter-agency station and transfer mapping → `pipeline/complexes` + `config/complexes.json`
-6. Journey planning → `engine/raptor`
-7. Live data → `realtime/*`
-8. Ranking and validation → `engine/rank`, `engine/validate`
-9. Caching and monitoring → service worker / Cache Storage / edge cache / feed-health job
+2. Station search → `apps/web/src/lib/stations.ts` (over the `stations.json` the pipeline builds)
+3. Data acquisition → `packages/pipeline/src/fetch.ts`, `packages/pipeline/src/cli/fetch.ts`, `apps/edge`
+4. Normalization → `packages/pipeline/src/load-feed.ts`
+5. Inter-agency station and transfer mapping → `packages/pipeline/src/compile/network.ts` + `config/complexes.json`
+6. Journey planning → `packages/engine/src/plan.ts`, `packages/engine/src/raptor.ts`
+7. Live data → `packages/realtime`, `packages/engine/src/overlay.ts`
+8. Ranking and validation → `packages/engine/src/rank.ts`, `packages/verify/src/validate.ts`
+9. Caching and monitoring → `apps/web/src/sw/` (service worker, Cache Storage), `apps/edge/src/relay.ts` (edge cache), `packages/pipeline/src/cli/feed-health.ts`
 
 ### Common internal data model (`packages/core`)
 
-- **Agency**: `id` (`njt-rail | njt-hblr | path | lirr | subway`), mode, timezone, liveCapabilities.
-- **StationComplex** (what you pick): id, name, aliases, locality, lat/lon, agencies, `stops[]`.
-- **Stop**: one feed's platform or station. Stops in the same complex are **never merged**. They're linked only by transfers.
-- **Route** (color, short/long name, mode ∈ {rail, lightrail, subway}), **Trip** (serviceId, headsign, trainNumber, directionId, blockId, patternId), **Pattern** (stop sequence).
-- **Transfer**: `{fromStop, toStop, walkSec, requiredSec, kind: same-platform|in-station|street, source}`.
-- **Itinerary / Leg / TransferLeg**: every time carries `{scheduled, predicted?, source, fetchedAt}`.
-- **RealtimeProvider** interface: `fetch() → {tripUpdates, stopPredictions, alerts, sourceTimestamp, coverage}`. Adding or improving an agency's live feed means adding an adapter; the routing code doesn't change.
+- **AgencyInfo**: `id` (`njt-rail | njt-hblr | path | lirr | subway`), name, shortName, color.
+- **StationComplex** (what you pick): id, name, aliases, formerIds, locality, lat/lon, agencies, `stops[]`.
+- **StopInfo**: one feed's platform or station. Stops in the same complex are **never merged**. They're linked only by transfers.
+- **RouteInfo** (color, short/long name, mode ∈ {rail, lightrail, subway}), **TripMeta** (id, route, headsign, trainNumber, directionId), **Pattern** (stop sequence, stop flags, its trips and their times).
+- **Transfer**: `{from, to, walkSec, requiredSec, kind: same-stop|in-station|street, source, rule?}`.
+- **Itinerary / TransitLeg / TransferLeg** (`itinerary.ts`): every stop time is `{scheduledMs, predictedMs?, source, observedAtMs?}`.
+- **Live data**: the matchers in `packages/realtime` turn each agency's source into trip updates, and the engine applies them as overrides (`packages/engine/src/overlay.ts`). Adding or improving a live feed means changing its matcher and the web worker that calls it; the routing code doesn't change.
 
 ---
 
@@ -130,24 +135,23 @@ railrouter/
 **Algorithm:**
 - **Range-RAPTOR with multiple criteria**: each round is one more transit leg. This naturally gives the best trade-offs between arrival time and number of transfers.
 - Run across a departure window (default 2 h) to collect several departures, including "next train if I miss this one".
-- **Arrive-by** runs the same search backwards over a time-reversed timetable to find the latest departure.
+- **Arrive-by** is a forward search bounded by the deadline. It first looks for departures within the window before the deadline, then doubles that lookback (up to 8 h) until something is found.
 
 **Service days and overnight:**
-- Each search builds a timeline from the bundles for D-1, D and D+1:
+- Each search builds a timeline from the bundles for D-1, D and D+1 (arrive-by also loads D-2):
   - D-1 trips with times past 24:00 are shifted by −86,400 s.
   - D+1 trips are shifted by +86,400 s.
 - Service is resolved from `calendar` + `calendar_dates` (holidays come from the feeds themselves).
 - Times use GTFS's "noon minus 12 h" rule in America/New_York, so DST transition days are correct. **DST ends 2026-11-01**, which becomes a dedicated test.
 - All displayed times are in New York time regardless of the device's time zone.
 
-**Stay-seated:** if one trip continues as another (same `block_id`, continuous at the same stop), that's one vehicle. It doesn't count as a transfer and has no minimum.
+**Stay-seated:** not implemented. Every change between trips is a transfer with its minimum, even where the agency's `block_id` suggests the same vehicle continues.
 
-**Bus exclusion, enforced at three layers:**
-1. The pipeline keeps only allow-listed routes with route_type ∈ {0, 1, 2}. This also catches bus substitutions and shuttle buses inside rail and subway feeds.
-2. The engine asserts every leg's mode is allowed.
-3. The validator rejects any bus leg. A test fixture includes a faster bus that must never appear.
+**Bus exclusion, enforced at two layers:**
+1. The pipeline keeps only allow-listed routes whose route_type is listed for that feed in `config/agencies.json` (0, 1, 2 and, for NJ Transit rail, extended rail types such as 113). Bus substitutions listed on rail routes are dropped at load.
+2. The validator rejects any bus leg. A test fixture includes a faster bus that must never appear.
 
-**Live trips added by an agency are only accepted on allow-listed routes.**
+**Trips that an agency's live feed adds are not routed** (ADR-004 amendment).
 
 ---
 
@@ -162,7 +166,7 @@ different stops: earliest boarding = arrival + max(walk + rider's extra time, wa
 
 - **Same-stop transfers** (including same-agency, e.g. HBLR→HBLR at Hoboken or PATH→PATH at Journal Square) need ≥ 5 min. Walks between stops need walk + the rider's extra time (0–15 min, default 2), with no 5-minute floor (ADR-008). Only staying seated on the same vehicle is exempt.
 - **Special rule:** `config/rules.json` sets PATH 33rd St ↔ the NY Penn complex (NJT, LIRR, and the 1/2/3 and A/C/E subway stops) to **at least walk + 300 s** (`walkPlusSec`), or walk + the rider's extra time if larger.
-- **Curated walks in `config/complexes.json`**, about 60 pairs, each with walk time, source and notes:
+- **Curated walks in `config/complexes.json`**, each with walk time, source and optional note:
   - Hoboken Terminal: HBLR ↔ PATH ↔ NJT (separate stops with real walk times, never treated as the same platform)
   - Exchange Place and Newport/Pavonia (HBLR ↔ PATH)
   - Newark Penn (PATH ↔ NJT)
@@ -175,8 +179,8 @@ different stops: earliest boarding = arrival + max(walk + rider's extra time, wa
   - Atlantic Terminal ↔ subway
   - Grand Central Madison ↔ subway
   - Woodside (LIRR ↔ 7)
-  - Each pair is checked against walking times computed by the local OTP street graph built from OpenStreetMap.
-- **Computed street transfers:** other stops within the max-walk radius get haversine distance × 1.35 at 1.25 m/s, flagged "estimate".
+  - `tools/otp-check` compares these walks with walking times from a local OTP street graph built from OpenStreetMap.
+- **Computed street transfers:** other stops within 400 m get haversine distance × 1.35 at 1.25 m/s, flagged "estimate".
 - Transfers that break the rules are **never generated**. Separately, every returned itinerary is **re-checked** by the validator, a different code path:
   - each trip actually serves the boarding stop before the alighting stop, on that service date
   - times only increase along the journey
@@ -186,19 +190,19 @@ different stops: earliest boarding = arrival + max(walk + rider's extra time, wa
   If an itinerary fails, it's dropped and logged as an engine bug.
 - **Connection risk:** spare = available − required.
   - Tight: under 3 min spare. OK: 3–9 min. Comfortable: 10 min or more.
-  - With live data, spare is recalculated from predicted times. If it falls below required, the connection is flagged as broken and a replan is offered.
+  - With live data, searches are routed on predicted times, so options that no longer make a connection aren't offered. On a saved journey (ADR-009), a connection with less than the required time is flagged At risk (Likely missed if it's shorter than the walk), and the rider can use Find another way.
 
 ---
 
 ## 6. Ranking
 
-1. Collect every valid itinerary found across the departure window, then remove duplicates that share the same sequence of routes and transfer points.
-2. **Default order: earliest arrival.** Tie-breaks: fewer transfers, then larger minimum spare, then less walking, then later departure.
-3. Labels, each shown only if it's a different itinerary:
+1. Collect every valid itinerary found across the departure window, remove duplicates (same trips, boarding and alighting stops), and drop any option that another one beats on departure, arrival, transfers and spare time.
+2. **Default order: earliest arrival.** Tie-breaks: fewer transfers, then larger minimum spare, then less walking, then later departure. Arrive-by lists the latest departure first.
+3. Labels (one itinerary can carry more than one):
    - **Fastest**: the top result.
    - **Fewest transfers**: the minimum transfer count; earliest arrival among ties.
-   - **Most comfortable**: the largest minimum spare among itineraries arriving within 20 min of the fastest (configurable).
-4. "Later departures" lists the next feasible options. No alternatives are invented.
+   - **Most comfortable**: the largest minimum spare among itineraries arriving within 20 min of the fastest (configurable), shown only if that spare is at least 5 min or there are no transfers.
+4. Up to 8 options are listed, plus any labelled one. No alternatives are invented.
 
 ---
 
@@ -209,20 +213,20 @@ different stops: earliest boarding = arrival + max(walk + rider's extra time, wa
 | LIRR | GTFS-RT TripUpdates matched by trip_id (match rate checked in task 4); MTA extension for track | Live: delay, track, cancellations |
 | Subway | NYCT GTFS-RT; NYCT trip-ID matching rules (route + origin time + direction) | Live |
 | NJT Rail | GTFS-RT TripUpdates by trip_id + RailData for track/status at boarding station | Live |
-| HBLR | BUSDATA `mode=HBLR` stop predictions, matched to scheduled trips by route/direction/headsign/time (±4 min) | Live where matched, otherwise Scheduled |
-| PATH | ridepath.json countdowns at the boarding and transfer stations, matched to scheduled trips by line/headsign/time (±4 min). Delay is carried forward to later stops. A missing expected train on the countdown board marks it as possibly not running | "Live estimate" |
+| HBLR | BUSDV2 `getBusDV` stop boards, matched to the scheduled departure by stop, destination and exact scheduled minute; used only when a vehicle is assigned (ADR-004) | "Live estimate" where matched, otherwise Scheduled |
+| PATH | ridepath.json station countdowns, matched by station, line color and destination. A countdown is used only if exactly one scheduled departure is within reach (countdown from 2 min before to 8 min after it). It adjusts only that departure, never later stops, and a missing countdown changes nothing (ADR-004) | "Live estimate" |
 
 **How live data is applied:**
-- Live changes are layered over the timetable without copying all of it: delays, skipped stops, cancellations, and added trips (allow-listed routes only).
+- Live changes are layered over the timetable without copying all of it: delays, skipped stops and cancellations (trips the feed adds are not routed).
 - Then the search is re-run (about 50 ms).
 
-**Live journey mode:**
+**Live journey mode (ADR-009):**
 - Countdown to the next departure.
 - Refreshes every 30 s while the page is visible.
-- Per-agency "updated Xs ago" chips.
-- Connection-risk banner, a replan button, and manual refresh.
+- Live labels carry their age.
+- Warnings for cancellations and at-risk connections, and Find another way.
 
-Per NJT's terms, NJT live data older than 60 s is marked as possibly not real-time.
+NJ Transit's terms ask that riders be told when data is more than a minute old. In search results, the live chips for train feeds show the data's age, and data older than 90 s is marked as old.
 
 ---
 
@@ -230,36 +234,35 @@ Per NJT's terms, NJT live data older than 60 s is marked as possibly not real-ti
 
 **Identity:**
 - Transit-map language: thin colored route lines, station-dot markers, numbers that line up in columns (Geist + Geist Mono).
-- Calm neutral surfaces with subtle layered glass only on the search card and the mobile map sheet.
+- Calm neutral surfaces: frosted-rim cards and solid-frost buttons, with no blur (ADR-010).
 - Light and dark themes using CSS variables.
 - Line colors come from GTFS `route_color`. **No agency logos or MTA bullets**: those need a license, so we use our own pill style.
 
 **Home:**
 - One large search card:
   - From and To, with a swap button
-  - Depart at / Arrive by control
-  - Date and time, with a **Now** chip
+  - **Leave now** / Depart at / Arrive by control
+  - Date and time (for Depart at and Arrive by)
   - **Search** button
 - An "Options" section, collapsed by default:
   - extra time on walks (0–15 min, default 2)
   - max walk
   - max transfers
-  - optimize-for
-- Favorites and recent searches as chips.
+- Pinned commutes and recent trips below the card; favorite and recent stations are suggested in the autocomplete.
 
 **Autocomplete:**
 - Runs entirely on the device: prefix > word-prefix > fuzzy matching, with alias, favorite and recent boosts.
-- Each result shows its agency pills and town to keep similar names apart:
+- Each result shows its line pills and town to keep similar names apart:
   - *Penn Station, New York* vs *Newark Penn*
   - *Union (NJT)* vs *Union Sq* vs *Union Tpke*
   - *33 St (PATH)* vs *34 St–Herald Sq*
 
 **Results:**
-- A hero summary:
-  - departs in **N min** (countdown)
+- Each option card shows:
+  - leave in **N min** (countdown) or the departure time
   - depart → arrive and total duration
   - number of transfers and walking time
-  - a Live/Scheduled badge with freshness
+  - whether its times are Live or Scheduled (feed freshness chips sit above the list)
 - Option cards with Fastest / Fewest / Comfortable badges and a strip of segments sized by time: `HBLR → PATH → Walk → LIRR`.
 - Expanding a card shows a **vertical timeline**:
   - each leg as a colored line with boarding and alighting stops
@@ -282,13 +285,13 @@ Per NJT's terms, NJT live data older than 60 s is marked as possibly not real-ti
 
 | Metric | Target | How measured |
 |---|---|---|
-| Home page LCP | ≤ 1.2 s desktop; ≤ 2.0 s Lighthouse mobile (slow 4G, mid-tier phone) | Lighthouse CI on every PR |
+| Home page LCP | ≤ 1.2 s desktop; ≤ 2.0 s Lighthouse mobile (slow 4G, mid-tier phone) | Lighthouse report-only job in CI (local server); production measured by hand |
 | JS on first load for modern browsers (excluding the routing worker, map and the `noModule` polyfills) | app-owned code ≤ 20 KB gz; total ratchet in CI (150 KB on 2026-10-12; 127 KB since ADR-011, 2026-10-20: Pages Router + webpack, first load 124.6 KB). Floors measured for ADR-011: App Router 129.5–132 KB, Pages Router 108–110 KB, plain React 67.6 KB. | `apps/web/scripts/js-budget.mjs` (gating) |
-| INP / CLS | < 100 ms / < 0.05 | Lighthouse + web-vitals in development |
-| Autocomplete keystroke → results | ≤ 30 ms | Vitest bench + Playwright trace |
-| Timetable data for one day, all 5 systems | target ≤ 1.5 MB brotli, hard cap 3 MB; split per agency; only changed parts re-downloaded | pipeline size report (fails CI over the cap) |
-| Bundle parse → ready | ≤ 300 ms on a mid-range phone | in-browser benchmark page |
-| Route search (depart-at, 2 h window) | p95 ≤ 150 ms in the worker on a phone, ≤ 40 ms on desktop | Vitest bench on real bundles + device check |
+| INP / CLS | < 100 ms / < 0.05 | Not gated; CLS measured by hand with Lighthouse, INP not measured automatically |
+| Autocomplete keystroke → results | ≤ 30 ms | Not measured automatically |
+| Timetable data for one day, all 5 systems | target ≤ 1.5 MB gzip, ceiling 3 MB; split per agency | sizes printed by `data:build`; not enforced |
+| Bundle parse → ready | ≤ 300 ms on a mid-range phone | Not measured automatically |
+| Route search (depart-at, 2 h window) | p95 ≤ 150 ms in the worker on a phone, ≤ 40 ms on desktop | `corepack pnpm bench` on real bundles (report only) + device check |
 | Live refresh | ≤ 1 request per agency per 30 s, only while visible | Worker logs |
 
 **Measured 2026-10-12 (C12/C13):** first-load JS 146.8 KB gz (framework 131.8 + app 15.0). Engine on desktop Node, real bundles (`corepack pnpm bench`): after C16 depart p50/p95 5.8/34 ms, arrive-by 7.0/31 ms (was 6.6/52 and 9.2/47; 40 ms desktop target met; phone not yet measured). Lighthouse mobile against the uncompressed local server: performance 86, accessibility 98, LCP 4.3 s. **Production** (https://railrouter.app, compressed; Lighthouse 13 mobile, simulated throttling, 3 runs on 2026-10-12): performance 96–100, LCP 1.08–1.57 s, TBT ≤ 8 ms, CLS ≤ 0.011. The mobile LCP target is met; the local 4.3 s comes from the uncompressed test server. E2E: 22 Playwright cases incl. axe and offline gate every deploy.
@@ -302,11 +305,13 @@ Per NJT's terms, NJT live data older than 60 s is marked as possibly not real-ti
 - **Decisions** are recorded as ADRs in `docs/decisions/`.
 - **Two independent implementations check each other:** the itinerary validator and brute-force reference solver in `packages/verify` are written from the spec and share no code with the engine. Every itinerary shown is re-checked by the validator.
 - **Reviews:** engine, transfer-rule and realtime changes get an adversarial review before they merge.
-- **Gates:** nothing merges without `typecheck`, the full Vitest suite and the browser E2E suite passing; CI repeats them on every push and before every deploy.
+- **Gates:** nothing merges without `typecheck`, the full Vitest suite and the browser E2E suite passing; CI repeats them on every push to `main` and before every deploy.
 
 ---
 
 ## 11. Phases & milestones
+
+These phases are complete and kept as a record; the product is live at https://railrouter.app.
 
 Phases are reordered because live data is required in the first release: live-data work starts in parallel early, but never ships before timetable-only routing is proven.
 
@@ -323,40 +328,34 @@ Phases are reordered because live data is required in the first release: live-da
 
 ## 12. Testing strategy
 
-**Deterministic fixtures:** small hand-made GTFS sets under `packages/engine/test/fixtures/`, clearly mock and never used in production. They cover:
+**Deterministic fixtures:** small hand-made networks, timetables and feeds under `packages/verify/test/fixtures/` and other packages' `test/fixtures/` folders, clearly mock and never used in production. The tests cover:
 - Arrive 2:15, next train 2:18 → rejected, takes the next train ≥ 2:20.
-- The 10-min 33rd St → Penn rule, including a 9-min walk-only gap being rejected.
+- The PATH 33rd St → Penn pair rule, in both directions.
 - A missed train leads to the next departure.
 - Weekday vs weekend calendars and holidays (calendar_dates).
 - An overnight trip across midnight, plus D-1 trips with times past 24:00.
 - The DST changeover day.
 - Cancellation (RT fixture), a delay that breaks a connection leading to a replan, and missing or stale RT falling back to scheduled.
-- Duplicate or similar station names.
 - Arrive-by.
 - No service (an empty result with the reason).
 - **Bus exclusion**: a faster bus route present in the fixture is never used.
-- Staying seated via block_id.
+- No stay-seated exemption: a change between trips is always a transfer.
 - Same-stop transfers, same agency included, still ≥ 5 min; walks need walk + the rider's extra time.
 
 **Property tests (fast-check):** on random small networks, every itinerary passes the validator, and RAPTOR's earliest arrival equals a brute-force reference search.
 
-**Real-feed tests (pinned):** extracted subsets of real feeds for fixed dates. Examples A and B must produce valid multi-agency itineraries, and each trip must serve its stops in the right order on that date.
+**Real-feed checks:** the pre-deploy data gate (`corepack pnpm data:gate`) plans and validates journeys for every agency on the built timetables, and the E2E suite searches the real feeds. Recorded live-feed snapshots are under `packages/realtime/test/fixtures/`.
 
-**Live validation (scheduled, not part of the blocking test run):** a daily job runs A and B for today and cross-checks every leg against:
-- an independent read of the raw GTFS stop_times
-- NJT RailData train stop lists
-- LIRR RT
-
-Any mismatch is reported. A deterministic fixture is **never** treated as proof that production data is right.
+**Production checks (run by hand, not part of CI):** `corepack pnpm prod-journeys` runs searches against the live site (`apps/web/e2e-prod/README.md`). No scheduled job cross-checks legs against a second source.
 
 **OTP cross-check:** `tools/otp-check` compares earliest arrivals for N random origin/destination pairs.
 
 **E2E (Playwright, desktop + mobile viewports, axe):**
-- searches A and B
-- expand the timeline, swap, arrive-by, Now
-- favorites/recents
+- searches on real feeds, including Example A
+- expand the timeline, map, swap, arrive-by
+- pinned commutes and the active journey
 - offline timetable-only routing
-- dark mode
+- light and dark themes
 
 ---
 
@@ -364,13 +363,13 @@ Any mismatch is reported. A deterministic fixture is **never** treated as proof 
 
 | Risk | Mitigation |
 |---|---|
-| HBLR live data unverified (BUSDATA) | Probe as soon as credentials exist; show HBLR as Scheduled until checked |
-| PATH live source is undocumented (ridepath.json) | Isolated adapter + schema validation + automatic fallback to Scheduled; the community GTFS-RT wrapper as a secondary source |
-| PATH GTFS expires **2026-11-14**; weekend closures may be missing | Feed-health job alerts 14 days before expiry; fall back to the latest mirror; read PATH alerts; missing countdowns → "may not be running" |
+| HBLR boards rarely report a vehicle (BUSDV2) | Countdowns are used only with a vehicle assigned; otherwise HBLR shows as Scheduled |
+| PATH live source is undocumented (ridepath.json) | Isolated adapter + defensive parsing + automatic fallback to Scheduled |
+| PATH publishes its GTFS late; weekend closures may be missing | When it runs out, PATH's schedule pages (including dated holiday pages) supply the timetable (ADR-014); feed-health warns 14 days before PATH coverage ends |
 | Phone download/memory for timetable data | Per-agency split, compact binary format, early go/no-go measurement; fallback to a $5 server using the same engine |
 | Subway RT trip matching quirks | Known NYCT rules; tests on recorded feed snapshots |
 | NJT credentials leaking | Stored only as Worker and Actions secrets and in a gitignored `.env.local`; never committed |
-| NJT terms (may discontinue; 100k/day) | Edge caching; per-route rate limit in the Worker; attribution page |
+| NJT terms (may discontinue; 100k/day) | Edge caching; per-IP request limit in the Worker; attribution page |
 | Inaccurate transfer walk times / station identity (Hoboken) | Stops never merged; curated walks with sources; checked against OTP's street graph; tests per complex |
 | Worker free-tier 10 ms CPU limit | Pass-through only; decoding happens in the browser |
 | Timezone/DST bugs | All times computed in New York time; DST and overnight fixtures |
@@ -390,7 +389,7 @@ Any mismatch is reported. A deterministic fixture is **never** treated as proof 
 
 **One-time setup:** a GitHub repository, a Cloudflare account (Pages project and Worker), and an NJ TRANSIT developer account. Secrets and variables the workflow needs are listed in `docs/RUNBOOK.md`.
 
-**Ongoing:** none expected. The feed-health job flags expiring feeds or schema changes.
+**Ongoing:** none expected. The feed-health job flags expiring feeds; a change to a feed's ids or layout stops the fetch, build or data gate.
 
 ---
 
@@ -399,5 +398,5 @@ Any mismatch is reported. A deterministic fixture is **never** treated as proof 
 - `corepack pnpm test` (unit, fixtures, property) and `corepack pnpm e2e` (Playwright desktop + mobile + axe) all green.
 - `pnpm plan "9th St–Congress St" "Bellmore" --at "<date time>"` and `… "Union" …`: each leg's times and train numbers are checked against official NJT/PATH/LIRR timetables or apps for that date, and a few real trips are spot-checked.
 - OTP cross-check (`tools/otp-check/README.md`): earliest-arrival agreement report.
-- Lighthouse CI and bundle-size reports meet §9; route-search benchmark on a real phone.
+- The Lighthouse report and bundle-size output meet §9; route-search benchmark on a real phone.
 - Live: during a weekday peak, compare RailRouter's live-adjusted A and B trips against TrainTime, the NJT app and the PATH boards in real time; Live labels stay only for agencies that pass.

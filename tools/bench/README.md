@@ -3,7 +3,7 @@
 Run from the repository root after installing dependencies:
 
 - `corepack pnpm --filter @railrouter/web build`
-- `corepack pnpm js-budget` — gating initial script/preload gzip budget, 155 KiB.
+- `corepack pnpm js-budget` — gating initial script/preload gzip budget, 127 KiB.
 - `corepack pnpm bench` — current `data/build` generation, tomorrow's New York service day,
   nine fixed OD pairs, three times, depart and arrive-by, three measured repetitions after warmup.
   Reports p50/p95/max including independent validation, excluding bundle loading. Empty results
@@ -54,9 +54,9 @@ New York dates and accessible role/text locators. Relay requests and all externa
 aborted before navigation; the server's CSP backs this up for service worker requests.
 There are no fabricated live payloads or exact journey-time assertions.
 
-E2E names end in `.e2e.ts` so Vitest does not collect them. Axe scans start/results/timeline
-in each viewport/theme and gates only serious/critical findings. HTML reports, traces,
+E2E names end in `.e2e.ts` so Vitest does not collect them. Axe scans the start page, results,
+timeline and other states in each viewport/theme and fails on any finding, whatever its impact. HTML reports, traces,
 screenshots and complete axe JSON are saved under `apps/web/e2e/` in ignored report folders.
-Tests use isolated contexts and two workers, a three-minute overall deadline and one retry
+Tests use isolated contexts and two workers, a ten-minute overall deadline and one retry
 in CI only. The offline test waits for SW saved-date status before disconnecting; it chooses
 a published but unsaved day from the real manifest rather than bypassing the date bounds.
