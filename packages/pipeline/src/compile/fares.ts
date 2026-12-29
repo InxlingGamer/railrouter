@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Network } from "@railrouter/core";
 import type { FareTables, NjtRoute, NjtTariff, NjtTariffOption } from "../../../fares/src/types.ts";
-import { boolean, date, id, loadFareTables, money, njtFares, object, source, stationCodes, string, strings, tariffZone, tariffZonePair, zoneFares, zones } from "../../../fares/src/schema.ts";
+import { boolean, date, flatFare, id, loadFareTables, money, njtFares, object, source, stationCodes, string, strings, tariffZone, tariffZonePair, zoneFares, zones } from "../../../fares/src/schema.ts";
 import type { FeedData } from "../load-feed.ts";
 
 export interface FareConfigs { flat: unknown; lirr: unknown; njtRail?: unknown; njtTariff?: unknown }
@@ -190,7 +190,7 @@ export function compileFares(network: Pick<Network, "stops">, configs: FareConfi
   for (const [agency, value] of Object.entries(object(flat.agencies, "flat agencies"))) {
     if (agency !== "path" && agency !== "subway") throw new Error(`Unsupported flat fare agency: ${agency}`);
     const entry = object(value, agency);
-    tables.flat[agency] = { ...source(entry, agency), single: money(entry.single, `${agency}.single`, true),
+    tables.flat[agency] = { ...flatFare(entry, agency, true),
       ...(entry.effectiveDateSource === undefined ? {} : { sources: { effectiveDate: entry.effectiveDateSource as string } }) };
   }
   const l = object(configs.lirr, "LIRR config");

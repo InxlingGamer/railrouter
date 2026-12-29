@@ -3,7 +3,7 @@ import { estimateFare, loadFareTables } from "../src/index.ts";
 import type { Leg } from "@railrouter/core";
 import { compileNjtTariff } from "../../pipeline/src/compile/fares.ts";
 import type { FareTables } from "../src/types.ts";
-import { journey, ride, tables, tariffConfig, tariffNetwork, transfer } from "./fixtures/synthetic.ts";
+import { journey, metadata, ride, tables, tariffConfig, tariffNetwork, transfer } from "./fixtures/synthetic.ts";
 
 /** Synthetic tables whose NJT part is the compiled synthetic tariff (no collected fares). */
 function tariffTables(): FareTables {
@@ -13,7 +13,64 @@ function tariffTables(): FareTables {
   return t;
 }
 
+/** Synthetic tables with an announced PATH and subway price from January 11, 2027. */
+function changingTables(): FareTables {
+  const t = tables(), next = { effectiveFrom: "2027-01-11", source: metadata.source };
+  t.flat.path!.next = { ...next, single: 350 };
+  t.flat.subway!.next = { ...next, single: 325 };
+  return t;
+}
+/** A ride boarding at a New York wall-clock instant (ISO with offset). */
+function rideAt(agency: "path" | "subway", iso: string, serviceDate = iso.slice(0, 10).replaceAll("-", "")) {
+  const r = ride(agency, "A", "B", "midday", serviceDate);
+  r.board.time = { scheduledMs: Date.parse(iso), source: "scheduled" };
+  return r;
+}
+
 export const estimateCases: [string, () => void][] = [
+  ["an announced flat price applies from its New York date: before, on and after", () => {
+    for (const [agency, before, after] of [["path", 325, 350], ["subway", 300, 325]] as const) {
+      for (const [iso, cents, from] of [
+        ["2027-01-10T12:00:00-05:00", before, "2026-01-04"],
+        ["2027-01-10T23:59:59-05:00", before, "2026-01-04"], // already January 11 in UTC
+        ["2027-01-11T00:00:00-05:00", after, "2027-01-11"],
+        ["2027-01-25T12:00:00-05:00", after, "2027-01-11"],
+      ] as const) {
+        const e = estimateFare(journey(rideAt(agency, iso)), changingTables());
+        assert.equal(e.totalCents, cents, `${agency} ${iso}`); assert.equal(e.asOf[agency], from, `${agency} ${iso}`);
+      }
+    }
+  }],
+  ["a 12:30 AM train of the previous service day pays the new price", () => {
+    const e = estimateFare(journey(rideAt("path", "2027-01-11T00:30:00-05:00", "20270110")), changingTables());
+    assert.equal(e.totalCents, 350); assert.equal(e.asOf.path, "2027-01-11");
+  }],
+  ["the price follows the scheduled boarding time, not the live prediction", () => {
+    const r = rideAt("path", "2027-01-10T23:55:00-05:00");
+    r.board.time = { ...r.board.time, predictedMs: Date.parse("2027-01-11T00:05:00-05:00"), source: "live" };
+    assert.equal(estimateFare(journey(r), changingTables()).totalCents, 325);
+  }],
+  ["one ticket is priced by its first boarding; two tickets each by their own, asOf the newer", () => {
+    const late = rideAt("path", "2027-01-10T23:50:00-05:00"), early = rideAt("path", "2027-01-11T00:20:00-05:00", "20270110");
+    const one = estimateFare(journey(late, transfer(), early), changingTables());
+    assert.equal(one.totalCents, 325); assert.equal(one.asOf.path, "2026-01-04");
+    const two = estimateFare(journey(late, ride("njt-hblr", "A", "B"), early), changingTables());
+    assert.deepEqual(two.parts.map(p => p.cents), [325, 350]); assert.equal(two.asOf.path, "2027-01-11");
+  }],
+  ["a table without an announced price keeps its price and date after any date", () => {
+    const e = estimateFare(journey(rideAt("path", "2027-02-01T12:00:00-05:00")), tables());
+    assert.equal(e.totalCents, 325); assert.equal(e.asOf.path, "2026-01-04");
+  }],
+  ["compiled JSON keeps a valid next price and rejects a malformed one", () => {
+    const t = changingTables();
+    assert.deepEqual(loadFareTables(JSON.stringify(t)), t);
+    assert.equal(Object.hasOwn(loadFareTables(tables()).flat.path!, "next"), false);
+    for (const bad of [{ effectiveFrom: "2026-01-04" }, { effectiveFrom: "2025-12-31" }, { effectiveFrom: "2027-02-30" },
+      { source: "http://example.invalid/synthetic-fares" }, { single: 350.5 }, { single: undefined }]) {
+      const broken = changingTables(); Object.assign(broken.flat.path!.next!, bad);
+      assert.throws(() => loadFareTables(broken), /path\.next/, JSON.stringify(bad));
+    }
+  }],
   ["NJT changes use one endpoint ticket and preserve transit leg indices", () => {
     const e = estimateFare(journey(ride("njt-rail", "A", "B"), transfer(), ride("njt-rail", "B", "C")), tables());
     assert.equal(e.totalCents, 500); assert.equal(e.parts.length, 1); assert.deepEqual(e.parts[0]!.legs, [0, 2]);

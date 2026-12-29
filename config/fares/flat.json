@@ -10,7 +10,12 @@
     "path": {
       "single": 3.25,
       "effectiveFrom": "2026-05-03",
-      "source": "https://www.panynj.gov/content/dam/corporate/public-hearings-pdfs/Approved_Fare_Changes_PATH.pdf"
+      "source": "https://www.panynj.gov/content/dam/corporate/public-hearings-pdfs/Approved_Fare_Changes_PATH.pdf",
+      "next": {
+        "single": 3.5,
+        "effectiveFrom": "2027-01-11",
+        "source": "https://www.panynj.gov/path/en/fares/path-fare-increase.html"
+      }
     }
   }
 }

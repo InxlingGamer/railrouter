@@ -1,4 +1,4 @@
-import type { FareSource, FareTables, NjtRoute, NjtTariff, NjtTariffOption, ZoneFare } from "./types.ts";
+import type { FareSource, FareTables, FlatFare, FlatPrice, NjtRoute, NjtTariff, NjtTariffOption, ZoneFare } from "./types.ts";
 
 export function object(value: unknown, label: string): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(`${label}: expected object`);
@@ -48,6 +48,19 @@ export function money(value: unknown, label: string, dollars = false): number {
   const cents = dollars ? Math.round(value * 100) : value;
   if (!Number.isSafeInteger(cents) || (dollars && Math.abs(value * 100 - cents) > 1e-7)) throw new Error(`${label}: money must have whole cents`);
   return cents;
+}
+/** A flat fare entry and its optional `next` price; `dollars` reads source config amounts. */
+export function flatFare(value: unknown, label: string, dollars = false): FlatFare {
+  const price = (v: unknown, at: string): FlatPrice => {
+    const o = object(v, at);
+    return { ...source(o, at), single: money(o.single, `${at}.single`, dollars) };
+  };
+  const current = price(value, label);
+  const { next } = object(value, label);
+  if (next === undefined) return current;
+  const later = price(next, `${label}.next`);
+  if (later.effectiveFrom <= current.effectiveFrom) throw new Error(`${label}.next.effectiveFrom: must be later than ${current.effectiveFrom}`);
+  return { ...current, next: later };
 }
 /** Zone pair keys are symmetric, numerically sorted (4|10, not 10|4). */
 export function zonePair(a: string, b: string): string {
@@ -140,8 +153,7 @@ export function loadFareTables(json: unknown): FareTables {
   const out: FareTables = { version: 1, currency: "USD", flat: {} };
   for (const [agency, value] of Object.entries(object(o.flat, "flat"))) {
     if (agency !== "path" && agency !== "subway") throw new Error(`Unknown flat agency: ${agency}`);
-    const entry = object(value, agency);
-    out.flat[agency] = { ...source(entry, agency), single: money(entry.single, `${agency}.single`) };
+    out.flat[agency] = flatFare(value, agency);
   }
   if (o.lirr !== undefined) {
     const l = object(o.lirr, "lirr");

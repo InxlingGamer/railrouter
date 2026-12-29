@@ -51,6 +51,16 @@ Riders asked for the price of a trip. Fares are published very unevenly:
   of 26,732 ordered pairs are priced.
 - 278 NJT fares printed "via the Waterfront Connection" show "Not listed" when the planner routes via
   Secaucus. Whether to show them with a note is still open.
-- Fares need refreshing by calendar: NJT +3 % every July 1 (next 2027-07-01); PATH increase on the
-  first Sunday of January 2027; LIRR/subway when the MTA changes fares. Procedure: `DATA_SOURCES.md`
+- Fares need refreshing by calendar: NJT +3 % every July 1 (next 2027-07-01); PATH $3.50 from
+  2027-01-11 (see the 2026-12-29 amendment); LIRR/subway when the MTA changes fares. Procedure: `DATA_SOURCES.md`
   → Fares.
+
+## Amendment (2026-12-29): announced fares switch over by date
+- The Port Authority's [fare increase page](https://www.panynj.gov/path/en/fares/path-fare-increase.html)
+  (updated 2026-12-15) says PATH's single ride becomes **$3.50 on January 11, 2027**, not the first
+  Sunday of January as the approved fare plan said.
+- A subway or PATH entry in `config/fares/flat.json` may carry `next: { single, effectiveFrom, source }`.
+  The price is chosen per ticket by the New York calendar date of its first scheduled boarding, so the
+  new fare applies by itself. This replaces the single $3.25 in rule 6.
+- The approved plan has further $0.25 steps in 2028 and 2029. Check each date on the Port Authority's
+  page before adding it.

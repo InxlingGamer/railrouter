@@ -1,12 +1,39 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { estimateFare } from "../src/estimate.ts";
 import { compileFares, compileNjtTariff, computePeakTrips, njtRouteOf, serializeFareTables } from "../../pipeline/src/compile/fares.ts";
-import { configs, feed, network, tariffConfig, tariffNetwork, trip } from "./fixtures/synthetic.ts";
+import { configs, feed, journey, network, ride, tariffConfig, tariffNetwork, trip } from "./fixtures/synthetic.ts";
 
 export const compileCases: [string, () => void][] = [
   ["source dollars convert to exact integer cents and preserve provenance", () => {
     const { tables, warnings } = compileFares(network(), configs(), []);
     assert.equal(tables.flat.path!.single, 325); assert.equal(tables.njtRail!.fares["njt-rail:A"]!["njt-rail:C"], 500);
     assert.deepEqual(tables.lirr!.fares["1|4"], { peak: 1350, offPeak: 1000 }); assert.equal(tables.lirr!.source, "https://example.invalid/synthetic-fares"); assert.deepEqual(warnings, []);
+  }],
+  ["an announced flat price compiles to cents with its own provenance, or is rejected", () => {
+    const source = "https://example.invalid/synthetic-fare-change";
+    const withNext = (next: Record<string, unknown>) => {
+      const c = configs();
+      Object.assign((c.flat as { agencies: { path: object } }).agencies.path, { next: { single: 3.5, effectiveFrom: "2027-01-11", source, ...next } });
+      return c;
+    };
+    const { tables } = compileFares(network(), withNext({}), []);
+    assert.deepEqual(tables.flat.path!.next, { single: 350, effectiveFrom: "2027-01-11", source });
+    assert.equal(tables.flat.path!.single, 325); assert.equal(Object.hasOwn(tables.flat.subway!, "next"), false);
+    for (const bad of [{ effectiveFrom: "2026-01-04" }, { effectiveFrom: "2025-12-31" }, { effectiveFrom: "2027-02-30" },
+      { source: "http://example.invalid/synthetic-fare-change" }, { single: 3.501 }, { single: undefined }]) {
+      assert.throws(() => compileFares(network(), withNext(bad), []), /path\.next/, JSON.stringify(bad));
+    }
+  }],
+  ["the real flat config charges $3.25 for PATH on 2027-01-10 and $3.50 from 2027-01-11", () => {
+    const c = configs();
+    c.flat = JSON.parse(readFileSync(new URL("../../../config/fares/flat.json", import.meta.url), "utf8"));
+    const { tables } = compileFares(network(), c, []);
+    for (const [day, cents] of [["2027-01-10", 325], ["2027-01-11", 350]] as const) {
+      const r = ride("path", "A", "B");
+      r.board.time.scheduledMs = Date.parse(`${day}T12:00:00-05:00`);
+      assert.equal(estimateFare(journey(r), tables).totalCents, cents, day);
+    }
   }],
   ["peak set detects inbound AM and outbound PM, excludes opposing directions", () => {
     const f = feed([trip("am", [1, 0], [5*3600, 8*3600]), trip("pm", [0, 1], [17*3600, 18*3600]),

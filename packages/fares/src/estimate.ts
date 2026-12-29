@@ -1,4 +1,4 @@
-import { localParts, serviceDayOriginMs, type Itinerary, type TransitLeg } from "@railrouter/core";
+import { localDateOf, localParts, serviceDayOriginMs, type Itinerary, type TransitLeg } from "@railrouter/core";
 import { tariffZonePair, zonePair } from "./schema.ts";
 import type { FareEstimate, FarePart, FareTables, NjtRoute } from "./types.ts";
 
@@ -100,7 +100,13 @@ export function estimateFare(itinerary: Itinerary, tables: FareTables, options: 
     switch (agency) {
       case "subway": case "path": {
         const flat = tables.flat[agency];
-        if (flat) { part.cents = flat.single; result.asOf[agency] = flat.effectiveFrom; }
+        if (!flat) break;
+        // An announced price starts on its New York calendar date, not the GTFS service date.
+        const boarded = localDateOf(first.board.time.scheduledMs);
+        const price = flat.next && boarded >= flat.next.effectiveFrom.replaceAll("-", "") ? flat.next : flat;
+        part.cents = price.single;
+        // Tickets on both sides of a change report the newer price's date.
+        if ((result.asOf[agency] ?? "") < price.effectiveFrom) result.asOf[agency] = price.effectiveFrom;
         break;
       }
       case "njt-rail": {

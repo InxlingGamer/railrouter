@@ -8,6 +8,9 @@ export interface FareSource {
   notes?: string[];
 }
 export interface ZoneFare { peak: number; offPeak: number }
+export type FlatPrice = FareSource & { single: number };
+/** A flat fare; `next` is an announced price for boardings on or after its later effectiveFrom. */
+export type FlatFare = FlatPrice & { next?: FlatPrice };
 /**
  * NJT route conditions: "waterfront" = passes Newark Penn without changing at Secaucus (the
  * Waterfront Connection to/from Hoboken); "secaucus" = changes trains at Secaucus Junction;
@@ -18,7 +21,7 @@ export type NjtRoute = "waterfront" | "secaucus" | "direct";
 export interface FareTables {
   version: 1;
   currency: "USD";
-  flat: Partial<Record<"path" | "subway", FareSource & { single: number }>>;
+  flat: Partial<Record<"path" | "subway", FlatFare>>;
   lirr?: FareSource & {
     terminals: string[];
     zones: Record<string, string>;
